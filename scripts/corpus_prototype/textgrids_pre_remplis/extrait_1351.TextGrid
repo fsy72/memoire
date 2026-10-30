@@ -1,0 +1,156 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 3.504014
+tiers? <exists>
+size = 4
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "transcription"
+        xmin = 0
+        xmax = 3.504014
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 3.504014
+            text = "wàll mala yi ci kàddug yàlla"
+    item [2]:
+        class = "IntervalTier"
+        name = "mots_estimes"
+        xmin = 0
+        xmax = 3.504014
+        intervals: size = 6
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.609394
+            text = "wàll"
+        intervals [2]:
+            xmin = 0.609394
+            xmax = 1.218787
+            text = "mala"
+        intervals [3]:
+            xmin = 1.218787
+            xmax = 1.523484
+            text = "yi"
+        intervals [4]:
+            xmin = 1.523484
+            xmax = 1.828181
+            text = "ci"
+        intervals [5]:
+            xmin = 1.828181
+            xmax = 2.742272
+            text = "kàddug"
+        intervals [6]:
+            xmin = 2.742272
+            xmax = 3.504014
+            text = "yàlla"
+    item [3]:
+        class = "IntervalTier"
+        name = "phones_provisoires"
+        xmin = 0
+        xmax = 3.504014
+        intervals: size = 23
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.152348
+            text = "w"
+        intervals [2]:
+            xmin = 0.152348
+            xmax = 0.304697
+            text = "?à"
+        intervals [3]:
+            xmin = 0.304697
+            xmax = 0.457045
+            text = "l"
+        intervals [4]:
+            xmin = 0.457045
+            xmax = 0.609394
+            text = "l"
+        intervals [5]:
+            xmin = 0.609394
+            xmax = 0.761742
+            text = "m"
+        intervals [6]:
+            xmin = 0.761742
+            xmax = 0.914091
+            text = "a"
+        intervals [7]:
+            xmin = 0.914091
+            xmax = 1.066439
+            text = "l"
+        intervals [8]:
+            xmin = 1.066439
+            xmax = 1.218787
+            text = "a"
+        intervals [9]:
+            xmin = 1.218787
+            xmax = 1.371136
+            text = "j"
+        intervals [10]:
+            xmin = 1.371136
+            xmax = 1.523484
+            text = "i"
+        intervals [11]:
+            xmin = 1.523484
+            xmax = 1.675833
+            text = "t͡ʃ"
+        intervals [12]:
+            xmin = 1.675833
+            xmax = 1.828181
+            text = "i"
+        intervals [13]:
+            xmin = 1.828181
+            xmax = 1.980529
+            text = "k"
+        intervals [14]:
+            xmin = 1.980529
+            xmax = 2.132878
+            text = "?à"
+        intervals [15]:
+            xmin = 2.132878
+            xmax = 2.285226
+            text = "d"
+        intervals [16]:
+            xmin = 2.285226
+            xmax = 2.437575
+            text = "d"
+        intervals [17]:
+            xmin = 2.437575
+            xmax = 2.589923
+            text = "u"
+        intervals [18]:
+            xmin = 2.589923
+            xmax = 2.742272
+            text = "g"
+        intervals [19]:
+            xmin = 2.742272
+            xmax = 2.894620
+            text = "j"
+        intervals [20]:
+            xmin = 2.894620
+            xmax = 3.046968
+            text = "?à"
+        intervals [21]:
+            xmin = 3.046968
+            xmax = 3.199317
+            text = "l"
+        intervals [22]:
+            xmin = 3.199317
+            xmax = 3.351665
+            text = "l"
+        intervals [23]:
+            xmin = 3.351665
+            xmax = 3.504014
+            text = "a"
+    item [4]:
+        class = "IntervalTier"
+        name = "controle_manuel"
+        xmin = 0
+        xmax = 3.504014
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 3.504014
+            text = "A_VERIFIER : frontières et IPA provisoires"

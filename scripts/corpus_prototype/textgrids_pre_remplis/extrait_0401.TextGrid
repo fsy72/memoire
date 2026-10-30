@@ -1,0 +1,176 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 8.064014
+tiers? <exists>
+size = 4
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "transcription"
+        xmin = 0
+        xmax = 8.064014
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 8.064014
+            text = "waxtuy dug ak jàpp koor 1 fanu koor"
+    item [2]:
+        class = "IntervalTier"
+        name = "mots_estimes"
+        xmin = 0
+        xmax = 8.064014
+        intervals: size = 7
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 1.792003
+            text = "waxtuy"
+        intervals [2]:
+            xmin = 1.792003
+            xmax = 2.688005
+            text = "dug"
+        intervals [3]:
+            xmin = 2.688005
+            xmax = 3.285339
+            text = "ak"
+        intervals [4]:
+            xmin = 3.285339
+            xmax = 4.480008
+            text = "jàpp"
+        intervals [5]:
+            xmin = 4.480008
+            xmax = 5.674676
+            text = "koor"
+        intervals [6]:
+            xmin = 5.674676
+            xmax = 6.869345
+            text = "fanu"
+        intervals [7]:
+            xmin = 6.869345
+            xmax = 8.064014
+            text = "koor"
+    item [3]:
+        class = "IntervalTier"
+        name = "phones_provisoires"
+        xmin = 0
+        xmax = 8.064014
+        intervals: size = 27
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.298667
+            text = "w"
+        intervals [2]:
+            xmin = 0.298667
+            xmax = 0.597334
+            text = "a"
+        intervals [3]:
+            xmin = 0.597334
+            xmax = 0.896002
+            text = "x"
+        intervals [4]:
+            xmin = 0.896002
+            xmax = 1.194669
+            text = "t"
+        intervals [5]:
+            xmin = 1.194669
+            xmax = 1.493336
+            text = "u"
+        intervals [6]:
+            xmin = 1.493336
+            xmax = 1.792003
+            text = "j"
+        intervals [7]:
+            xmin = 1.792003
+            xmax = 2.090670
+            text = "d"
+        intervals [8]:
+            xmin = 2.090670
+            xmax = 2.389337
+            text = "u"
+        intervals [9]:
+            xmin = 2.389337
+            xmax = 2.688005
+            text = "g"
+        intervals [10]:
+            xmin = 2.688005
+            xmax = 2.986672
+            text = "a"
+        intervals [11]:
+            xmin = 2.986672
+            xmax = 3.285339
+            text = "k"
+        intervals [12]:
+            xmin = 3.285339
+            xmax = 3.584006
+            text = "d͡ʒ"
+        intervals [13]:
+            xmin = 3.584006
+            xmax = 3.882673
+            text = "?à"
+        intervals [14]:
+            xmin = 3.882673
+            xmax = 4.181340
+            text = "p"
+        intervals [15]:
+            xmin = 4.181340
+            xmax = 4.480008
+            text = "p"
+        intervals [16]:
+            xmin = 4.480008
+            xmax = 4.778675
+            text = "k"
+        intervals [17]:
+            xmin = 4.778675
+            xmax = 5.077342
+            text = "o"
+        intervals [18]:
+            xmin = 5.077342
+            xmax = 5.376009
+            text = "o"
+        intervals [19]:
+            xmin = 5.376009
+            xmax = 5.674676
+            text = "r"
+        intervals [20]:
+            xmin = 5.674676
+            xmax = 5.973343
+            text = "f"
+        intervals [21]:
+            xmin = 5.973343
+            xmax = 6.272011
+            text = "a"
+        intervals [22]:
+            xmin = 6.272011
+            xmax = 6.570678
+            text = "n"
+        intervals [23]:
+            xmin = 6.570678
+            xmax = 6.869345
+            text = "u"
+        intervals [24]:
+            xmin = 6.869345
+            xmax = 7.168012
+            text = "k"
+        intervals [25]:
+            xmin = 7.168012
+            xmax = 7.466679
+            text = "o"
+        intervals [26]:
+            xmin = 7.466679
+            xmax = 7.765346
+            text = "o"
+        intervals [27]:
+            xmin = 7.765346
+            xmax = 8.064014
+            text = "r"
+    item [4]:
+        class = "IntervalTier"
+        name = "controle_manuel"
+        xmin = 0
+        xmax = 8.064014
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 8.064014
+            text = "A_VERIFIER : frontières et IPA provisoires"

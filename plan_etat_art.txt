@@ -1,0 +1,13 @@
+Introduction: qui pose la problématique, de bien motivé le sujet (dans les documents du projet)
+
+Partie qui donne des bases théoriques de ce que je suis en train de faire
+
+Partie de la revue de la littérature
+
+Partie méthodologie qui moi même ma méthodologie (pipeline, etc)
+
+Partie évaluations et résultats
+
+Partie discussion
+
+Partie conclusion avec tous les références

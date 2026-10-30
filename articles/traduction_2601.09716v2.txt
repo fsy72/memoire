@@ -1,0 +1,1823 @@
+OPPORTUNITÉS ET DÉFIS DU TRAITEMENT AUTOMATIQUE DU LANGAGE POUR LES
+LANGUES SÉNÉGALAISES À FAIBLES RESSOURCES DANS LA RECHERCHE EN SCIENCES
+SOCIALES
+
+Derguene Mbaye, Tatiana D. P. Mbengue, Madoune R. Seye, Moussa Diallo,
+Mamadou L. Ndiaye, Dimitri S. Adjanohoun, Djiby Sow, Cheikh S. Wade,
+Jean-Claude B. Munyaka, Jerome Chenal
+
+École Polytechnique (ESP), Dakar, Sénégal Université Gaston Berger
+(UGB), Saint-Louis, Sénégal École polytechnique fédérale de Lausanne
+(EPFL), Lausanne, Suisse
+
+RÉSUMÉ
+
+Le traitement automatique du langage (TAL), ou Natural Language
+Processing (NLP), transforme rapidement les méthodologies de recherche
+dans de nombreuses disciplines, mais les langues africaines restent
+largement sous-représentées dans cette évolution technologique. Cet
+article propose la première vue d’ensemble complète des progrès et des
+défis du TAL pour les six langues nationales officiellement reconnues
+par la Constitution sénégalaise : le wolof, le pulaar, le sérère, le
+diola, le mandingue et le soninké.
+
+Nous synthétisons les facteurs linguistiques, sociotechniques et
+infrastructurels qui déterminent leur niveau de préparation numérique et
+nous identifions les lacunes en matière de données, d’outils et de
+benchmarks. En nous appuyant sur les initiatives et travaux de recherche
+existants, nous analysons les efforts en cours pour différentes tâches,
+aussi bien dans les modalités textuelles que vocales. Nous présentons
+également un dépôt GitHub centralisé qui rassemble les ressources
+publiquement accessibles pour différentes tâches de TAL dans ces
+langues, afin de faciliter la collaboration et la reproductibilité.
+
+Une attention particulière est accordée à l’application du TAL aux
+sciences sociales, où des chaînes de traitement multilingues pour la
+transcription, la traduction et la recherche d’information peuvent
+améliorer considérablement l’efficacité et l’inclusivité des recherches
+de terrain. L’article conclut par une feuille de route vers des
+écosystèmes de TAL durables et centrés sur les communautés pour les
+langues sénégalaises, en mettant l’accent sur une gouvernance éthique
+des données, les ressources ouvertes et la collaboration
+interdisciplinaire.
+
+Mots-clés : traitement automatique du langage, langues africaines à
+faibles ressources, langues sénégalaises, sciences sociales
+computationnelles.
+
+1.  INTRODUCTION
+
+Le traitement automatique du langage (TAL) est devenu un domaine
+transformateur de l’intelligence artificielle (IA), permettant aux
+machines de traiter et de comprendre le langage humain à grande échelle.
+Ces dernières années, ses applications ont profondément influencé la
+recherche dans de nombreuses disciplines, depuis la linguistique
+computationnelle et les humanités numériques jusqu’à la sociologie et la
+science politique.
+
+Cependant, la grande majorité des progrès du TAL s’est concentrée sur un
+petit nombre de langues disposant de nombreuses ressources, laissant la
+plupart des langues africaines, dites à faibles ressources,
+sous-représentées à la fois dans les jeux de données et dans le
+développement algorithmique. Le terme « faibles ressources » recouvre
+toutefois des dimensions plus larges et ne concerne pas uniquement la
+langue : il peut également désigner des domaines ou des tâches pour
+lesquels peu de données sont disponibles, même lorsque la langue
+elle-même dispose de nombreuses ressources.
+
+Selon Hedderich et al. (2021), la notion de « faibles ressources » peut
+notamment être définie selon trois aspects : • la disponibilité
+d’annotations spécifiques à une tâche ; • l’existence de textes non
+annotés dans la langue ; • la présence de données auxiliaires.
+
+La majorité des langues africaines correspond à cette définition, ce qui
+complique le travail des chercheurs et contribue à leur
+sous-représentation dans la recherche en TAL. Les résultats du benchmark
+SAHARA, qui évalue 517 langues africaines sur plusieurs tâches de TAL,
+montrent un écart de performance marqué : l’anglais figure
+systématiquement parmi les langues les plus performantes, tandis que de
+nombreuses langues africaines largement parlées, notamment le pulaar, le
+wolof, le haoussa, l’oromo et le kinyarwanda, obtiennent
+systématiquement de moins bons résultats en raisonnement, génération et
+classification.
+
+Ces inégalités linguistiques croissantes dans les capacités de l’IA sont
+particulièrement préoccupantes, car un nouveau type de fracture
+numérique apparaît : il concerne désormais la mesure dans laquelle les
+langues sont représentées et traitées par les systèmes d’IA.
+
+Le Sénégal est une nation multilingue comptant plus de vingt langues. Sa
+Constitution reconnaît six langues nationales : le wolof, le pulaar, le
+sérère, le diola, le mandingue et le soninké, qui jouent un rôle central
+dans son identité culturelle et civique. Il existe également, en
+minorité, des populations arabophones, notamment des locuteurs du
+hassaniyya, ainsi que des locuteurs de variétés levantines et marocaines
+de l’arabe. Le créole portugais est aussi parlé dans certaines parties
+de la Casamance et à Dakar par des populations immigrées ou migrantes
+provenant notamment des îles du Cap-Vert et de Casamance.
+
+Le français reste cependant la principale langue européenne au Sénégal :
+il est la langue officielle et celle utilisée dans l’éducation. Dans cet
+article, nous nous concentrons uniquement sur les six principales
+langues locales reconnues comme langues nationales et laissons les
+autres langues à de futures recherches.
+
+Malgré leur importance sociale et leur utilisation très répandue dans la
+communication quotidienne et les médias, ces langues restent largement
+exclues du paysage numérique et scientifique du TAL. Cette situation
+crée un double défi : le risque de marginalisation technologique de
+communautés linguistiques importantes et la perte d’une occasion
+d’utiliser le TAL pour faire progresser une recherche ancrée dans les
+réalités locales, notamment dans les sciences sociales.
+
+La recherche en sciences sociales au Sénégal repose fortement sur des
+méthodes qualitatives, notamment les entretiens, les groupes de
+discussion et les enregistrements ethnographiques. Ces activités sont
+souvent multilingues et nécessitent beaucoup de ressources pour la
+transcription, la traduction et l’analyse. L’intégration de chaînes de
+traitement TAL dans ces processus pourrait améliorer considérablement
+l’efficacité, l’accessibilité et la profondeur analytique.
+
+La réalisation de ce potentiel exige toutefois des ressources
+linguistiques robustes, des outils interopérables et des infrastructures
+communautaires durables. L’inégalité linguistique dans l’IA constitue un
+problème structurel plutôt qu’une simple question marginale d’équité,
+puisqu’elle influence directement l’accès à une information fiable, la
+capacité à contester des décisions et la participation effective aux
+processus démocratiques.
+
+Les recherches croissantes sur le TAL pour les langues africaines ont
+produit plusieurs études générales et compilations de ressources, mais
+aucune ne s’est concentrée exclusivement sur les langues nationales
+reconnues par la Constitution sénégalaise. À l’échelle continentale, une
+étude bibliométrique de plus de 1 900 articles portant sur 184 langues
+africaines et 44 catégories de tâches de TAL montre que le wolof, avec
+seulement 32 articles identifiés, est la seule langue sénégalaise
+apparaissant parmi les langues africaines les plus étudiées, avec le
+pulaar également présent parmi les langues les plus étudiées. Le sérère,
+le diola, le mandingue et le soninké sont quant à eux pratiquement
+absents du corpus continental.
+
+À notre connaissance, cette étude est donc la première à : (a) couvrir
+simultanément les six langues nationales sénégalaises ; (b)
+cartographier les progrès du TAL sur l’ensemble du spectre des tâches,
+depuis l’identification de la langue et l’analyse syntaxique jusqu’à la
+synthèse vocale et aux systèmes de dialogue parlé ; (c) situer
+explicitement ces résultats techniques par rapport aux besoins de la
+recherche de terrain en sciences sociales.
+
+Nous introduisons également un dépôt GitHub centralisé et ouvert qui
+rassemble les jeux de données, benchmarks et outils existants pour ces
+langues. Ce dépôt est conçu comme une ressource évolutive qui pourra
+être enrichie périodiquement grâce aux contributions de la communauté.
+
+Notre objectif est de cartographier les efforts existants, d’identifier
+les lacunes critiques de la recherche et d’encourager le développement
+d’une recherche en TAL durable et inclusive pour les langues nationales
+du Sénégal.
+
+2.  MÉTHODOLOGIE DE L’ÉTUDE
+
+Le corpus de travaux étudié dans cet article a été constitué en trois
+phases afin d’assurer une couverture aussi large que possible d’un
+domaine dispersé entre les circuits traditionnels de publication et les
+canaux communautaires informels.
+
+Recherche fondée sur des mots-clés. Nous avons interrogé Google Scholar
+en combinant le nom de chacune des six langues nationales et leurs
+principaux alias — Wolof, Pulaar/Fula/Fulfulde, Sérère/Sereer,
+Diola/Joola, Mandingue/Mandinka et Soninké/Soninke — avec les mots-clés
+correspondant aux différentes catégories de tâches de TAL étudiées dans
+la section 5. Cette recherche a produit un premier ensemble de
+publications évaluées par les pairs et de prépublications.
+
+Suivi des citations. Pour chaque article de départ identifié lors de la
+première phase, nous avons effectué à la fois un suivi des citations
+vers l’avant, c’est-à-dire les articles qui citent le travail initial,
+et un suivi des références vers l’arrière, c’est-à-dire la bibliographie
+du travail initial. Le processus a été répété jusqu’à ce qu’aucun nouvel
+article pertinent ne soit découvert. Cette étape a été particulièrement
+importante pour faire émerger des travaux publiés dans des revues
+régionales ou des actes d’ateliers qui apparaissent moins facilement
+dans les recherches par mots-clés.
+
+Recherche centrée sur les auteurs et la littérature grise. Nous avons
+identifié des chercheurs actifs et prolifiques dans le domaine du TAL
+pour les langues sénégalaises et récupéré leurs listes complètes de
+publications sur Google Scholar, ACL Anthology et l’archive ouverte
+française HAL, en ne conservant que les travaux impliquant au moins une
+langue nationale. Nous avons également suivi les contributions
+communautaires qui n’apparaissent pas dans les bibliographies
+traditionnelles : billets de blog, rapports techniques et pages de
+projets sur Hugging Face, GitHub et Kaggle. Ces ressources représentent
+une part importante, souvent négligée, de la base pratique de ressources
+pour les langues à faibles ressources.
+
+Critères d’inclusion et d’exclusion. Nous avons inclus tout travail
+produisant ou évaluant une ressource, un outil, un modèle ou un
+benchmark de TAL pour au moins une des six langues nationales,
+indépendamment du lieu ou du format de publication. Nous avons exclu les
+articles portant exclusivement sur le français ou l’arabe comme langues
+pivots sans composante en langue sénégalaise, les travaux ne comportant
+pas de contribution substantielle au TAL, ainsi que les rapports
+internes non publiés et non accessibles au public.
+
+3.  CARACTÉRISTIQUES SOCIOLINGUISTIQUES ET LINGUISTIQUES
+
+Le paysage linguistique sénégalais se caractérise par une grande
+diversité, avec environ trente langues nationales, dont la plupart
+appartiennent à la famille Niger-Congo. Parmi elles, six langues —
+wolof, pulaar, sérère, diola, mandingue et soninké — occupent une place
+particulièrement importante.
+
+Du point de vue démographique, seuls le wolof, le pulaar, le sérère et
+le mandingue sont parlés par plus d’un million de personnes.
+
+Ces langues possèdent des orthographes officiellement standardisées,
+reconnues et appliquées par l’État sénégalais, ce qui les rend, en
+principe, adaptées à une intégration dans le système éducatif. Dès 1971,
+le décret présidentiel n° 71-566 du 21 mai 1971 les a officiellement
+reconnues comme « langues nationales », tandis que le français conserve
+le statut de « langue officielle » et reste la seule langue de
+l’éducation et de l’administration.
+
+L’intégration des langues nationales dans le système éducatif demeure
+donc très faible et nécessite encore des efforts, notamment en matière
+de standardisation pédagogique et de production de matériels
+d’enseignement adaptés.
+
+Des tentatives d’introduction des langues nationales dans l’école ont eu
+lieu, notamment à travers les classes expérimentales de 1977-1979 et les
+recommandations des réformes de 1981 et 1984, mais elles ont été
+freinées par un manque de volonté politique, de ressources financières
+et de planification cohérente. Le wolof, bien qu’il domine la vie
+quotidienne, les médias et les campagnes électorales, reste ainsi
+marginalisé dans l’éducation formelle, perpétuant un profond décalage
+entre la réalité linguistique du pays et son système éducatif officiel.
+
+Des projets plus récents ont toutefois été lancés. En 2011, l’Institut
+de la Francophonie pour l’éducation et la formation (IFEF) a lancé le
+projet ELAN (École et Langues Nationales), visant à établir un
+enseignement bilingue en français et dans une langue nationale dans les
+écoles primaires de plusieurs pays africains francophones, dont le
+Sénégal.
+
+Le projet a contribué à fournir les bases pédagogiques et les matériels
+bilingues et multilingues nécessaires au développement du Modèle
+Harmonisé d’Enseignement Bilingue au Sénégal (MOHEBS). Ce modèle
+national connaît aujourd’hui une importante extension stratégique
+couvrant 13 des 16 régions éducatives du pays pour six langues locales
+standardisées.
+
+Le rapport de mise en œuvre et des besoins de financement 2025-2026
+indique que 7 325 écoles sont déjà couvertes sur 11 181 écoles
+élémentaires au Sénégal, soit un taux de couverture de 65,51 %. Malgré
+ces résultats encourageants, le ministère de l’Éducation nationale
+souligne plusieurs défis majeurs, notamment la disponibilité des
+manuels, le renforcement de la formation des enseignants, ainsi que la
+gestion et la coordination du programme.
+
+Des travaux explorent également l’utilisation de l’IA et du TAL, en
+collaboration avec les acteurs locaux, afin de dépasser certaines de ces
+limitations. Le programme MOHEBS reste cependant actuellement limité à
+l’enseignement élémentaire et n’inclut pas encore les collèges, les
+lycées et les universités.
+
+Par ailleurs, le caractère récent du projet signifie que des générations
+entières ont été scolarisées exclusivement en français, ce qui crée un
+niveau général limité de maîtrise écrite des langues nationales. Peu de
+locuteurs respectent donc systématiquement leurs règles orthographiques,
+rendant les textes disponibles, notamment sur les réseaux sociaux, très
+hétérogènes et difficiles à analyser. Plusieurs de ces langues,
+particulièrement le pulaar et le mandingue, présentent aussi une
+variation dialectale importante, ce qui ajoute des difficultés de
+standardisation linguistique et de traitement informatique.
+
+3.1. SYSTÈMES D’ÉCRITURE
+
+Bien que l’alphabet latin soit le plus utilisé, certaines langues comme
+le wolof, le pulaar, le mandingue et le soninké disposent également d’un
+alphabet fondé sur l’arabe appelé Ajami.
+
+Celui-ci est issu de l’islamisation ancienne des principaux groupes
+musulmans du pays et demeure un moyen important de communication écrite
+pour des personnes qui ne maîtrisent pas le français et qui ont
+fréquenté des écoles coraniques.
+
+Cette situation a créé deux mondes distincts qui convergent peu, chaque
+système d’écriture ayant ses propres usages. L’écriture Ajami est
+principalement utilisée dans les contextes religieux et dans la médecine
+traditionnelle, tandis que l’écriture latine est largement utilisée dans
+le monde numérique, notamment pour la localisation des plateformes en
+ligne.
+
+L’histoire de l’écriture Ajami ainsi que ses usages contemporains ont
+fait l’objet de plusieurs travaux. Ceux-ci ont étudié les défis et les
+perspectives de ces systèmes du point de vue de la préservation
+linguistique et ont souligné le potentiel de cette écriture comme outil
+d’alphabétisation et d’inclusion numérique en Afrique subsaharienne.
+
+Des efforts importants ont donc été consacrés à la réhabilitation de
+cette écriture par la translittération, c’est-à-dire la représentation
+d’un mot, d’une expression ou d’un texte dans un autre système
+d’écriture.
+
+Les difficultés de translittération latin-Ajami ont été étudiées dans le
+cadre de projets de dictionnaires collaboratifs. Le projet Latin2Ajami a
+notamment étudié un algorithme de translittération du latin vers l’Ajami
+fondé sur une table de correspondance. Le projet AjamiXTranslit est allé
+plus loin en proposant une plateforme collaborative de collecte de
+données destinée aux locuteurs natifs ainsi qu’un corpus multilingue
+public de paires de textes latin-Ajami accompagnées de manuscrits
+annotés.
+
+Les auteurs ont également introduit des modèles de translittération
+automatique et de reconnaissance optique de caractères (OCR) adaptés à
+la diversité graphique de l’Ajami. Bien que de petite taille, ce corpus
+est celui qui offre la couverture la plus large des langues sénégalaises
+en écriture Ajami, notamment le wolof, le pulaar et le soninké.
+
+3.2. PRÉSENTATION DES LANGUES
+
+La plupart des langues sénégalaises appartiennent à la famille
+Niger-Congo et la majorité relève soit du groupe atlantique occidental,
+soit du groupe mandingue. Elles présentent une grande diversité
+phonologique, morphologique et orthographique et sont réparties dans
+différentes régions du Sénégal.
+
+3.2.1. Wolof
+
+Le wolof constitue la principale lingua franca du Sénégal. Il est parlé
+par plus de 80 % de la population comme première ou deuxième langue. Il
+appartient à la branche atlantique de la famille Niger-Congo et possède
+de riches alternances morphophonémiques, une harmonie vocalique et un
+usage important de la nasalisation.
+
+La variation orthographique reste un problème, notamment pour les
+diacritiques tels que ñ et η (« ng »). En raison de son importance
+sociolinguistique et des premiers efforts de numérisation, le wolof est
+aujourd’hui la langue sénégalaise disposant du plus grand nombre de
+ressources en TAL.
+
+Il existe deux grandes variétés géographiques du wolof : celle parlée au
+Sénégal et celle parlée en Gambie. Bien que les locuteurs se
+comprennent, les deux variétés sont considérées comme deux langues
+distinctes, chacune possédant son propre code ISO 639-3 : WOL pour le
+wolof sénégalais et WOF pour le wolof gambien.
+
+Le wolof a été adapté à l’alphabet latin malgré une longue tradition
+écrite utilisant l’alphabet arabe sous la forme de l’Ajami, également
+appelé Wolofal. La principale distinction dialectale contemporaine
+oppose les variétés rurales et urbaines. La variété urbaine a largement
+emprunté au français en raison du contact linguistique, ce qui a conduit
+au phénomène d’alternance codique et rend le traitement informatique
+plus difficile.
+
+3.2.2. Pulaar / Fula
+
+Le pulaar, également appelé Fula ou Fulfulde, appartient à la famille
+atlantique et est parlé dans toute l’Afrique de l’Ouest et du Centre. Au
+Sénégal, il est principalement concentré dans la région du Fouta-Toro,
+dont le dialecte est le plus dominant parmi plusieurs variétés
+mutuellement intelligibles.
+
+Le pulaar possède des systèmes complexes de classes nominales, avec plus
+de vingt classes dans certains dialectes, un grand nombre d’extensions
+verbales et des mutations consonantiques conditionnées
+morphologiquement.
+
+D’autres dialectes sont parlés au Sénégal, notamment les dialectes de
+Casamance comme le Fulakunda et le Fulaadu, ainsi que le dialecte du
+Fuuta Jalon, parlé par une importante population guinéenne vivant au
+Sénégal. Sa présence transnationale en fait un candidat idéal pour des
+initiatives régionales de TAL, même si l’harmonisation orthographique
+entre les pays reste incomplète.
+
+3.2.3. Sérère
+
+Le sérère appartient à la branche septentrionale de la famille
+atlantique du phylum Niger-Congo, ce qui le rapproche du wolof et
+particulièrement du pulaar. Les différentes variétés de sérère sont
+parlées par plus d’un million de personnes au Sénégal et en Gambie.
+
+Le terme peut également désigner des populations de l’est du Sénégal
+culturellement proches mais parlant des langues cangin. Reconnu comme
+langue nationale du Sénégal, le sérère possède un système d’écriture
+officiel fondé sur la variété appelée Seereer Siin, c’est-à-dire «
+sérère de la région du Sine », située entre la Petite-Côte au sud de
+Dakar et la Gambie. Cette variété est devenue une sorte de sérère «
+standard ».
+
+Malgré une importante population de locuteurs, le sérère reste très
+sous-représenté dans les corpus numériques. Les efforts de documentation
+augmentent grâce aux collaborations entre communautés et universités,
+mais les ressources destinées aux applications de TAL demeurent très
+limitées.
+
+3.2.4. Diola (Joola)
+
+Le groupe joola comprend plusieurs dialectes, tels que le Joola Foñi,
+dialecte dominant, le Kujamaat Joola, ainsi que le Boulouf, le Fogny et
+le Kasa. Il appartient à la branche bak de l’atlantique et est
+principalement parlé en Casamance.
+
+Il partage certaines caractéristiques typologiques avec le wolof, le
+pulaar et le sérère et présente la particularité, inhabituelle parmi les
+langues Niger-Congo, de ne pas être tonal. Sa diversité morphosyntaxique
+rend particulièrement difficile l’alignement des corpus. La
+standardisation orthographique limitée et la fragmentation dialectale
+contribuent également à la rareté des données.
+
+Le joola est rarement utilisé à l’écrit et est davantage présent sur les
+stations de radio locales, ce qui limite son usage principalement à la
+communication orale quotidienne. Des projets de documentation
+linguistique commencent toutefois à combler cette lacune.
+
+3.2.5. Mandingue (Mandinka)
+
+Le mandingue appartient à la famille mandé et est largement parlé dans
+les régions méridionales du Sénégal et dans les pays voisins. Environ la
+moitié des locuteurs du mandinka vivent en Gambie, où cette langue est
+dominante à l’échelle nationale.
+
+Avec le wolof, le pulaar et le sérère, il fait partie des principales
+langues du Sénégal en nombre de locuteurs.
+
+Ses principales caractéristiques sont proches de celles des autres
+langues mandingues, notamment le bambara : (1) un système tonal fondé
+sur l’opposition entre tons hauts et bas ; (2) une quasi-absence de
+syllabes se terminant par une consonne, à l’exception des syllabes
+terminées par la nasale η ; (3) une gamme très limitée de flexions
+morphologiques ; (4) l’absence de genre grammatical ; (5) un ordre des
+mots extrêmement rigide.
+
+Sa morphologie relativement stable et sa présence régionale offrent des
+possibilités d’apprentissage par transfert à partir de langues mandées
+apparentées telles que le bambara, pour lequel d’importantes ressources
+de TAL sont en cours de développement.
+
+3.2.6. Soninké
+
+Le soninké est l’une des plus anciennes langues écrites d’Afrique de
+l’Ouest. Il appartient à la famille mandé et conserve de fortes
+traditions orales. Il joue un rôle important dans les échanges
+historiques, culturels et économiques entre le Mali, la Mauritanie et le
+Sénégal.
+
+Le soninké est une langue tonale dans laquelle chaque syllabe est
+caractérisée par une hauteur musicale, haute ou basse. Il constitue
+quelque peu une exception au sein des langues mandées, car il est peu
+mutuellement intelligible avec les autres langues mandées.
+
+Les différences entre les différentes variétés dialectales du soninké
+sont cependant relativement faibles et n’empêchent pas
+l’intercompréhension. Il n’existe par ailleurs ni forme standard du
+soninké ni variété dialectale reconnue comme dominante. Malgré des
+ressources numériques limitées, son usage transfrontalier et sa
+morphologie structurée en font une cible prometteuse pour la
+modélisation multilingue.
+
+4.  CONTEXTE DES LANGUES À FAIBLES RESSOURCES ET DISPONIBILITÉ DES
+    DONNÉES
+
+L’écosystème du TAL au Sénégal reste à un stade précoce mais dynamique.
+Trois phases sont visibles : une première période essentiellement locale
+entre 2010 et 2019, l’émergence de collaborations africaines régionales
+autour de 2021, puis une accélération multilatérale à partir de 2022,
+portée notamment par l’inclusion du wolof et du pulaar dans des
+benchmarks multilingues à grande échelle.
+
+Même si la rareté des données et la fragmentation des ressources
+continuent de limiter les progrès, d’importantes initiatives
+institutionnelles et communautaires émergent pour combler ce déficit. La
+mise en place d’une stratégie nationale d’IA représente une étape
+importante pour développer les capacités nationales en intelligence
+artificielle et en gouvernance des données.
+
+Du côté universitaire, plusieurs institutions ont contribué aux
+premières étapes du développement des ressources et de la documentation
+linguistique, soutenant la recherche fondamentale et la formation en
+apprentissage automatique et en TAL.
+
+Les mouvements communautaires ont également joué un rôle essentiel.
+GalsenAI et Masakhane ont notamment piloté des activités ouvertes et
+collaboratives de collecte de données et de modélisation multilingue
+pour les langues africaines. Ces réseaux ont facilité la création de
+jeux de données, d’outils et de publications contribuant à la première
+génération de benchmarks ouverts pour le TAL à faibles ressources.
+
+Dans l’ensemble des publications étudiées, 42 % proviennent du Sénégal,
+19 % d’autres pays africains et 39 % de pays non africains. La
+littérature grise — billets de blog, rapports techniques et pages de
+projets Hugging Face et GitHub — est proportionnellement plus locale, ce
+qui reflète le caractère communautaire du développement pratique des
+ressources.
+
+Le tableau des ressources montre une forte asymétrie entre le wolof et
+les autres langues nationales. Un document GitHub distinct et plus
+exhaustif a été créé afin de suivre les nouveaux jeux de données
+produits continuellement dans ces langues.
+
+5.  EFFORTS ET TÂCHES ACTUELS EN TAL
+
+La participation du Sénégal aux initiatives africaines et mondiales de
+TAL augmente progressivement. Les études empiriques et les jeux de
+données ouverts portent principalement sur les grandes langues
+nationales du pays.
+
+Les chercheurs locaux dominent les tâches spécifiques aux langues qui
+nécessitent une connaissance de la communauté, telles que l’analyse
+syntaxique, les lexiques, la correction orthographique et la
+classification de textes. Les équipes internationales dominent davantage
+les tâches d’infrastructure intégrées dans de grandes chaînes
+multilingues, telles que la reconnaissance automatique de la parole
+(ASR), la traduction automatique (MT), la réponse aux questions (QA) et
+les grands modèles de langage (LLM).
+
+Les tâches pour lesquelles aucun article local n’a été identifié —
+identification de la langue, reconnaissance d’entités nommées,
+vérification des faits et pré-entraînement — constituent des priorités
+directes pour la communauté sénégalaise du TAL.
+
+5.1. IDENTIFICATION DE LA LANGUE
+
+L’identification automatique de la langue (LID) consiste à déterminer
+automatiquement la langue dans laquelle un texte est écrit. Elle
+constitue une étape de prétraitement essentielle dans les chaînes de
+TAL, notamment pour l’exploitation de données collectées sur le Web, la
+constitution de corpus multilingues et l’exécution de tâches ultérieures
+telles que la tokenisation, la traduction automatique et l’analyse des
+sentiments.
+
+Pour les langues africaines, l’identification de la langue présente des
+difficultés particulières : données d’apprentissage limitées, variétés
+linguistiques proches, complexité morphologique, alternance codique et
+données Web bruitées.
+
+AfroLID a été introduit comme une boîte à outils neuronale
+d’identification de langue prenant en charge 517 langues et variétés
+africaines appartenant à 14 familles linguistiques et utilisant cinq
+systèmes d’écriture. Il a été entraîné sur un jeu de données Web
+multidomaine constitué manuellement et couvrant les 50 pays africains,
+avec un score F1 de 95,89 sur des données de test aveugles.
+
+GlotLID-M est un modèle open source couvrant 1 665 langues, dont la
+majorité sont à faibles ressources. Il a été entraîné sur GlotLID-C, un
+corpus soigneusement constitué de 289 millions de phrases couvrant 1 832
+langues, provenant notamment de Wikipédia, de textes religieux et de
+sites d’actualité.
+
+Plus récemment, AfroScope a proposé un cadre unifié pour
+l’identification des langues africaines, avec un jeu de données couvrant
+640 langues africaines, huit familles linguistiques, sept écritures et
+huit domaines. Une approche hiérarchique de désambiguïsation permet
+notamment de résoudre les confusions entre langues et variétés proches.
+
+CommonLingua, un petit modèle d’identification de langue au niveau des
+octets, couvre 334 langues et fonctionne directement sur les octets
+UTF-8 bruts, sans tokenizer. Il prend ainsi en charge plusieurs
+écritures et cible particulièrement les langues disposant de très peu de
+ressources numériques.
+
+Des travaux ont également évalué les capacités de ChatGPT à identifier
+670 langues. Ils montrent que, alors que les performances sont bonnes
+pour les langues disposant de nombreuses ressources, elles se dégradent
+fortement pour les langues africaines et à faibles ressources. Le wolof
+figure parmi les langues pour lesquelles les performances sont
+particulièrement faibles.
+
+La littérature sur l’identification des langues montre donc une
+évolution allant des systèmes fondés sur des caractéristiques vers des
+modèles neuronaux massivement multilingues. Toutefois, un identificateur
+fiable pour les langues nationales sénégalaises autres que le wolof fait
+toujours défaut. L’identification de la langue demeure ainsi un goulot
+d’étranglement susceptible de dégrader toutes les tâches ultérieures.
+
+5.2. ANALYSE SYNTAXIQUE ET TOKENISATION
+
+L’analyse syntaxique est une composante fondamentale du TAL moderne.
+Elle permet aux systèmes de lire, générer et interpréter des textes en
+analysant leur structure grammaticale, les rôles des mots tels que les
+noms, verbes et adjectifs, ainsi que les relations entre eux.
+
+L’analyse syntaxique suppose généralement que l’entrée a déjà été
+tokenisée, c’est-à-dire divisée en unités appelées tokens : mots,
+sous-mots ou symboles.
+
+Pour le wolof, plusieurs travaux ont porté sur la conception
+d’analyseurs morphologiques et syntaxiques fondés sur des techniques à
+états finis et sur la grammaire fonctionnelle lexicale (LFG). Des
+transducteurs à états finis ont été développés pour tokeniser et
+normaliser les textes wolof. Les travaux ont notamment pris en compte
+les expressions à plusieurs mots, les clitiques et les problèmes de
+normalisation.
+
+Des systèmes d’analyse syntaxique fondés sur LFG et FST ont montré une
+couverture intéressante sur des données wolof réelles. Un corpus
+arborescent multilingue parallèle incluant le wolof a également été
+développé dans le cadre du projet ParGram.
+
+Les travaux sur Universal Dependencies (UD) ont constitué une étape
+majeure, permettant au wolof d’être intégré dans des outils neuronaux
+comme Stanza. Ils ont également fourni une base pour des recherches sur
+l’alignement morphologique des tokenizers.
+
+Dans l’ensemble, la recherche sur l’analyse syntaxique du wolof a suivi
+une évolution allant des approches à base de règles vers les approches
+neuronales : les grammaires FST et LFG ont fourni les fondations
+linguistiques formelles, tandis que le treebank UD a permis
+l’intégration dans des outils neuronaux. Les choix effectués lors de la
+segmentation en sous-mots continuent cependant d’influencer la précision
+de tous les modèles ultérieurs.
+
+5.3. CLASSIFICATION DES TOKENS
+
+La classification des tokens est une tâche de compréhension du langage
+naturel dans laquelle une étiquette spécifique est attribuée à chaque
+token, mot ou sous-mot. Elle est utilisée notamment pour la
+reconnaissance d’entités nommées (NER) et l’étiquetage morphosyntaxique
+(POS).
+
+Pour la reconnaissance d’entités nommées, MasakhaNER a fourni l’un des
+premiers grands jeux de données publics et de haute qualité couvrant dix
+langues africaines, dont le wolof. Une approche complémentaire, E-MBERT,
+permet d’étendre Multilingual BERT à de nouvelles langues grâce à
+l’agrandissement du vocabulaire et à la poursuite du pré-entraînement
+sur des données monolingues.
+
+E-MBERT a été évalué sur 27 langues, dont plusieurs non couvertes par
+M-BERT, comme le wolof, le haoussa et l’akan. Il obtient en moyenne une
+amélioration de 23 % du F1 pour les nouvelles langues et de 6 % pour les
+langues déjà présentes dans M-BERT.
+
+Pour le POS, des travaux ont conçu un ensemble d’étiquettes
+morphosyntaxiques pour le wolof et une méthode efficace de création d’un
+corpus de référence semi-automatiquement annoté. AfricaPOS a ensuite
+fourni un important jeu de données POS couvrant 20 langues africaines
+typologiquement diverses, dont le wolof.
+
+Ces efforts font du wolof la seule langue sénégalaise disposant de
+ressources publiées pour la NER et le POS. Le pulaar, le sérère, le
+diola, le mandingue et le soninké restent totalement non couverts à ce
+niveau.
+
+5.4. CLASSIFICATION DE TEXTES
+
+Contrairement à la classification des tokens, qui attribue une étiquette
+à chaque token, la classification de textes attribue une seule étiquette
+à une phrase ou à un texte entier. Il s’agit d’une tâche centrale du
+TAL, utilisée notamment pour le filtrage des spams, l’analyse des
+sentiments et la catégorisation des informations.
+
+5.4.1. ANALYSE DES SENTIMENTS
+
+L’analyse des sentiments, également appelée fouille d’opinions, consiste
+à utiliser le TAL pour identifier et extraire des informations
+subjectives d’un texte afin de déterminer la tonalité émotionnelle de
+son auteur : positive, négative ou neutre.
+
+Elle est utile pour comprendre l’opinion publique sur des produits,
+services et marques en analysant notamment les avis clients, les tickets
+d’assistance et les commentaires sur les réseaux sociaux.
+
+Des travaux sur la pondération des termes ont proposé des méthodes
+visant à améliorer la précision de classification par rapport à TF-IDF
+et IF-IGM.
+
+L’alternance codique étant très fréquente dans les langues sénégalaises,
+notamment avec le français, un lexique étendu de mots et expressions
+français et wolof a été proposé. Le score FWLSA a été introduit comme
+algorithme d’analyse des sentiments fondé sur le lexique français-wolof.
+Il utilise la similarité entre les mots pour traiter les problèmes
+d’orthographe et classe les avis comme positifs ou négatifs selon la
+polarité des mots et expressions.
+
+Une amélioration a ensuite utilisé des trigrammes de caractères afin
+d’améliorer le traitement des conjugaisons et des déclinaisons dans les
+deux langues. D’autres travaux ont proposé un dictionnaire
+français-wolof et un lemmatiseur fondé sur le dictionnaire ainsi qu’une
+méthode à base de modèle de Markov pour identifier les mots exprimant un
+sentiment selon le contexte.
+
+Des lexiques d’opinions intégrant des mots et expressions wolof,
+français et urbains ont également été proposés pour analyser les
+commentaires de la presse sénégalaise en ligne. Le corpus COMFO,
+multilingue et composé de français, d’anglais et de wolof urbain, a été
+créé pour faciliter l’étude des méthodes d’apprentissage supervisé pour
+la classification des sentiments.
+
+Une étude récente a analysé des commentaires de X et Facebook concernant
+la perception des jeunes à propos du coût de l’Internet mobile au
+Sénégal. Les auteurs ont utilisé un modèle multilingue fondé sur
+XLM-RoBERTa.
+
+L’évolution des approches, des méthodes fondées sur les lexiques et les
+modèles classiques vers les modèles neuronaux comme XLM-RoBERTa, est
+nette. Toutefois, aucun travail n’a systématiquement comparé ces
+systèmes sur un même ensemble de test indépendant avec des intervalles
+de confiance. La majorité des jeux de données provient également d’une
+seule plateforme de réseaux sociaux, ce qui limite la généralisation à
+d’autres domaines comme l’agriculture ou la santé.
+
+5.4.2. DÉTECTION DES DISCOURS DE HAINE
+
+La croissance massive et le caractère public des réseaux sociaux, où
+n’importe quel contenu peut être publié et atteindre des millions de
+personnes, rendent nécessaires des méthodes automatiques
+d’identification des contenus inappropriés.
+
+La détection des discours de haine est particulièrement importante
+malgré la complexité et la subjectivité de sa définition. Dans les
+langues à faibles ressources, les systèmes doivent être précis,
+efficaces et rapides, ce qui est particulièrement difficile.
+
+Des travaux ont étudié la détection des discours de haine au moyen de la
+détection de mots-clés dans des corpus audio. L’objectif consiste à
+rechercher dans un corpus audio un ensemble prédéfini de mots associés
+aux discours haineux. L’utilisation d’embeddings acoustiques
+multilingues constitue une approche prometteuse pour mettre rapidement
+en place une détection dans une nouvelle langue peu dotée, comme le
+wolof.
+
+AWOFRO constitue le premier corpus ouvert annoté de 3 510 tweets en
+wolof avec alternance codique. Une autre étude a produit un jeu de
+données de 2 022 tweets wolof-français classés manuellement comme
+abusifs ou non abusifs.
+
+AbuseBERTWoFr est présenté comme le premier modèle de détection des
+messages abusifs sur des tweets mêlant wolof et français. Il a été
+entraîné sur près de 145 000 tweets. Les résultats sont encourageants,
+mais la petite taille du corpus d’évaluation et l’absence de validation
+inter-corpus peuvent conduire à surestimer la capacité de
+généralisation.
+
+5.4.3. CLASSIFICATION DES INTENTIONS
+
+Dans les systèmes de dialogue orientés tâches, la compréhension du
+langage naturel est essentielle pour identifier les objectifs et les
+informations principales de l’utilisateur. Elle est généralement divisée
+en deux sous-tâches : • la classification des intentions, qui consiste à
+attribuer une ou plusieurs étiquettes d’objectif à l’énoncé entier ; •
+le remplissage des slots, qui consiste à extraire certaines valeurs de
+l’énoncé afin de remplir des champs d’information prédéfinis.
+
+Ces deux tâches sont généralement réalisées conjointement afin de
+maximiser leurs performances respectives.
+
+Les benchmarks existants à grande échelle omettent souvent les langues à
+faibles ressources et s’appuient fortement sur des traductions
+anglaises, ce qui entraîne une forte représentation de concepts
+occidentaux.
+
+Injongo est un benchmark multiculturel open source couvrant 16 langues
+africaines, dont le wolof. Il couvre cinq domaines et a été utilisé pour
+des expériences de fine-tuning supervisé et de prompting de LLM
+multilingues.
+
+Un autre travail a créé un jeu de données d’environ 10 000 requêtes de
+service client dans les domaines bancaire et transport, traduites en
+français et en wolof à partir de Banking77. Les résultats sont
+prometteurs, mais peuvent être affectés par des erreurs d’annotation du
+corpus original et par les effets du « translationese », c’est-à-dire
+les caractéristiques stylistiques particulières des textes traduits.
+
+5.4.4. VÉRIFICATION AUTOMATIQUE DES FAITS
+
+La vérification automatique des faits consiste à vérifier la véracité
+d’une affirmation à l’aide de méthodes informatiques. Elle prend
+généralement la forme d’une chaîne en plusieurs étapes : recherche
+d’informations, extraction de preuves et vérification de l’affirmation.
+
+Cette tâche est particulièrement importante dans les sciences sociales,
+car les informations erronées concernant la santé, la culture et les
+affaires publiques touchent fortement les communautés ayant un accès
+limité à l’information.
+
+AfrIFact est présenté comme le premier benchmark multilingue de
+vérification automatique des faits ciblant explicitement les langues
+africaines. Il couvre dix langues, dont le wolof, et comprend plus de 18
+000 affirmations avec des passages de preuve annotés.
+
+Les résultats montrent que même les meilleurs modèles d’embeddings ont
+des capacités limitées de recherche interlinguistique fiable pour les
+langues africaines. Les documents culturels et d’actualité sont plus
+faciles à retrouver que les documents médicaux. Les LLM présentent
+également de faibles performances de vérification multilingue, même si
+le prompting few-shot et le fine-tuning spécifique à la tâche peuvent
+améliorer fortement les résultats.
+
+Dans l’ensemble, les quatre sous-tâches de classification de textes
+montrent une tendance cohérente : les approches fondées sur les lexiques
+et l’apprentissage automatique classique ont été pionnières pour les
+données wolof-français avec alternance codique, tandis que les travaux
+récents utilisent de plus en plus le transfert interlinguistique à
+partir de modèles pré-entraînés multilingues. Le français constitue
+généralement un meilleur pivot que l’anglais pour ces langues.
+
+Les jeux de données restent centrés sur le wolof et de petite taille.
+L’absence de corpus annotés pour le pulaar, le sérère et les trois
+autres langues nationales empêche de vérifier la généralisation des
+résultats. La dépendance aux données issues des réseaux sociaux
+introduit également des biais de domaine et des biais démographiques.
+
+5.5. LEXIQUES ET CORRECTION ORTHOGRAPHIQUE
+
+Écrire de manière claire et correcte peut être difficile,
+particulièrement pour les locuteurs non natifs, car une même idée peut
+être exprimée de nombreuses façons. Une seule erreur orthographique peut
+fortement réduire la lisibilité et la qualité du traitement
+informatique.
+
+Dans les applications de TAL, les textes non normalisés, mal
+orthographiés ou mal numérisés perdent une grande partie de leur valeur
+informationnelle. La correction orthographique automatique vise à
+localiser les mots mal orthographiés et à produire une liste classée de
+corrections possibles.
+
+Les approches de correction orthographique peuvent être divisées en
+trois catégories : • celles fondées sur des règles expertes ; • celles
+utilisant un modèle de contexte permettant de réorganiser les candidats
+de correction ; • celles apprenant les erreurs à partir d’un jeu de
+données d’entraînement.
+
+Malgré des progrès importants pour les langues à faibles ressources, peu
+de travaux ont été consacrés spécifiquement au wolof. Le projet DiLAF a
+permis de développer plusieurs dictionnaires africains en ligne. Un
+correcteur orthographique wolof a également été étudié à partir d’un
+dictionnaire français-wolof et d’un analyseur morphologique du wolof.
+
+Des approches fondées sur des tries, la programmation dynamique et la
+distance de Levenshtein pondérée ont ensuite permis de proposer un
+véritable correcteur orthographique wolof. Cependant, les techniques de
+correction décrites fonctionnent essentiellement au niveau du mot et ne
+prennent pas suffisamment en compte le contexte.
+
+Cette limite est particulièrement importante pour la morphologie
+agglutinante du wolof : plusieurs morphèmes grammaticaux peuvent être
+concaténés dans un seul mot orthographique. Une terminaison incorrecte
+peut donc produire une chaîne qui ressemble à un mot légitime et qu’un
+correcteur lexical peut accepter à tort.
+
+L’intégration d’un modèle de contexte, par exemple un modèle de langage
+n-grammes, permet d’utiliser l’historique des mots précédents. Les
+réseaux neuronaux avec mécanisme d’attention permettent toutefois de
+prendre en compte un contexte plus large, situé des deux côtés du mot
+cible.
+
+La correction orthographique peut alors être modélisée comme une tâche
+de traduction, passant d’un texte bruité ou mal orthographié à un texte
+correctement écrit. Cette approche est prometteuse mais nécessite
+généralement un corpus parallèle de données bruitées et de données
+correctes, ce qui est difficile à obtenir pour une langue à faibles
+ressources.
+
+Pour contourner ce problème, Beqi propose de générer des données
+synthétiques à partir d’expressions régulières et de données de départ
+récupérées sur les réseaux sociaux. Des modèles séquence-à-séquence
+fondés sur LSTM et Transformers ont été évalués pour la correction
+orthographique du wolof.
+
+D’autres travaux ont utilisé des modèles Transformer et des réseaux
+neuronaux pour convertir des phrases mal orthographiées en phrases
+correctes. Un jeu de données public de 3 400 paires de phrases, avec du
+wolof informel d’un côté et du wolof standard de l’autre, a ensuite été
+publié afin d’aider les modèles à comprendre la manière dont le wolof
+est réellement écrit en ligne.
+
+La normalisation du texte est une étape fondamentale du traitement des
+langues sous-dotées, notamment lorsque les orthographes sont
+inconsistantes. Une base lexicale centralisée et régulièrement mise à
+jour est donc essentielle.
+
+Le projet iBaatukaay visait à créer une base lexicale multilingue
+collaborative sur le Web pour les langues africaines, en particulier les
+langues sénégalaises. Le projet présentait 25 langues autochtones
+sénégalaises, dont trois avaient été retenues au lancement : wolof,
+pulaar et bambara.
+
+Sentermino a ensuite été lancé comme plateforme terminologique destinée
+à centraliser, harmoniser et fournir une terminologie scientifique et
+technique validée et adaptée aux langues nationales.
+
+Ces efforts de correction orthographique et de développement de lexiques
+répondent au même goulot d’étranglement fondamental qui limite la
+traduction automatique et la modélisation linguistique pour la
+reconnaissance vocale : l’absence d’une référence écrite propre et
+standardisée pour le wolof.
+
+5.6. TRADUCTION AUTOMATIQUE
+
+Un système de traduction automatique convertit une séquence textuelle,
+ou une source audio, d’une langue source vers une langue cible. Pendant
+longtemps, les systèmes de traduction automatique statistique ont dominé
+avant l’émergence de la traduction automatique neuronale, qui a
+progressivement obtenu de meilleures performances.
+
+La qualité de ces systèmes reste étroitement liée à la quantité et à la
+qualité des données utilisées pour leur conception.
+
+NTREX-128 a été publié pour évaluer la traduction automatique depuis
+l’anglais vers 128 langues cibles, avec environ 2 000 phrases par
+langue, dont le wolof. SMOL propose quant à lui 6,1 millions de tokens
+d’entraînement traduits dans plus de 120 langues sous-dotées, dont le
+wolof et le pulaar.
+
+Les systèmes modernes de traduction automatique les plus avancés
+utilisent des architectures séquence-à-séquence avec mécanismes
+d’attention et Transformers.
+
+Très peu d’études locales ont spécifiquement ciblé les langues
+sénégalaises. Les premiers travaux sur la traduction wolof-français ont
+introduit un corpus parallèle de 70 000 phrases, utilisé pour construire
+des représentations de mots et des modèles de traduction basés sur LSTM.
+
+D’autres travaux ont proposé un système LSTM évalué avec la métrique
+BLEU. Celle-ci est généralement plus pertinente pour l’évaluation de
+systèmes de traduction automatique que l’accuracy.
+
+Le corpus initial a ensuite été étendu à 83 000 phrases, permettant
+d’entraîner deux systèmes Transformer pour les directions français→wolof
+et wolof→français. Une plateforme de traduction appelée SenTekki a été
+créée à partir de ce modèle afin de permettre au public d’interagir avec
+le système via une interface Web. Un service Web RESTful a également été
+développé pour permettre à d’autres applications d’intégrer les
+fonctions de traduction.
+
+Cependant, les jeux de données français-wolof créés localement n’ont pas
+été rendus publics, ce qui rend la reproductibilité difficile et oblige
+les chercheurs à reconstruire les données d’entraînement pour chaque
+nouvelle étude.
+
+Une exception notable est MudawanSn, premier corpus parallèle de
+traduction créé localement et publié ouvertement. Il s’agit d’un corpus
+wolof-arabe de référence contenant 1 271 paires de phrases traduites
+manuellement à partir de textes d’actualité sénégalais et vérifiées par
+un processus d’alignement interlinguistique. Il ouvre une nouvelle
+direction de traduction wolof↔arabe et montre qu’un corpus parallèle
+local soigneusement élaboré peut être produit et partagé ouvertement
+même dans un contexte à faibles ressources.
+
+Les résultats de traduction automatique publiés localement montrent que
+les performances sont principalement déterminées par la taille du corpus
+plutôt que par l’architecture seule. Le meilleur résultat publié pour
+français→wolof sur une évaluation correctement séparée atteint un score
+BLEU de 26,38 après fine-tuning de SMALL-100 sur 175 000 phrases
+parallèles.
+
+Le principal goulot d’étranglement n’est donc plus nécessairement un
+manque de sophistication des modèles, mais un manque de données. La
+création de corpus parallèles spécifiques aux domaines de la santé, du
+droit et de l’éducation pourrait apporter davantage de bénéfices
+pratiques que l’augmentation de la taille des données générales.
+
+Les modèles multilingues pré-entraînés constituent une autre piste
+importante. Ils permettent de transférer des connaissances entre langues
+similaires. Plusieurs modèles multilingues incluent désormais le wolof.
+
+Toucan, par exemple, prend en charge de nombreuses paires de langues
+africaines et a été construit à partir de modèles pré-entraînés sur 517
+langues africaines. M2M-100 a été conçu pour traduire entre 100 langues
+sans dépendre nécessairement de l’anglais comme langue pivot. SMALL-100
+est une version plus petite et plus rapide de M2M-100.
+
+Le projet No Language Left Behind a ensuite étendu cette direction avec
+un modèle capable de traduire entre 200 langues. Des travaux plus
+récents ont développé des représentations multilingues et multimodales
+couvrant plusieurs milliers de variétés linguistiques, ainsi que des
+systèmes de traduction capables de prendre en charge plus de 1 600
+langues.
+
+Les systèmes commerciaux jouent également un rôle croissant. Google
+Translate a ajouté le wolof à son offre. DeepL propose également le
+wolof. Au Sénégal, Baamtu Technologies et LAfricaMobile ont développé
+des systèmes propriétaires de traduction pour les langues locales. Le
+système Firilma, développé par le CLAD à Dakar, propose également une
+traduction français-wolof.
+
+Ces évolutions représentent à la fois une opportunité et une menace pour
+les acteurs locaux, qui doivent rapidement adapter leur positionnement
+stratégique.
+
+5.7. RÉPONSE AUX QUESTIONS ET SYSTÈMES DE DIALOGUE
+
+Les systèmes de dialogue permettent aux utilisateurs d’interagir en
+langage naturel, par texte ou par voix, pour accomplir des tâches
+spécifiques — effectuer une réservation, obtenir une information,
+commander un service — ou simplement converser.
+
+Les pratiques modernes combinent fréquemment les systèmes orientés
+tâches et les conversations ouvertes au sein d’un même assistant. Les
+grands modèles de langage constituent aujourd’hui l’ossature de fait des
+chatbots modernes.
+
+Malgré les avancées technologiques, la modélisation du dialogue reste
+difficile. Les agents conversationnels doivent gérer un grand nombre de
+sujets, produire des réponses pertinentes et s’adapter à des contextes
+linguistiques et culturels variés. Les phénomènes propres au dialogue —
+interactions multiples, initiative, ancrage, corrections — nécessitent
+de grandes quantités de données et des architectures robustes et
+adaptatives.
+
+IrokoBench est un benchmark humainement traduit pour 17 langues
+africaines à faibles ressources. Il couvre trois tâches : inférence en
+langage naturel, raisonnement mathématique et réponse à des questions à
+choix multiple. Les évaluations montrent un écart important entre les
+langues à ressources élevées, comme l’anglais et le français, et les
+langues africaines.
+
+Le wolof figure parmi les langues les moins performantes, notamment en
+raison de la faible quantité de données publiques disponibles sur le Web
+et de leur qualité généralement médiocre.
+
+Des travaux ont également montré que les langues africaines ne sont pas
+toutes également sous-dotées. Parmi 42 langues africaines et 23 jeux de
+données publics, certaines langues sont systématiquement mieux
+représentées que la grande majorité des autres.
+
+MultiBLiMP fournit un benchmark morphosyntaxique multilingue couvrant
+101 langues, dont le wolof. Il permet de tester finement l’accord
+sujet-verbe, l’attribution des cas et l’accord déterminant-nom. Les
+résultats montrent que les LLM actuels ont encore de faibles
+performances sur les langues morphologiquement complexes et à faibles
+ressources comme le wolof.
+
+MERLIN propose une approche d’alignement progressif entre un encodeur
+textuel multilingue et un grand modèle de langage génératif. Cette
+méthode améliore sensiblement les performances sur les tâches de
+raisonnement mathématique pour les langues africaines.
+
+La collecte de données demeure néanmoins un enjeu majeur. Des jeux de
+données de dialogue de qualité ont été créés pour plusieurs langues
+africaines, dont le wolof. AfriQA constitue un premier jeu de données de
+questions-réponses interlinguistiques centré sur les langues africaines,
+avec plus de 12 000 exemples couvrant dix langues, dont le wolof.
+
+Belebele propose une compréhension de lecture multilingue couvrant 122
+variantes linguistiques, dont le wolof. Ces travaux montrent
+l’importance du transfert interlinguistique mais également la difficulté
+de déterminer quelles données interlinguistiques doivent être incluses
+dans l’entraînement.
+
+Les grands modèles de langage doivent également être fine-tunés sur des
+données d’instructions afin de mieux suivre les consignes et de produire
+des interactions plus adaptées. La collecte de telles données est
+particulièrement coûteuse, car elle exige des instructions et
+annotations humaines.
+
+Le projet AYA a réuni près de 3 000 participants de plus de 100 pays et
+a permis de constituer une importante collection de données
+d’instructions rédigées par des locuteurs natifs. Le wolof a ensuite été
+ajouté grâce à l’implication de la communauté GalsenAI.
+
+Toutefois, les données wolof n’étaient pas suffisamment abondantes pour
+être incluses dans l’entraînement initial de certains modèles AYA. Une
+situation similaire s’est produite dans le projet AfriqueLLM, où les
+langues n’atteignant pas un seuil minimal de données ont été exclues.
+
+BLOOM constitue historiquement l’un des premiers grands modèles de
+langage ouverts à avoir inclus le wolof dans son corpus d’entraînement.
+Il a été entraîné sur ROOTS, un corpus multilingue soigneusement
+organisé couvrant 46 langues naturelles, dont le wolof.
+
+MADLAD-400 a ensuite proposé un jeu de données monolingue de trois
+billions de tokens couvrant 419 langues, dont le wolof et le pulaar.
+FineWeb2 a élargi cette direction avec un corpus couvrant plus de 1 000
+langues.
+
+Des travaux récents ont produit des modèles comme AfroLM, SERENGETI,
+Cheetah, Goldfish et Tiny Aya, avec des stratégies allant du
+pré-entraînement multilingue au pré-entraînement monolingue spécialisé.
+
+Le constat général est récurrent : le wolof bénéficie de son inclusion
+dans des benchmarks continentaux et mondiaux grâce notamment à l’action
+des communautés locales, mais il reste souvent parmi les langues les
+moins performantes en raison de la rareté et de la faible qualité des
+données Web. Le principal levier d’amélioration réside donc davantage
+dans la création et la curation de données ciblées que dans l’innovation
+architecturale seule.
+
+Les agents conversationnels peuvent néanmoins constituer un levier
+stratégique de développement socio-économique au Sénégal. L’intégration
+de la parole et du langage dans des systèmes adaptés aux réalités
+locales pourrait améliorer l’accès aux services numériques dans des
+secteurs tels que : • le commerce : automatisation du service client,
+recommandations intelligentes et optimisation des ventes ; • la santé :
+assistance médicale numérique et accès facilité à l’information ; • la
+banque et la fintech : simplification des transactions et assistance aux
+utilisateurs ; • l’éducation : apprentissage en ligne dans les langues
+locales, tutoriels interactifs et soutien à la littératie numérique.
+
+AWA est présenté comme un assistant d’IA capable de converser en wolof.
+Avant AWA, une preuve de concept d’agent conversationnel wolof avait
+déjà été développée avec une architecture modulaire pour fournir des
+informations aux clients d’un opérateur de télécommunications.
+
+Pour réduire les coûts de collecte manuelle de données synthétiques, une
+approche fondée sur le paradigme translate-train a ensuite été proposée.
+Un moteur de génération de chatbots basé sur Rasa et un système de
+traduction interne ont permis de projeter des annotations vers le wolof.
+
+Des chatbots spécialisés ont également été développés pour des sujets de
+santé, notamment la maladie de von Willebrand et l’hypertension. Le
+chatbot Saytu Hemophilie est un système bilingue français-wolof destiné
+à sensibiliser à l’hémophilie au Sénégal. Il utilise une architecture
+modulaire ASR → NLU → génération de réponse et prend en charge les
+interactions textuelles et vocales.
+
+Une telle architecture est plus économe en données que les LLM, mais
+souffre d’une isolation des composants et de la propagation des erreurs
+: chaque module doit être optimisé séparément et une erreur dans un
+composant peut affecter tous les composants suivants.
+
+Oolel constitue une alternative open source à certains systèmes fermés
+et repose sur Qwen 2.5. Il fait partie des premiers modèles de langage
+open source en wolof combinant des technologies modernes d’IA avec une
+expertise linguistique approfondie du wolof.
+
+5.8. TRAITEMENT DE LA PAROLE
+
+Le traitement de la parole analyse et manipule les signaux vocaux
+humains à l’aide de technologies numériques. Il comprend notamment la
+reconnaissance automatique de la parole (ASR), la synthèse vocale et la
+reconnaissance des locuteurs. Il est utilisé dans les assistants vocaux
+et les services de transcription.
+
+Comme les autres tâches de TAL, le traitement de la parole a été
+profondément transformé par les approches d’apprentissage profond.
+Celles-ci nécessitent toutefois beaucoup de données, ce qui a entraîné
+d’importants efforts de collecte et de développement de méthodes plus
+efficaces.
+
+5.8.1. RECONNAISSANCE AUTOMATIQUE DE LA PAROLE
+
+La transcription automatique de la parole, quels que soient le locuteur
+et l’environnement, reste un problème non entièrement résolu. Cependant,
+la technologie ASR est désormais suffisamment mature pour de nombreuses
+applications pratiques.
+
+Des travaux anciens ont étudié la reconnaissance de la parole en wolof
+avec le logiciel open source Julius. Une approche fondée sur les modèles
+de Markov cachés et un modèle de langage utilisant un dictionnaire de
+prononciation et des contraintes syntaxiques a été utilisée.
+
+Le projet ALFFA a ensuite été lancé pour développer des technologies de
+parole efficaces pour les langues africaines. Il a permis de créer des
+systèmes ASR et TTS pour plusieurs langues, dont le wolof.
+
+Des modèles spécifiques ont été entraînés sur environ 18 000 énoncés
+enregistrés représentant 21,3 heures de parole, constituant l’un des
+premiers systèmes de reconnaissance continue à grand vocabulaire pour le
+wolof.
+
+Les difficultés identifiées incluent la faible quantité de parole
+transcrite, les problèmes de normalisation écrite, le manque de
+ressources textuelles pour la modélisation linguistique et les
+caractéristiques spécifiques des langues, notamment les tons et la
+morphologie.
+
+Des techniques d’augmentation de données par perturbation de la vitesse
+ont été utilisées pour réduire les effets du manque de ressources. Les
+données et les scripts du projet ALFFA ont été rendus accessibles au
+public, ce qui a fortement contribué à l’écosystème local du TAL.
+
+Le projet WAXAL a ensuite publié environ 1 250 heures de parole
+transcrite dans 14 langues subsahariennes, dont le wolof et le fula. Un
+problème majeur d’alignement concernait initialement les données wolof,
+problème ensuite corrigé grâce à la communauté GalsenAI.
+
+Des modèles auto-supervisés multilingues ont également été utilisés pour
+traiter plusieurs langues africaines. Les stratégies tenant compte
+explicitement de la langue peuvent réduire la confusion entre langues et
+améliorer les performances ASR.
+
+Le programme AI4D-Africa Language Program avait trois objectifs
+principaux : • encourager la collecte et la curation participatives de
+jeux de données linguistiques ; • soutenir des chercheurs pendant
+plusieurs mois pour créer des jeux de données annotés ; • organiser des
+compétitions d’apprentissage automatique sur la base de ces jeux de
+données.
+
+Le hackathon AI4D Baamtu Datamation Automatic Speech Recognition in
+Wolof a réuni plus de 200 participants et a conduit à un modèle ASR
+atteignant un taux d’erreur sur les mots (WER) de 0,110.
+
+Meta a également développé le projet Massively Multilingual Speech
+(MMS), qui a fortement augmenté le nombre de langues prises en charge.
+Omnilingual ASR a ensuite étendu cette couverture à plus de 1 600
+langues, dont le wolof et le fula, avec une architecture conçue pour
+être extensible aux langues disposant de très peu de données.
+
+Orange s’est également intéressé aux langues locales et a annoncé des
+partenariats visant à améliorer la compréhension des langues régionales
+africaines par les modèles de langage.
+
+Des modèles Whisper ont été adaptés au wolof, notamment dans le domaine
+de la santé maternelle et reproductive. L’adaptation LoRA permet de
+spécialiser les modèles avec moins de ressources de calcul.
+
+Des travaux d’Orange ont également proposé un modèle HuBERT
+auto-supervisé entraîné sur près de 60 000 heures de parole non annotée
+dans 21 langues et dialectes d’Afrique subsaharienne, dont le wolof et
+le pulaar.
+
+Un corpus d’environ 1,4 To de parole wolof brute a été nettoyé pour
+obtenir 860 heures d’audio spontané de haute qualité. Le
+pré-entraînement continu de HuBERT sur ces données améliore les
+performances ASR tout en utilisant moins de calcul spécifique à la
+langue.
+
+M-Kiriku ASR est un modèle open source couvrant explicitement le wolof,
+le pulaar et le sérère. Entraîné sur 150 heures de parole multilingue
+couvrant l’agriculture, la banque, la vie urbaine et les conversations
+quotidiennes, il obtient des WER de 8,56 % pour le wolof, 24,45 % pour
+le pulaar et 19,80 % pour le sérère.
+
+L’écart très important entre les systèmes ASR publiés pour le wolof
+s’explique par plusieurs facteurs : la profondeur du fine-tuning
+spécifique à la langue, le vocabulaire et la tokenisation, ainsi que le
+domaine des données d’entraînement.
+
+Les systèmes entraînés directement sur la parole wolof bénéficient d’une
+adaptation des représentations au domaine. L’extension du vocabulaire
+avec les caractères propres au wolof permet également d’éviter certaines
+erreurs de fragmentation des sous-mots.
+
+La littérature ASR pour les langues sénégalaises montre trois
+changements de paradigme : les systèmes HMM entraînés sur quelques
+dizaines d’heures, le pré-entraînement auto-supervisé sur des dizaines
+de milliers d’heures de parole non annotée et les architectures
+encodeur-décodeur inspirées des LLM.
+
+Le wolof dispose désormais d’une chaîne ASR ouverte relativement
+crédible. L’extension d’une couverture comparable au pulaar, au sérère
+et aux trois autres langues nationales constitue la prochaine priorité.
+
+5.8.2. SYNTHÈSE VOCALE
+
+La synthèse vocale, ou text-to-speech (TTS), est l’opération inverse de
+l’ASR : elle transforme un texte en forme d’onde acoustique.
+
+Elle est utilisée dans les modèles de langage parlés, les assistants
+vocaux et la lecture automatique de textes. Elle améliore
+considérablement l’inclusion dans l’accès à l’information.
+
+Des travaux anciens ont étudié la synthèse vocale wolof et ont produit
+un système TTS de base avec Festival.
+
+Le premier jeu de données TTS wolof ouvert a ensuite été constitué à
+partir des enregistrements de deux acteurs natifs du wolof, un homme et
+une femme. Chaque acteur a enregistré plus de 20 000 phrases.
+
+La communauté GalsenAI a proposé une version nettoyée du corpus, en
+supprimant le bruit, les emojis, certains caractères spéciaux et les
+enregistrements de qualité insuffisante. Un modèle TTS fondé sur xTTS-v2
+a ensuite été entraîné et rendu public.
+
+D’autres acteurs locaux, comme Concree, ont développé AdiaTTS à partir
+de ParlerTTS. Son modèle a été entraîné sur 40 heures de parole wolof.
+
+WAXAL-TTS propose plus de 235 heures d’enregistrements de qualité studio
+dans 13 langues subsahariennes, dont le wolof et le fula, ce qui en fait
+l’un des plus grands corpus TTS multilingues publics pour les langues
+africaines.
+
+La construction de chaînes TTS nécessite également un prétraitement
+graphème-phonème (G2P) robuste. La bibliothèque africa-g2p fournit un
+système fondé sur des règles capable de convertir des textes dans plus
+de 400 langues africaines en unités phonémiques ou en alphabet
+phonétique international.
+
+AI Hub Senegal a développé Kiriku-Wolof-TTS et Kiriku-Pulaar-TTS avec
+l’architecture VITS. Kiriku-Pulaar-TTS est présenté comme le premier
+système TTS open source pour le pulaar.
+
+Oolel-Voice est un modèle TTS wolof permettant notamment le clonage
+vocal et le contrôle du ton, du rythme et de l’émotion.
+
+À l’échelle mondiale, OmniVoice prend en charge plus de 600 langues,
+dont le wolof, le wolof gambien et le pulaar.
+
+La synthèse vocale wolof a progressé rapidement : plusieurs systèmes
+open source existent aujourd’hui, un grand corpus multilingue de qualité
+studio est disponible et une bibliothèque G2P dédiée est accessible
+publiquement. En revanche, les systèmes TTS pour le pulaar, le sérère et
+les trois autres langues nationales restent beaucoup moins développés.
+
+5.8.3. SYSTÈMES DE DIALOGUE PARLÉ
+
+Un modèle de dialogue parlé est un système capable de générer des
+réponses verbales intelligentes à partir d’une entrée vocale. Il possède
+deux composants essentiels absents d’un système de dialogue textuel : un
+système de reconnaissance vocale et un module de synthèse vocale.
+
+Les systèmes de dialogue parlé constituent l’une des formes les plus
+directes d’interaction homme-machine et présentent un potentiel
+considérable en Afrique, puisque les langues africaines sont davantage
+parlées qu’écrites.
+
+La première preuve de concept d’un système de dialogue wolof documentée
+dans la littérature a utilisé un modèle de reconnaissance vocale interne
+entraîné sur 132 heures de données, dont un tiers de données de
+référence et deux tiers de données synthétiques.
+
+Pour répondre à l’utilisateur, le système utilisait des messages
+préenregistrés plutôt qu’un module de synthèse vocale.
+
+L’ajout de la voix augmente la complexité de l’architecture et accentue
+la propagation des erreurs. Une possibilité consiste à remplacer les
+modules ASR et NLU par un composant unique qui associe directement
+l’entrée audio à l’intention correspondante.
+
+Un premier jeu de données wolof de classification des intentions
+parlées, contenant plus de quatre heures de requêtes de service client,
+a été publié. Cette ressource ouvre la voie à la compréhension du
+langage parlé en wolof.
+
+Une autre approche consiste à concevoir une architecture entièrement de
+bout en bout qui transforme directement l’audio d’entrée en audio de
+sortie. Les modèles de langage de la parole s’inscrivent dans cette
+direction.
+
+Des travaux ont présenté un premier modèle de langage vocal pour le
+wolof accompagné d’un corpus de 860 heures de parole spontanée de haute
+qualité.
+
+La communauté GalsenAI a également introduit un jeu de données de
+détection de mots-clés couvrant les six langues nationales. Cette
+ressource étend le jeu de données Speech Commands et vise notamment les
+applications IoT et robotiques.
+
+Les systèmes de commande vocale peuvent être distingués des systèmes de
+dialogue parlé, car ils répondent à des requêtes sans chercher à
+maintenir une continuité conversationnelle dans le temps.
+
+Dans l’ensemble, la recherche sur le dialogue parlé suit une évolution
+claire : les architectures modulaires ASR → NLU → génération de réponse
+ont permis les premiers prototypes wolof, mais elles sont limitées par
+la propagation des erreurs ; les approches de bout en bout et les Speech
+LLM promettent davantage de fluidité mais nécessitent beaucoup plus de
+ressources.
+
+RÉSUMÉ DE LA COUVERTURE INTERLANGUE ET INTERTÂCHE
+
+Le tableau 2 synthétise la couverture des ressources pour les six
+langues nationales. Un cercle plein indique qu’au moins une ressource,
+un outil ou un modèle dédié existe ; un marqueur partiellement rempli
+indique une couverture minimale ou partielle ; un tiret indique
+qu’aucune ressource publiée n’a été identifiée.
+
+Le tableau rend immédiatement visible l’asymétrie entre le wolof et les
+autres langues. Le wolof possède une forme de couverture dans toutes les
+catégories de tâches, tandis que les cinq autres langues bénéficient
+collectivement d’une couverture complète essentiellement pour la
+détection de mots-clés, seule tâche pour laquelle un jeu de données
+couvrant simultanément les six langues a été publié.
+
+6.  ÉTUDE DE CAS : CHAÎNES DE TRAITEMENT TAL POUR LES SCIENCES SOCIALES
+
+Le traitement automatique du langage possède un potentiel considérable
+pour transformer les méthodologies des sciences sociales,
+particulièrement dans les contextes africains multilingues comme celui
+du Sénégal.
+
+Les outils de TAL peuvent réduire le temps, le coût et la charge
+cognitive associés à la recherche qualitative tout en élargissant
+l’accès aux données linguistiques collectées dans les langues
+nationales.
+
+La recherche sociale de terrain au Sénégal repose généralement sur des
+entretiens approfondis, des groupes de discussion et des observations
+participantes conduits dans plusieurs langues, souvent le wolof et le
+français. La transcription et la traduction manuelles de ces données
+constituent parmi les étapes les plus longues du processus de recherche.
+
+Pour éviter que cette étape ne devienne un obstacle à l’exploitation des
+données, les chercheurs prévoient généralement dans leurs budgets le
+coût de transcription des entretiens conduits dans les langues
+nationales. Pour gagner en efficacité, les entretiens réalisés dans une
+langue locale sont souvent transcrits par de jeunes chercheurs,
+doctorants ou étudiants en linguistique, qui comprennent la langue des
+répondants.
+
+Les difficultés de transcription des données d’enquête dans les langues
+locales conduisent les chercheurs à privilégier l’analyse thématique
+plutôt que l’analyse lexicale, laquelle nécessite une transcription
+manuelle.
+
+L’intégration de systèmes ASR et de traduction automatique peut
+fortement réduire le temps et les coûts de transcription tout en
+conservant la fidélité multilingue.
+
+Les entretiens déjà transcrits pourraient constituer des corpus
+intéressants pour entraîner des systèmes ASR, mais les données
+personnelles qu’ils contiennent rendent leur collecte et leur
+réutilisation difficiles.
+
+L’alignement automatique et l’annotation des métadonnées peuvent
+également faciliter l’analyse des corpus, notamment pour identifier les
+thèmes récurrents ou les sentiments exprimés par les répondants selon
+les régions.
+
+L’automatisation de l’analyse qualitative soulève cependant des
+questions éthiques et de confidentialité, en particulier lorsque les
+données sont sensibles ou permettent d’identifier des personnes.
+
+Une revue consacrée au TAL pour les sciences sociales propose un cadre
+en trois niveaux : prétraitement et représentation des textes non
+structurés, extraction d’informations sémantiques, puis utilisation de
+ces informations pour des analyses sociologiques et politiques.
+
+Les méthodes classiques, telles que les dictionnaires, les modèles de
+sujets et les classifieurs supervisés, ainsi que les approches modernes
+de deep learning, notamment les embeddings contextuels, les Transformers
+et les LLM, permettent aux chercheurs de travailler à une échelle sans
+précédent tout en révélant des phénomènes complexes.
+
+Ces phénomènes peuvent concerner les biais, la culture, les
+comportements politiques, la polarisation en ligne et l’action
+collective.
+
+Les principaux défis méthodologiques comprennent la représentativité,
+les biais des modèles et leur interprétabilité. Les LLM occupent
+désormais une place croissante dans l’annotation, la conception de
+recherches et la simulation.
+
+Ils sont utilisés pour le codage de textes à grande échelle, la
+génération de données synthétiques et la simulation de jugements
+humains. Leur utilisation soulève néanmoins des questions non résolues
+concernant la fiabilité, la validité, la reproductibilité et la dérive
+des modèles.
+
+Les travaux méthodologiques récents recommandent donc des cadres
+rigoureux pour l’utilisation des LLM dans la recherche empirique. Parmi
+les bonnes pratiques figurent la description transparente des modèles,
+la validation systématique par rapport à des annotations humaines de
+référence et la prise en compte explicite du caractère non déterministe
+des systèmes.
+
+Ces recommandations sont particulièrement importantes pour les langues à
+faibles ressources comme le wolof, car un comportement de modèle
+insuffisamment validé pourrait déformer de manière disproportionnée les
+résultats scientifiques.
+
+7.  DISCUSSION ET PERSPECTIVES
+
+7.1. DÉFIS
+
+Malgré la dynamique croissante, le développement du TAL pour les langues
+nationales sénégalaises fait face à plusieurs défis interdépendants liés
+aux données, à la méthodologie, aux infrastructures et à la gouvernance.
+
+RARETÉ ET QUALITÉ DES DONNÉES
+
+La limitation la plus critique reste la rareté de données linguistiques
+de haute qualité et standardisées. Les corpus existants sont fragmentés
+entre plusieurs institutions et manquent souvent de taille suffisante,
+de métadonnées ou de représentativité.
+
+De nombreuses sources textuelles sont informelles ou spécialisées, par
+exemple les textes religieux ou les publications sur les réseaux
+sociaux, ce qui introduit des biais stylistiques.
+
+Pour la parole, les enregistrements sont limités à la fois en durée et
+en diversité des locuteurs. L’annotation est également lente en raison
+du manque de linguistes formés dans les différentes langues et de
+ressources financières limitées.
+
+La progression réalisée à ce jour souligne à la fois les avancées
+rapides et les inégalités persistantes. Le wolof bénéficie de jeux de
+données relativement plus importants et d’une meilleure visibilité dans
+les benchmarks continentaux, tandis que les autres langues nationales
+restent à un stade exploratoire.
+
+COMPLEXITÉ LINGUISTIQUE ET VARIATION ORTHOGRAPHIQUE
+
+La diversité structurelle des langues sénégalaises crée des difficultés
+spécifiques de modélisation. Les contrastes tonals, les alternances
+morphophonémiques et la morphologie agglutinante influencent la
+tokenisation et la segmentation en sous-mots.
+
+Les conventions orthographiques continuent également d’évoluer et sont
+encodées de manière inconsistante selon les plateformes numériques.
+L’absence de systèmes de translittération standardisés complique
+davantage l’intégration des données entre dialectes et systèmes
+d’écriture et renforce la domination du wolof.
+
+INFRASTRUCTURES DE CALCUL LIMITÉES
+
+Les progrès durables nécessitent un accès à des infrastructures modernes
+de calcul et à des services cloud pour l’entraînement et l’évaluation
+des modèles.
+
+Bien que le gouvernement ait investi dans une infrastructure nationale
+de calcul, celle-ci peine à devenir pleinement opérationnelle et la
+plupart des universités locales disposent encore de matériels limités ou
+obsolètes.
+
+La dépendance à des services d’hébergement étrangers soulève également
+des questions de souveraineté des données et de durabilité.
+
+RENFORCEMENT DES CAPACITÉS ET MANQUE DE COMPÉTENCES
+
+La disponibilité de chercheurs et d’ingénieurs formés au TAL demeure
+limitée. Une étude récente sur les talents en IA montre que l’Afrique de
+l’Ouest connaît d’importantes pénuries dans plusieurs catégories de
+compétences essentielles.
+
+L’expertise linguistique et culturelle obtient notamment un score de
+disponibilité particulièrement faible. Malgré une forte présence
+régionale dans les dépôts open source d’IA, le nombre de praticiens
+expérimentés reste insuffisant.
+
+Les programmes universitaires seuls ne suffisent pas à produire
+suffisamment de professionnels immédiatement opérationnels. La fuite des
+cerveaux aggrave encore la situation : des chercheurs expérimentés
+migrent vers des institutions internationales mieux financées, attirés
+par des salaires plus élevés et de meilleures opportunités de doctorat.
+
+Il en résulte un grand nombre de profils juniors mais un manque critique
+de mentors expérimentés et de responsables techniques.
+
+VISIBILITÉ DE LA RECHERCHE LOCALE
+
+La recherche locale souffre également d’un manque de visibilité, la
+majorité des travaux n’étant pas publiés dans les grandes conférences
+internationales.
+
+Les chercheurs gagneraient à cibler davantage des conférences et revues
+majeures telles que NeurIPS, AAAI, ICLR, ICML, IJCAI, Interspeech,
+EMNLP, ACL et TACL.
+
+De nombreux articles sont également protégés par des paywalls, ce qui
+complique leur accès pour les chercheurs ne disposant pas d’abonnements
+institutionnels. Cette situation limite la reproductibilité et
+l’adoption des travaux par la communauté.
+
+DÉFIS ÉTHIQUES, JURIDIQUES ET DE GOUVERNANCE
+
+Les cadres éthiques et de gouvernance pour les données linguistiques
+restent insuffisamment développés. Les questions de consentement, de
+propriété culturelle et de propriété intellectuelle sont
+particulièrement importantes pour les corpus issus des traditions orales
+et de la recherche sociale.
+
+Le respect des principes de la Commission de protection des données
+personnelles (CDP) et de la Société sénégalaise du droit d’auteur et des
+droits voisins (SODAV) exige une coordination institutionnelle.
+
+Sans cet alignement, les risques de mauvaise utilisation des données et
+de recherche extractive persistent. Le rapport UNESCO sur l’état de
+préparation à l’IA souligne ainsi la nécessité d’un organisme centralisé
+fort de gouvernance de l’IA et des données, accompagné de comités
+techniques sectoriels et d’un contrôle éthique.
+
+7.2. OPPORTUNITÉS ET ORIENTATIONS FUTURES
+
+Bien que l’écosystème sénégalais de l’IA reste émergent, la convergence
+de la volonté politique, de l’engagement communautaire et de l’expertise
+universitaire crée un environnement favorable à une croissance durable.
+
+DÉVELOPPEMENT INFORMÉ PAR LA LINGUISTIQUE ET LA TYPOLOGIE
+
+Une recommandation centrale est que les systèmes de TAL pour les langues
+africaines doivent dépasser les hypothèses de conception algorithmique
+centrées sur les langues indo-européennes et exploiter activement les
+propriétés typologiques des langues cibles.
+
+Pour les langues nationales sénégalaises, trois caractéristiques sont
+particulièrement sous-exploitées.
+
+Premièrement, le ton joue un rôle grammatical dans le pulaar, le
+mandingue et le soninké. Supprimer les diacritiques de ton pendant le
+prétraitement introduit des ambiguïtés lexicales et syntaxiques qui
+dégradent la qualité de l’étiquetage POS, de la classification des
+textes et de la traduction automatique. Les systèmes ASR et TTS doivent
+également être conçus explicitement pour gérer les contrastes tonals,
+aussi bien au niveau acoustique qu’orthographique.
+
+Deuxièmement, l’harmonie vocalique du wolof limite les combinaisons de
+voyelles possibles à l’intérieur d’un mot. Cette régularité pourrait
+être exploitée par les correcteurs orthographiques comme filtre de
+plausibilité phonologique et par les étiqueteurs POS.
+
+Troisièmement, les constructions verbales en série du mandingue, dans
+lesquelles plusieurs verbes se combinent sans conjonction, sont mal
+gérées par les architectures standard d’embeddings et de traduction qui
+traitent chaque verbe comme un token indépendant.
+
+Plus largement, les signes de ponctuation et les symboles non
+alphanumériques ne devraient pas être supprimés automatiquement des
+chaînes de prétraitement sans analyse linguistique préalable, car ils
+peuvent servir de marqueurs tonals ou prosodiques. Leur suppression peut
+entraîner une perte d’information irrécupérable.
+
+COLLABORATION RÉGIONALE ET TRANSFERT INTERLINGUISTIQUE
+
+Compte tenu de la continuité linguistique entre le Sénégal et les pays
+voisins d’Afrique de l’Ouest, la collaboration régionale constitue une
+opportunité majeure.
+
+Des ressources partagées entre les communautés wolof, pulaar, mandingue
+et soninké pourraient permettre de développer des modèles multilingues
+avec une meilleure généralisation et de réduire l’écart entre le wolof
+et les autres langues locales.
+
+Les partenariats avec Masakhane, EthioNLP, Mak-AI et Sunbird AI peuvent
+améliorer l’interopérabilité et garantir la présence des langues
+sous-représentées dans les benchmarks continentaux.
+
+Les partenariats public-privé et les collaborations transfrontalières
+pourraient accélérer l’adoption de l’IA et contribuer à l’émergence
+d’une nouvelle génération d’innovateurs africains.
+
+DONNÉES, OUTILS ET INFRASTRUCTURES OUVERTS
+
+L’augmentation de la disponibilité des données ouvertes et des outils
+reproductibles est essentielle au développement des compétences et de la
+confiance.
+
+De nombreux projets de niveau master et travaux de thèse sont réalisés
+sur les langues sénégalaises, mais restent difficiles à recenser en
+raison de leur faible visibilité. Le dépôt GitHub centralisé présenté
+dans cette étude constitue un catalogue évolutif des ressources de TAL
+sénégalaises.
+
+Il rassemble les jeux de données, modèles et outils couvrant les
+différentes tâches de TAL, avec des liens directs vers les dépôts
+sources et, lorsque l’information est disponible, les licences.
+
+Un soutien institutionnel et les contributions communautaires pourraient
+renforcer cette infrastructure par des subventions pour GPU et données
+ouvertes, du stockage cloud national et des portails publics de données.
+
+La collecte de données devrait également être intégrée aux formations.
+Des programmes de formation ont par exemple demandé à chaque étudiant ou
+binôme d’enregistrer plusieurs heures de parole dans sa langue
+maternelle.
+
+La création de benchmarks multilingues et multitâches est également
+essentielle pour faciliter l’évaluation des modèles et favoriser
+l’inclusion des langues.
+
+La qualité des données nécessite par ailleurs des protocoles
+spécifiques. Les listes de mots et dictionnaires devraient refléter les
+orthographes standardisées afin que le nettoyage automatique puisse
+distinguer les formes plausibles du bruit.
+
+Cela permettrait d’inspecter systématiquement des échantillons
+importants de corpus multilingues collectés sur le Web, car de grands
+jeux de données comme OSCAR et mC4 peuvent contenir des quantités
+importantes de contenu mal étiqueté ou erroné pour les langues
+africaines à faibles ressources.
+
+CAPITAL HUMAIN ET FORMATION INTERDISCIPLINAIRE
+
+Réduire le déficit de compétences exige des investissements à long terme
+et à plusieurs niveaux dans l’éducation et le développement
+professionnel.
+
+Les parcours hybrides combinant formation formelle, apprentissage par
+projet, formation en ligne et apprentissage en entreprise constituent
+une voie efficace vers l’acquisition de compétences.
+
+L’intégration de programmes de TAL et de science des données dans les
+universités locales, notamment dans les départements de linguistique,
+pourrait former une nouvelle génération de linguistes computationnels
+maîtrisant à la fois les dimensions techniques et culturelles des
+langues sénégalaises.
+
+Cela doit être complété par de solides partenariats entre l’industrie et
+l’université, car les liens institutionnels faibles constituent un
+obstacle fréquemment cité au développement efficace des talents en IA.
+
+Les programmes communautaires sont donc devenus un complément essentiel
+aux formations formelles. Le réseau Deep Learning Indaba s’est fortement
+développé et le Sénégal a accueilli l’édition 2024 grâce notamment à AI
+Hub Senegal et à la communauté GalsenAI.
+
+La participation open source aux communautés mondiales de développeurs
+constitue également une voie importante d’apprentissage pratique.
+
+RECHERCHE APPLIQUÉE ET IMPACT SOCIÉTAL
+
+Au-delà de l’exploration académique, les technologies de TAL peuvent
+produire des bénéfices concrets pour la gouvernance, l’éducation et la
+préservation culturelle.
+
+Dans les sciences sociales, les modèles linguistiques peuvent accélérer
+l’analyse ethnographique et rendre les résultats de recherche plus
+inclusifs et plus rapides.
+
+Le CLAD et l’IFAN possèdent notamment un potentiel important pour lancer
+un premier laboratoire national de recherche appliquée en TAL pour les
+langues sénégalaises et initier des projets visant à renforcer les
+capacités numériques des langues locales.
+
+Cela permettrait de promouvoir les sciences sociales computationnelles
+et de moderniser les méthodes utilisées par les chercheurs locaux en
+sciences sociales.
+
+Une condition structurelle doit cependant être traitée parallèlement :
+l’amélioration de la littératie numérique dans les langues nationales.
+
+Sans une population capable de lire et d’écrire dans une langue, les
+boucles de rétroaction qui soutiennent le développement du TAL —
+collecte de données, annotation, correction des erreurs et validation
+communautaire — ne peuvent pas fonctionner correctement.
+
+L’amélioration de la littératie dans les langues africaines est donc
+indispensable à l’avenir du TAL africain.
+
+La défense de politiques linguistiques étendant l’utilisation des
+langues nationales dans les médias, l’administration et l’éducation
+au-delà du programme MOHEBS de l’enseignement élémentaire n’est donc pas
+périphérique à la recherche en TAL : elle en constitue une condition
+structurelle.
+
+Une communauté de lecteurs et d’écrivains en wolof, pulaar et dans les
+quatre autres langues nationales constitue l’ingrédient fondamental à
+partir duquel peuvent être produits à grande échelle des corpus
+d’entraînement, des évaluateurs humains et des experts de domaines.
+
+VERS UN ÉCOSYSTÈME DURABLE ET ÉTHIQUE
+
+La durabilité dépend d’une coordination continue entre décideurs
+publics, chercheurs et communautés.
+
+L’intégration d’une gouvernance éthique des données dans le cadre
+national de l’IA contribuera à protéger le patrimoine culturel tout en
+favorisant une innovation équitable.
+
+Les partenariats public-privé à long terme et les alliances régionales
+seront essentiels pour faire passer ces initiatives à l’échelle.
+
+Les communautés impliquées dans le développement des ressources TAL
+devraient également être élargies au-delà de l’IA et de l’apprentissage
+automatique afin d’inclure les linguistes théoriciens, anthropologues,
+sociologues, acteurs de terrain et autres chercheurs connaissant les
+langues et leurs contextes culturels.
+
+Cette ouverture interdisciplinaire garantit que les jeux de données
+reflètent une véritable diversité linguistique plutôt que les artefacts
+produits par un petit groupe de contributeurs techniquement formés, et
+que les critères d’évaluation prennent en compte les réalités
+communicatives importantes pour les locuteurs.
+
+Une vigilance particulière est également nécessaire face aux usages
+prédateurs des données collectées auprès des communautés locales. Les
+applications de surveillance, de censure et de contrôle peuvent nuire
+directement aux populations vulnérables et détruire la confiance
+communautaire indispensable à la collecte participative de données.
+
+Le Sénégal dispose donc d’une occasion de devenir une référence
+continentale en matière de développement du TAL inclusif, éthique et
+ancré localement, à condition que la souveraineté des données, le
+consentement des locuteurs et les bénéfices pour les communautés restent
+au centre de toutes les initiatives.
+
+8.  CONCLUSION
+
+Cet article a présenté la première synthèse complète des initiatives et
+ressources de traitement automatique du langage pour les six langues
+nationales du Sénégal : wolof, pulaar, sérère, diola, mandingue et
+soninké, tout en les situant dans le contexte plus large des sciences
+sociales.
+
+Nous avons montré que, bien que l’écosystème sénégalais du TAL soit
+encore émergent, il repose sur des bases institutionnelles,
+universitaires et communautaires solides.
+
+Les initiatives locales et régionales actuelles contribuent néanmoins à
+faire évoluer le paysage, en passant d’expériences isolées vers un cadre
+coordonné et ancré au niveau national.
+
+Les jeux de données, modèles et outils disponibles publiquement sont
+rassemblés dans un dépôt GitHub centralisé.
+
+L’intégration du TAL dans les sciences sociales offre un potentiel
+transformateur : l’automatisation de la transcription, de la traduction
+et de l’analyse thématique peut considérablement améliorer la
+productivité et l’inclusivité de la recherche.
+
+Ce potentiel ne pourra toutefois être réalisé qu’au moyen
+d’investissements durables dans les données ouvertes, la formation
+interdisciplinaire et la gouvernance éthique.
+
+La mise en place d’infrastructures partagées — informatiques,
+linguistiques et institutionnelles — permettra de garantir que le
+développement du TAL au Sénégal reflète à la fois les meilleures
+pratiques mondiales et les réalités locales.
+
+Une collaboration continue entre linguistes, informaticiens, décideurs
+politiques et communautés locales sera essentielle pour construire un
+avenir numérique équitable et durable pour toutes les langues
+sénégalaises.
+
+Les résultats de cette étude constituent une base pour les recherches
+futures sur le TAL appliqué aux langues sénégalaises. Ils permettent aux
+chercheurs d’identifier les domaines prioritaires et de formuler des
+programmes de recherche répondant directement aux défis et aux
+opportunités mis en évidence.
+
+Les travaux futurs envisagés comprennent notamment une évaluation
+qualitative des jeux de données existants dans les langues sénégalaises
+ainsi que l’étude des possibilités de mise en œuvre de benchmarks pour
+différentes tâches de TAL.
+
+Des plateformes comme WhatsApp offrent également des possibilités
+inédites de campagnes de collecte de données à grande échelle et
+pourraient faire l’objet de recherches complémentaires.
+
+REMERCIEMENTS
+
+Ce projet a été financé par la Fondation Botnar.
+
+NOTE SUR LA BIBLIOGRAPHIE
+
+La bibliographie du document source contient les références
+scientifiques, noms d’auteurs, titres d’articles, DOI, URL, noms de
+modèles, jeux de données et dépôts logiciels. Ces éléments
+bibliographiques sont volontairement conservés dans leur forme originale
+afin de préserver leur identifiabilité, leur citabilité et les liens
+vers les sources. Les noms propres, noms de modèles, acronymes, DOI et
+URL ne constituent pas des éléments à traduire.

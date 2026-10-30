@@ -1,0 +1,28 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 4.224014
+tiers? <exists>
+size = 2
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "phrase"
+        xmin = 0
+        xmax = 4.224014
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0
+            xmax = 4.224014
+            text = "ag dogu dëgg de, dëgër bopp moo koy gunge"
+    item [2]:
+        class = "IntervalTier"
+        name = "phonemes"
+        xmin = 0
+        xmax = 4.224014
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0
+            xmax = 4.224014
+            text = ""

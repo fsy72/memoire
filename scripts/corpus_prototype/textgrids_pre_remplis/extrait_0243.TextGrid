@@ -1,0 +1,84 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 2.064014
+tiers? <exists>
+size = 4
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "transcription"
+        xmin = 0
+        xmax = 2.064014
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 2.064014
+            text = "mi ngi xool ?"
+    item [2]:
+        class = "IntervalTier"
+        name = "mots_estimes"
+        xmin = 0
+        xmax = 2.064014
+        intervals: size = 3
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.516003
+            text = "mi"
+        intervals [2]:
+            xmin = 0.516003
+            xmax = 1.032007
+            text = "ngi"
+        intervals [3]:
+            xmin = 1.032007
+            xmax = 2.064014
+            text = "xool"
+    item [3]:
+        class = "IntervalTier"
+        name = "phones_provisoires"
+        xmin = 0
+        xmax = 2.064014
+        intervals: size = 8
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.258002
+            text = "m"
+        intervals [2]:
+            xmin = 0.258002
+            xmax = 0.516003
+            text = "i"
+        intervals [3]:
+            xmin = 0.516003
+            xmax = 0.774005
+            text = "ŋ"
+        intervals [4]:
+            xmin = 0.774005
+            xmax = 1.032007
+            text = "i"
+        intervals [5]:
+            xmin = 1.032007
+            xmax = 1.290009
+            text = "x"
+        intervals [6]:
+            xmin = 1.290009
+            xmax = 1.548010
+            text = "o"
+        intervals [7]:
+            xmin = 1.548010
+            xmax = 1.806012
+            text = "o"
+        intervals [8]:
+            xmin = 1.806012
+            xmax = 2.064014
+            text = "l"
+    item [4]:
+        class = "IntervalTier"
+        name = "controle_manuel"
+        xmin = 0
+        xmax = 2.064014
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 2.064014
+            text = "A_VERIFIER : frontières et IPA provisoires"

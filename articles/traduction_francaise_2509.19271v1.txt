@@ -1,0 +1,291 @@
+WolBanking77 : Jeu de données de classification des intentions vocales bancaires en wolof
+
+Abdou Karim KANDJI, Frédéric Precioso, Cheikh Ba, Samba Ndiaye, Augustin Ndione
+Université Gaston Berger (UGB), Inria / Université Côte d’Azur, Université Cheikh Anta Diop de Dakar
+arXiv:2509.19271v1 [cs.CL], 23 septembre 2025
+
+RÉSUMÉ
+
+Les modèles de classification des intentions ont fortement progressé ces dernières années. Cependant, les travaux antérieurs se concentrent principalement sur des jeux de données dans des langues fortement dotées en ressources, ce qui crée un déficit pour les langues à faibles ressources et pour les régions où le taux d’analphabétisme est élevé et où les langues sont davantage parlées que lues ou écrites. C’est notamment le cas du Sénégal, où le wolof est parlé par environ 90 % de la population et où le taux d’analphabétisme est de 42 %. Le wolof est en réalité parlé par plus de 10 millions de personnes en Afrique de l’Ouest.
+
+Pour répondre à ces limites, les auteurs présentent WolBanking77, un jeu de données de classification des intentions en wolof destiné à la recherche académique. WolBanking77 contient actuellement 9 791 phrases textuelles dans le domaine bancaire et plus de quatre heures de phrases parlées. Plusieurs expériences sur des modèles de référence sont réalisées, notamment avec des modèles de pointe pour le texte et la parole. Les résultats sont prometteurs. L’article fournit également une analyse détaillée du contenu des données. Les auteurs rapportent des scores F1 de référence pour les modèles NLP et des taux d’erreur sur les mots (WER) pour les modèles de reconnaissance automatique de la parole (ASR) entraînés sur WolBanking77, ainsi que des comparaisons entre modèles. Ils prévoient de partager le jeu de données, d’en assurer la maintenance et les mises à jour et de publier le code source ouvert.
+
+1. INTRODUCTION
+
+Le wolof est parlé au Sénégal, en Gambie et en Mauritanie par plus de 10 millions de personnes. La majorité de la population sénégalaise parle wolof, environ 90 %, qui constitue essentiellement une langue de communication entre plusieurs groupes ethniques. Des informations supplémentaires sur la langue wolof sont données dans l’annexe D.
+
+Le manque de ressources numériques en wolof a motivé la création de WolBanking. Le wolof étant une langue essentiellement orale, il est important de développer des assistants vocaux permettant à la population d’accéder aux services numériques et de répondre à plusieurs défis, notamment l’amélioration de l’inclusion financière et de l’accès aux services publics numériques. Le commerce, qui joue un rôle important dans l’économie des pays africains, est par exemple majoritairement occupé par le secteur informel. On peut également citer l’agriculture, l’élevage, la pêche et le transport, tous liés aux activités commerciales et générateurs de nombreux emplois.
+
+Les progrès récents de l’intelligence artificielle offrent une excellente possibilité à ces populations de bénéficier de la technologie. Elles peuvent mieux contrôler leurs transactions financières et réduire le risque de fraude lié aux barrières linguistiques. En effet, cette barrière oblige souvent les entrepreneurs du secteur informel à faire appel à une tierce personne pour consulter leur solde ou effectuer des paiements à leur place, ce qui peut les exposer à des risques de fraude.
+
+Pour construire un tel assistant virtuel, il faut comprendre la demande de l’utilisateur afin de pouvoir fournir une réponse appropriée. En traitement automatique du langage naturel (NLP), le domaine consacré à la compréhension du langage humain est appelé compréhension du langage naturel (NLU). Dans notre cas, les auteurs proposent de travailler à la fois avec le texte et la parole, puisque l’objectif porte sur des langues africaines reposant largement sur une tradition orale. Avant une tâche NLU, la première étape consiste à comprendre les informations contenues dans la parole au moyen de la compréhension du langage parlé (SLU).
+
+Selon la Banque mondiale, le taux d’analphabétisme des adultes au Sénégal est de 42 %. Pour faciliter l’accès à un assistant virtuel à ces populations, il est donc essentiel de proposer des solutions de traitement de la voix. Pour déterminer l’intention d’une demande utilisateur, le problème peut être formulé comme une tâche de classification d’intentions effectuée à partir d’un texte ou de la transcription d’un audio. Des modèles fondés sur les réseaux neuronaux sont apparus ces dernières années dans ce domaine. Cependant, très peu de jeux de données en langues africaines ont été étudiés, et encore moins dans le domaine de la banque électronique pour les langues subsahariennes. La plupart des jeux de données sont en anglais, car leur développement est coûteux et leur création exige des efforts importants.
+
+Cet article présente donc un jeu de données de classification des intentions en wolof, langue africaine et subsaharienne, fondé sur Banking77. Celui-ci comprend initialement 13 083 demandes de service client associées à 77 intentions, ainsi qu’un jeu de données audio fondé sur MINDS-14, comportant 14 intentions issues d’un système bancaire électronique commercial.
+
+2. TRAVAUX CONNEXES
+
+2.1 Jeux de données existants
+
+Plusieurs jeux de données monolingues et multilingues destinés aux systèmes conversationnels de compréhension du langage naturel et de questions-réponses ont été publiés au cours de la dernière décennie. On peut citer le Chatbot Corpus, composé de questions et réponses, ainsi que le StackExchange Corpus fondé sur la plateforme StackExchange.
+
+MINDS-14 est un jeu de données multilingue dans le domaine de la banque électronique. Pour l’évaluation multilingue de la classification des intentions, on peut citer MultiATIS++, consacré au domaine de l’aviation et étendu à six langues supplémentaires à partir du jeu ATIS anglais. Le benchmark XTREME-S évalue plusieurs tâches telles que la reconnaissance de la parole, la traduction, la classification et la recherche. Il regroupe plusieurs jeux de données couvrant 102 langues, dont 20 langues d’Afrique subsaharienne.
+
+Pour le wolof, plusieurs jeux de données ont été publiés, en particulier dans le domaine du NLP et de la reconnaissance automatique de la parole. On peut citer afriqa pour les questions-réponses, les versions 1 et 2 de Masakhaner pour la reconnaissance d’entités nommées, UD_Wolof-WTB et MasakhaPOS pour l’étiquetage des parties du discours. Plusieurs jeux de données existent également pour la traduction automatique, notamment OPUS, FLORES, NTREX-128 et MAFAND-MT. Dans le domaine de l’ASR, on trouve ALFFA, FLEURS et plus récemment KALLAAMA.
+
+Ces ressources couvrent principalement des domaines généraux comme l’actualité ou la religion. Au moment de l’étude, un seul jeu de données textuel était spécifiquement consacré au secteur bancaire : INJONGO, qui comprend également d’autres domaines tels que la maison, la cuisine, la restauration, les voyages et les services publics. Banking77 contient 77 intentions et 13 083 exemples. ArBanking77 constitue sa version arabe. D’autres travaux ont également traduit des jeux de données comme ATIS vers des langues à faibles ressources telles que le kinyarwanda et le swahili. MULTI3NLU++ couvre plusieurs langues, dont l’amharique. Un jeu de commandes vocales en luganda comportant 20 intentions a également été proposé pour des applications liées à l’Internet des objets.
+
+2.2 Résumé des contributions
+
+Les auteurs ont traduit en français et en wolof 9 791 demandes de service client provenant de Banking77, avec l’aide d’experts linguistiques du Centre de Linguistique Appliquée de Dakar (CLAD). Ils introduisent également un jeu de données fondé sur MINDS-14, dans lequel chaque demande est associée à des enregistrements audio réalisés par plusieurs locuteurs présentant des accents et des âges variés. Le jeu de données audio contient 10 intentions représentées par des exemples textuels et audio. L’outil libre Lig-Aikuma a été utilisé pour réaliser les enregistrements.
+
+Les contributions principales sont :
+- un jeu de données audio de 263 phrases couvrant 10 intentions dans les domaines bancaire et du transport, avec des voix et accents variés ;
+- un jeu de données textuel de 9 791 phrases traduites de l’anglais vers le français et le wolof, couvrant 77 intentions du domaine bancaire ;
+- des résultats obtenus avec des modèles de pointe pour différentes tâches telles que la reconnaissance automatique de la parole et la détection d’intentions ;
+- du code d’entraînement et d’évaluation destiné à faciliter la reproductibilité des expériences ;
+- une documentation sous forme de fiches de données (datasheets) pour WolBanking77.
+
+Les jeux de données et le code source sont distribués sous licence CC BY 4.0 afin de stimuler la recherche sur le NLP pour les langues africaines à faibles ressources.
+
+3. COLLECTE DES DONNÉES
+
+Cette section présente les principales informations relatives à la création de WolBanking77 ; une description plus détaillée figure dans l’annexe E.
+
+3.1 Données textuelles
+
+Le jeu de données textuel contient 9 791 phrases et 77 intentions provenant de l’ensemble d’entraînement anglais de Banking77. Elles ont été traduites manuellement en français et en wolof par des experts linguistiques du CLAD. La version wolof a été traduite et localisée selon le contexte local. Par exemple, « ATM » et « app » ont été adaptés en « GAB » et « aplikaasiyoN ».
+
+Les phrases wolof dupliquées ont été supprimées pour la tâche de détection d’intentions afin d’éviter plusieurs traductions identiques provenant d’une même phrase anglaise. Deux versions du jeu de données sont présentées : une version de 5 000 exemples, sous-ensemble de la version complète de 9 791 exemples. Dans les deux cas, 80 % des données sont consacrées à l’entraînement et 20 % aux tests. Les intentions sont déséquilibrées : l’intention la plus représentée apparaît 200 fois et la moins représentée 24 fois.
+
+Les statistiques montrent un nombre de mots légèrement supérieur en français par rapport au wolof.
+
+Statistiques de WolBanking77 :
+- Nombre minimal de mots : wolof 2 ; français 2.
+- Nombre maximal de mots : wolof 81 ; français 83.
+- Moyenne : wolof 12,22 ; français 12,47.
+- Médiane : wolof 10 ; français 10.
+
+Répartition des données :
+- échantillon de 5 000 : 4 000 entraînement et 1 000 test ;
+- ensemble complet : 7 832 entraînement et 1 959 test.
+
+3.2 Enregistrements audio et transcriptions
+
+Le corpus audio, fondé sur MINDS-14, comprend des requêtes et des réponses initialement traduites du français vers l’anglais avec l’aide d’experts du CLAD. Le jeu de données comprend également une transcription phonétique du texte wolof afin de faciliter la prononciation correcte des phrases par les différents locuteurs.
+
+Des intentions supplémentaires ont été ajoutées à MINDS-14 : OPEN_ACCOUNT pour les informations relatives à l’ouverture d’un compte bancaire, BUS_RESERVATION pour la réservation d’un transport en bus, TECHNICAL_VISIT pour la prise de rendez-vous d’une visite technique de véhicule, TRANSFER_MONEY pour l’intention de transférer de l’argent et AMOUNT pour préciser le montant à transférer.
+
+Le jeu de données audio contient 272 mots uniques et 3 204 clips audio. Les fichiers sont au format WAV, en mono, avec une fréquence d’échantillonnage de 16 kHz. La durée moyenne des phrases est de 4 815 ms. Les intentions CASH_DEPOSIT, FREEZE et LATEST_TRANSACTIONS contiennent les requêtes les plus longues, tandis que AMOUNT, BUS_RESERVATION, OPEN_ACCOUNT et TRANSFER_MONEY ont généralement des requêtes plus courtes. La durée totale est d’environ 4 heures et 17 minutes.
+
+Les cinq mots wolof les plus fréquents, après suppression des mots-outils, sont : kont (compte), xaalis (argent), bëggoona (je voulais), jëflante (opération) et xam (savoir/connaître).
+
+La collecte a été réalisée avec la participation d’étudiants de l’Université Cheikh Anta Diop de Dakar, notamment de la Faculté des Lettres et Sciences humaines. Chaque participant a enregistré sa voix à l’aide du mode d’élicitation du logiciel Lig-Aikuma. Les 186 énoncés ont été prononcés dans un environnement fermé. Le logiciel a été installé sur une tablette Android.
+
+Au début d’une session, des informations sur le participant sont demandées : langue maternelle, région d’origine, sexe, année de naissance et nom. Ces informations sont stockées comme métadonnées sur la carte mémoire de la tablette. Pour anonymiser les participants, le système génère un identifiant utilisateur (user_id) qui remplace le nom. Un fichier texte contenant les phrases à prononcer est ensuite sélectionné. Une phrase est présentée à la fois pendant l’enregistrement et l’utilisateur peut annuler une prise en cas de mauvaise prononciation.
+
+Au total, 31 sessions d’enregistrement ont été réalisées : 14 hommes, 14 femmes et 3 participants non spécifiés. Les données textuelles et audio ont été divisées en 80 % pour l’entraînement et 20 % pour les tests. Avant cette division, plusieurs opérations de prétraitement ont été réalisées : suppression de la ponctuation et des nombres, conversion en minuscules et suppression des fichiers audio corrompus.
+
+4. TÂCHES ET PARAMÈTRES
+
+4.1 Reconnaissance automatique de la parole
+
+La reconnaissance automatique de la parole (ASR) désigne la technologie permettant à un modèle de reconnaître la langue parlée et de la convertir en texte. Les systèmes ASR sont utilisés dans de nombreuses applications : assistants vocaux, transcription, automatisation du service client, etc.
+
+Parmi les travaux importants figurent Listen, Attend and Spell, modèle de reconnaissance de la parole de bout en bout fondé sur un réseau neuronal séquence-à-séquence. Le modèle Connectionist Temporal Classification (CTC) est également utilisé pour entraîner des réseaux neuronaux profonds dans des problèmes de reconnaissance de la parole et d’autres problèmes séquentiels lorsque l’alignement explicite entre entrée et sortie n’est pas disponible.
+
+Les auteurs utilisent notamment Canary Flash, variante de Canary développée par NVIDIA, qui est multilingue et multitâche et obtient des résultats de pointe sur plusieurs benchmarks ASR. Ils considèrent également Phi-4-multimodal-instruct de Microsoft, modèle destiné aux tâches ASR ainsi qu’à la vision et au texte. Au moment de la rédaction, Phi-4-multimodal obtenait un taux moyen d’erreur sur les mots de 6,14 % et occupait la deuxième place du classement OpenASR de Hugging Face.
+
+Pour évaluer les modèles ASR, les auteurs utilisent le taux d’erreur sur les mots (WER), présenté dans la section 5.4.
+
+4.2 Détection des intentions
+
+La détection des intentions est une tâche de NLP consistant à classer une phrase afin d’identifier son intention. MINDS-14 constitue un premier jeu de données d’entraînement et d’évaluation pour la détection d’intentions à partir de données parlées. Il comprend 14 intentions issues du domaine de la banque électronique, avec des exemples parlés dans 14 langues.
+
+SpokenWOZ est un grand jeu de données parole-texte pour le dialogue orienté tâche, couvrant 8 domaines et 249 heures d’audio. BANKING77 comprend 13 083 exemples répartis sur 77 intentions dans le domaine bancaire.
+
+Pour évaluer la difficulté de WolBanking77, les auteurs utilisent plusieurs niveaux de complexité. Ils commencent par des algorithmes classiques : k-plus proches voisins (KNN), machine à vecteurs de support (SVM), régression linéaire (LR) et naïve Bayes (NB). Ils utilisent ensuite l’encodeur de phrases LASER3, pré-entraîné sur plusieurs langues dont le wolof, suivi de modèles de classification tels que le perceptron multicouche (MLP) et les réseaux neuronaux convolutifs (CNN). Des modèles plus avancés fondés sur BERT sont ensuite évalués en classification zero-shot et few-shot, puis affinés sur WolBanking77. Enfin, des petits modèles de langage comme Llama-3.2-3B-Instruct et Llama-3.2-1B-Instruct sont évalués.
+
+Les métriques utilisées pour la détection des intentions sont la précision, le rappel et le score F1.
+
+5. ÉVALUATION DU JEU DE DONNÉES ET EXPÉRIENCES
+
+Cette section présente les modèles pré-entraînés dans différentes langues, notamment africaines, pour les tâches de détection d’intentions et de reconnaissance automatique de la parole. Les résultats montrent l’intérêt de WolBanking77 pour améliorer la détection d’intentions en wolof et fournir une base pour l’extension à d’autres langues à faibles ressources.
+
+5.1 Modèles de détection des intentions
+
+5.1.1 Classification zero-shot avec WolBanking77
+
+La classification textuelle zero-shot est une tâche de NLP dans laquelle un modèle entraîné sur certaines classes est capable de classer des textes appartenant à de nouvelles classes jamais vues auparavant sans entraînement supplémentaire. Dans ces expériences, WolBanking77 constitue le nouveau jeu de données.
+
+Les modèles considérés comprennent :
+
+BERT base (uncased) : modèle Transformer pré-entraîné en anglais avec un objectif de modélisation du langage masqué (MLM).
+
+Afro-XLMR-large : modèle fondé sur XLM-R-large et entraîné avec un objectif MLM sur 17 langues africaines. Il ne comprend pas le wolof dans son pré-entraînement, mais obtient néanmoins de bons résultats sur le wolof dans certaines tâches.
+
+AfroLM_active_learning : modèle multilingue pré-entraîné pour 23 langues africaines, dont le wolof, fondé sur XLM-RoBERTa et utilisant une stratégie d’apprentissage actif.
+
+mDeBERTa-v3-base-mnli-xnli : modèle fondé sur DeBERTaV3-base et pré-entraîné sur un jeu de données multilingue comprenant 100 langues, dont le wolof. Il peut réaliser des tâches d’inférence en langage naturel dans ces langues.
+
+5.1.2 Classification few-shot avec WolBanking77
+
+Les expériences few-shot utilisent quelques exemples par intention. « 2-shot » correspond à deux exemples par intention et « 8-shot » à huit exemples par intention. Les modèles sont également évalués après fine-tuning sur le jeu de données.
+
+5.2 Système ASR
+
+Les auteurs évaluent plusieurs systèmes ASR récents, notamment Canary-1b-flash, Phi-4-multimodal-instruct et Distil-whisper-large-v3.5.
+
+Distil-whisper-large-v3.5 est fondé sur Whisper, entraîné à l’origine sur environ 680 000 heures de données audio annotées. Whisper peut généraliser à de nouveaux jeux de données par apprentissage zero-shot et couvre 97 langues. Distil-whisper-large-v3.5 a ensuite été construit par distillation des connaissances et entraîné sur environ 98 000 heures de données provenant de sources diverses telles que Common Voice, LibriSpeech, VoxPopuli, TED-LIUM, People’s Speech, GigaSpeech, AMI et Yodas.
+
+5.3 Entraînement des modèles
+
+Tous les modèles présentés sont fondés sur PyTorch. Les expériences ont été réalisées sur Runpod et Kaggle. Des GPU P100 de 16 Go ont été utilisés pour affiner BERT base, mDeBERTa-v3-base, Afro-XLMR-large et AfroLM_active_learning. Un RTX 4090 a été utilisé pour AfriteVa V2. Pour les classifications zero-shot et few-shot, un RTX 2000 Ada de 16 Go a été utilisé.
+
+La classification few-shot a été réalisée avec la bibliothèque SetFit de Hugging Face. Les modèles textuels pré-entraînés ont été affinés avec la bibliothèque Transformers, sauf Llama-3.2 qui a été affiné avec torchtune.
+
+Les modèles MLP et CNN ont été entraînés depuis zéro pendant 200 époques avec une couche cachée de 800 dimensions. Pour le MLP, une activation ReLU et une couche de sortie entièrement connectée sont utilisées. Pour le CNN, une convolution Conv1d est suivie d’une activation ReLU et d’une couche entièrement connectée.
+
+Les modèles ASR Canary Flash et Phi-4-multimodal-instruct ont été affinés sur les données audio WolBanking77 à l’aide respectivement du framework NVIDIA NeMo et de Hugging Face Transformers sur un GPU A100 SXM de 80 Go. Distil-whisper-large-v3.5 a été affiné avec Transformers sur un RTX 2000 Ada. Tous les modèles ASR ont été affinés pendant 1 000 étapes.
+
+5.4 Résultats et discussion
+
+Sur l’échantillon de 5 000 données, Afro-XLMR obtient les meilleurs résultats en classification few-shot et après fine-tuning, avec un score F1 atteignant 79 %. Il est suivi par BERT base et AfroLM. Les résultats montrent également que les modèles existants, même lorsqu’ils sont pré-entraînés sur le wolof, ne sont pas toujours performants et que WolBanking77 présente des difficultés spécifiques.
+
+Sur l’ensemble des données, Afro-XLMR obtient légèrement de meilleurs résultats que BERT base et AfroLM. Les résultats montrent que la détection d’intentions dans les langues à faibles ressources reste difficile, même pour des petits modèles de langage modernes.
+
+Pour les petits modèles de langage, les résultats rapportés sont notamment :
+- Llama-3.2-1B-Instruct : F1 de 0,72 sur 5 000 exemples et 0,46 sur l’ensemble des données ;
+- Llama-3.2-3B-Instruct : F1 de 0,75 sur 5 000 exemples et 0,55 sur l’ensemble des données.
+
+Pour la partie ASR, les caractères spéciaux ont été supprimés puis le texte a été converti en minuscules. Avec environ quatre heures de parole, Canary-1b-flash obtient un WER de 0,59 %, devant Phi-4-multimodal-instruct à 3,1 % et Distil-whisper-large-v3.5 à 4,63 %.
+
+Les résultats montrent qu’il est possible d’obtenir de bonnes performances avec une quantité relativement faible de données, ce qui est encourageant pour WolBanking77 et pour les langues à faibles ressources.
+
+Tableau des résultats WER :
+- Phi-4-multimodal-instruct : 5,6 milliards de paramètres, 32 minutes d’entraînement, 1 000 étapes, WER 3,1 %.
+- Distil-whisper-large-v3.5 : 756 millions de paramètres, 44 minutes, 1 000 étapes, WER 4,63 %.
+- Canary-1b-flash : 1 milliard de paramètres, 20 minutes, 1 000 étapes, WER 0,59 %.
+
+6. MAINTENANCE À LONG TERME ET TRAVAUX FUTURS
+
+La maintenance à long terme comprend des mises à jour des enregistrements textuels et audio, des améliorations du script de configuration des expériences et d’éventuelles corrections de bugs. Un accès gratuit est proposé aux différentes versions du jeu de données et au code source sous licence CC BY 4.0 afin d’accélérer la recherche.
+
+Les auteurs prévoient d’ajouter davantage d’enregistrements audio réalisés dans différents environnements afin de rendre les modèles plus robustes. Des données textuelles correspondant à des réponses possibles pour chaque intention seront également partagées pour permettre une utilisation éventuelle en synthèse vocale. Le jeu de données pourrait aussi être annoté pour la tâche de remplissage de créneaux (slot filling).
+
+7. CONCLUSION
+
+L’accès aux services financiers ou aux services de transport public peut être facilité pour les personnes analphabètes en leur fournissant des interfaces vocales dans leur langue de communication. Cet article présente un jeu de données de détection d’intentions en wolof sous deux modalités : voix et texte.
+
+Les auteurs présentent également une description du jeu de données et plusieurs benchmarks. WolBanking77 est publié et partagé gratuitement sous licence CC BY 4.0, avec le code et les datasheets, dans le but de stimuler la recherche à faible coût sur les langues à faibles ressources.
+
+REMERCIEMENTS ET FINANCEMENT
+
+Ce travail est soutenu par le Partnership for Skills in Applied Sciences, Engineering and Technology (PASET) – Regional Scholarship and Innovation Fund (RSIF), sous la subvention B8501L10014. Les auteurs remercient également toute l’équipe du CLAD, notamment le professeur Souleymane Faye et l’ensemble des traducteurs ayant participé au projet.
+
+ANNEXES TECHNIQUES ET MATÉRIEL SUPPLÉMENTAIRE
+
+A.1 Détails supplémentaires sur WolBanking77
+
+La répartition géographique des locuteurs présentée dans la figure 3 ne doit pas être interprétée comme représentative de la population de chaque région. Les auteurs ont cherché à couvrir différentes zones afin de prendre en compte la diversité linguistique du wolof.
+
+Le wolof possède plusieurs variétés dialectales, notamment le baol, le cayor, le jolof et le jander. Cette diversité dialectale ne signifie pas que les données couvrent de manière exhaustive toutes les variations de la langue. Le wolof utilisé en Mauritanie et en Gambie n’est pas substantiellement différent du wolof sénégalais, même si l’accent des locuteurs peut varier fortement.
+
+Les participants ont été répartis selon différents groupes d’âge, de sexe et de région d’origine. La couverture des régions et la répartition présentées dans les tableaux et figures constituent une description de l’échantillon collecté et non une estimation démographique de la population nationale.
+
+La couverture mobile et Internet au Sénégal est aujourd’hui élevée. Les auteurs indiquent que des applications mobiles comme WhatsApp peuvent être utilisées dans de nombreuses régions.
+
+A.2 Hyperparamètres
+
+Les expériences utilisent les paramètres décrits dans le document pour le fine-tuning des modèles BERT, Afro-XLMR, AfroLM, mDeBERTa, AfriteVa, Llama et des modèles ASR. Les modèles de classification classiques et les encodeurs de phrases sont également évalués selon les configurations expérimentales décrites dans l’article.
+
+A.3 Prompt textuel pour Llama-3.2
+
+Les données WolBanking77 ont été structurées sous la forme d’un prompt afin de permettre à Llama-3.2 de générer l’intention correcte. Le prompt indique la tâche à réaliser et attend comme sortie l’étiquette correspondant à l’intention détectée.
+
+A.4 Scores de référence des techniques classiques d’apprentissage automatique
+
+Les modèles Bag of Words combinés à KNN, SVM, régression linéaire et naïve Bayes ont été évalués. Sur 5 000 exemples, BoW+SVM et BoW+LR obtiennent un F1 d’environ 0,68. Sur l’ensemble des données, BoW+LR obtient les meilleurs résultats avec une précision de 0,54, un rappel de 0,53 et un F1 de 0,53.
+
+A.5 Encodeur de phrases pré-entraîné
+
+LASER3 améliore LASER grâce à un entraînement multilingue destiné à encoder plusieurs langues dans un espace de représentation commun. La méthode utilise un modèle enseignant et un modèle étudiant et combine apprentissage supervisé et auto-supervisé pour les langues à faibles ressources. LASER3 couvre notamment 50 langues africaines, dont le wolof.
+
+L’architecture LASER a été modifiée, notamment par le remplacement de BPE par SentencePiece et l’ajout d’une étape de sur-échantillonnage pour les langues à faibles ressources. Pour le wolof, le modèle a été entraîné sur des bitextes et des phrases wolof supplémentaires. Les expériences combinant LASER3 avec des classificateurs MLP et CNN sont présentées dans les tableaux correspondants.
+
+A.6 Formulaire de consentement
+
+Les participants ont été informés de l’utilisation de leurs enregistrements dans un jeu de données public destiné à la recherche. Chaque participant a lu et signé un formulaire attestant de son consentement libre et éclairé à participer à l’étude et à la collecte de données.
+
+B. LIMITATIONS
+
+Les auteurs soulignent plusieurs limites. Les données audio ont été collectées dans un environnement relativement contrôlé et ne couvrent pas toutes les situations réelles d’utilisation d’un assistant vocal. La diversité dialectale et régionale du wolof est également difficile à représenter complètement avec un corpus de cette taille.
+
+Le déséquilibre entre les intentions peut favoriser les classes majoritaires. Lors de l’évaluation ASR, des erreurs d’orthographe ont notamment été observées sur les mots rares ; l’utilisation d’un modèle de langage pourrait contribuer à les corriger.
+
+C. DÉCLARATION ÉTHIQUE
+
+Afin de protéger l’anonymat des participants, les données personnelles telles que les noms des locuteurs, les lieux et les identifiants Android ont été supprimées du jeu de données. Les participants ont été informés que les enregistrements seraient utilisés comme jeu de données public pour la recherche. Chaque participant a signé un formulaire de consentement libre et éclairé.
+
+Un montant total de 5 000 dollars a été versé aux linguistes pour la traduction et la transcription phonétique des phrases en wolof et en français.
+
+D. LANGUE WOLOF
+
+Le wolof appartient à la branche ouest-atlantique de la famille linguistique Niger-Congo. Une petite minorité de personnes appartenant à différents groupes ethniques ont adopté le wolof comme première langue, tandis que plus de la moitié des locuteurs non natifs utilisent le wolof comme deuxième ou troisième langue.
+
+La langue possède différents mécanismes de dérivation et de construction, notamment l’alternance consonantique, la prénasalisation et la suffixation. Plusieurs de ces processus peuvent être présents simultanément dans certaines dérivations. La conjugaison repose sur une base lexicale invariable à laquelle sont ajoutés des affixes portant les marqueurs de personne, d’aspect, de temps et de mode.
+
+Ces marqueurs flexionnels mettent en évidence les rôles sémantiques et les relations grammaticales. Les auteurs distinguent principalement les verbes d’action et les verbes d’état. Le wolof possède dix conjugaisons, notamment le parfait, l’aoriste, le présentatif, les formes emphatiques, la négation, l’impératif et l’obligatif.
+
+Selon les descriptions grammaticales citées dans l’article, le wolof possède notamment l’auxiliaire « di », avec les variantes « d » et « y », qui marquent l’inaccompli.
+
+E. FICHES DE DONNÉES (DATASHEETS) POUR WOLBANKING77
+
+E.1 Motivation
+
+Le jeu de données a été créé pour stimuler la recherche sur la détection d’intentions en wolof et permettre aux personnes analphabètes d’interagir avec des systèmes numériques par l’intermédiaire de la voix. Il comprend des données textuelles et audio, avec des énoncés accompagnés de leur transcription et de leur intention correspondante, afin de permettre la simulation d’un dialogue entre l’utilisateur et le système.
+
+Le jeu de données a été créé par des chercheurs de l’Université Cheikh Anta Diop de Dakar et de l’Université Gaston Berger de Saint-Louis, au Sénégal. Son financement a été assuré par PASET et le Regional Scholarship and Innovation Fund (RSIF).
+
+E.2 Composition
+
+Le jeu de données contient des données textuelles et audio destinées à la classification des intentions. Pour chaque phrase, des données textuelles et des annotations sont fournies.
+
+La version audio contient 263 instances couvrant 10 intentions, avec environ 4 heures et 17 minutes d’audio de phrases parlées. La version textuelle contient 9 791 instances couvrant 77 intentions.
+
+Le jeu de données contient l’ensemble des instances retenues pour les tâches étudiées. Chaque instance comprend des données brutes ou prétraitées ainsi qu’une étiquette d’intention. Les données audio sont accompagnées de transcriptions et d’informations nécessaires aux expériences.
+
+Les enregistrements audio ont été réalisés dans des environnements non contrôlés et peuvent donc contenir du bruit de fond. Certaines données peuvent également contenir des erreurs ou des redondances, notamment liées à la parole spontanée et aux mots rares.
+
+Les données ne sont pas destinées à identifier directement les personnes. Les informations permettant d’identifier les participants ont été retirées ou anonymisées. Les sous-populations peuvent toutefois être décrites selon l’âge, le sexe et l’origine, lorsque ces informations sont utiles à l’analyse.
+
+E.3 Processus de collecte
+
+Les données ont été obtenues à partir de sources textuelles existantes et d’enregistrements audio réalisés avec la participation d’étudiants et de traducteurs professionnels. Les données textuelles proviennent de Banking77 et ont été traduites en français et en wolof. Les données audio sont issues du corpus MINDS-14 et ont été adaptées au contexte wolof.
+
+La collecte a été réalisée avec des étudiants et des traducteurs professionnels. Les coûts de collecte comprennent notamment les travaux de traduction et de transcription. Des procédures de consentement ont été appliquées. Un formulaire de consentement a été fourni aux participants avant leur participation.
+
+E.4 Prétraitement, nettoyage et étiquetage
+
+Les données ont subi plusieurs opérations de prétraitement : suppression de la ponctuation et des nombres, conversion du texte en minuscules, suppression des fichiers audio corrompus et préparation des données pour l’entraînement et l’évaluation. Les données ont été associées à leurs intentions correspondantes.
+
+E.5 Utilisations
+
+Le jeu de données peut être utilisé pour la classification des intentions, la reconnaissance automatique de la parole, l’entraînement de modèles de langage et de parole, la traduction automatique français-wolof et wolof-français, ainsi que la comparaison de modèles d’apprentissage automatique.
+
+Il peut également servir à entraîner des systèmes vocaux, des assistants numériques et des systèmes de dialogue orientés tâche pour le wolof. D’autres tâches, comme le remplissage de créneaux (slot filling), la synthèse vocale et l’étude de la compréhension du langage parlé, sont également envisageables.
+
+E.6 Distribution
+
+Le jeu de données est distribué publiquement sur Internet. Il est prévu de le fournir sous la forme d’une archive téléchargeable sur un site Web et de fournir également un DOI. Les données et le code sont publiés sous licence CC BY 4.0.
+
+E.7 Maintenance
+
+La maintenance du jeu de données comprend les mises à jour, l’ajout de nouveaux enregistrements, la correction des éventuelles erreurs et l’amélioration de la documentation. Les responsables du projet peuvent être contactés par les adresses institutionnelles indiquées dans l’article.
+
+RÉFÉRENCES
+
+Les références bibliographiques du document original sont conservées dans leur forme bibliographique originale afin de préserver les titres, noms d’auteurs, DOI, URL et informations de publication. Elles comprennent notamment les travaux sur Banking77, MINDS-14, Whisper, Canary, LASER3, BERT, XLM-R, les corpus africains et les méthodes de reconnaissance automatique de la parole.
+
+FIN DE LA TRADUCTION FRANÇAISE

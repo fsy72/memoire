@@ -1,0 +1,72 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 4.584014
+tiers? <exists>
+size = 4
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "transcription"
+        xmin = 0
+        xmax = 4.584014
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 4.584014
+            text = "dayoo  3500 m²"
+    item [2]:
+        class = "IntervalTier"
+        name = "mots_estimes"
+        xmin = 0
+        xmax = 4.584014
+        intervals: size = 2
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 3.820011
+            text = "dayoo"
+        intervals [2]:
+            xmin = 3.820011
+            xmax = 4.584014
+            text = "m"
+    item [3]:
+        class = "IntervalTier"
+        name = "phones_provisoires"
+        xmin = 0
+        xmax = 4.584014
+        intervals: size = 6
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.764002
+            text = "d"
+        intervals [2]:
+            xmin = 0.764002
+            xmax = 1.528005
+            text = "a"
+        intervals [3]:
+            xmin = 1.528005
+            xmax = 2.292007
+            text = "j"
+        intervals [4]:
+            xmin = 2.292007
+            xmax = 3.056009
+            text = "o"
+        intervals [5]:
+            xmin = 3.056009
+            xmax = 3.820011
+            text = "o"
+        intervals [6]:
+            xmin = 3.820011
+            xmax = 4.584014
+            text = "m"
+    item [4]:
+        class = "IntervalTier"
+        name = "controle_manuel"
+        xmin = 0
+        xmax = 4.584014
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 4.584014
+            text = "A_VERIFIER : frontières et IPA provisoires"

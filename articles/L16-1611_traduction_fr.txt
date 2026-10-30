@@ -1,0 +1,240 @@
+Collecte de ressources dans les langues d’Afrique subsaharienne pour la reconnaissance automatique de la parole : étude de cas du wolof
+
+Elodie Gauthier1
+Laurent Besacier1
+Sylvie Voisin2
+Michael Melese3
+Uriel Pascal Elingui4
+
+1 Université Grenoble Alpes, LIG, F-38000 Grenoble, France
+2 Laboratoire Dynamique Du Langage (DDL), CNRS - Université de Lyon, France
+3 Université d’Addis-Abeba, Éthiopie
+4 Voxygen SAS, Pleumeur-Bodou, France & Dakar, Sénégal
+
+elodie.gauthier@imag.fr, laurent.besacier@imag.fr, sylvie.voisin@ish-lyon.cnrs.fr,
+michael.melese@gmail.com, elinguiuriel@voxygen.fr
+
+Résumé
+
+Cet article présente les données collectées et les systèmes de reconnaissance automatique de la parole (ASR) développés pour 4 langues africaines subsahariennes (swahili, haoussa, amharique et wolof). Pour illustrer notre méthodologie, nous nous concentrons sur le wolof (une langue très faiblement dotée en ressources), pour lequel nous avons conçu le tout premier système ASR jamais construit pour cette langue. Toutes les données et tous les scripts sont disponibles en ligne sur notre dépôt GitHub.
+
+Mots-clés : langues africaines, langues faiblement dotées en ressources, wolof, collecte de données, reconnaissance automatique de la parole
+
+1. Introduction
+
+La période actuelle est très favorable au développement d’un marché de la parole dans les langues d’Afrique subsaharienne. L’accès des populations aux technologies de l’information et de la communication (TIC) se fait principalement par le mobile (et le clavier), et le besoin de services vocaux se retrouve dans tous les secteurs, des priorités les plus importantes (santé, alimentation) aux domaines plus ludiques (jeux, réseaux sociaux).
+
+Pour cela, il est nécessaire de surmonter la barrière linguistique. Cet article est réalisé dans le contexte du projet ALFFA1, qui comporte deux grands volets : les fondamentaux de l’analyse de la parole (description phonétique et linguistique des langues, dialectologie) et les technologies de la parole (reconnaissance automatique de la parole (ASR) et synthèse vocale (TTS)) pour les langues africaines. Dans le projet, les technologies ASR et TTS développées seront utilisées pour construire des micro-services vocaux destinés aux téléphones mobiles en Afrique. Pour cela, les connaissances fondamentales sur la parole des langues ciblées doivent être renforcées, alors que les technologies linguistiques africaines n’en sont encore qu’à leurs tout débuts. Pour ces raisons, le projet ALFFA est réellement interdisciplinaire, puisqu’il ne réunit pas seulement des experts en technologie, mais inclut également des linguistes et phonéticiens de terrain.
+
+Contribution de l’article. Cet article présente les données collectées et les systèmes ASR développés pour 4 langues africaines subsahariennes (swahili, haoussa, amharique et wolof). Pour illustrer notre méthodologie, nous nous concentrons sur le wolof (une langue très faiblement dotée en ressources), pour lequel nous avons conçu le tout premier système ASR jamais construit dans cette langue.
+
+Organisation de l’article. L’organisation de cet article est la suivante : tout d’abord, la section 2 résumera les systèmes ASR déjà disponibles sur notre dépôt GitHub2 pour le swahili, le haoussa et l’amharique (ainsi que les scripts et ressources nécessaires pour reproduire les expériences ASR). Ensuite, les sections 3, 4 et 5 porteront respectivement sur la collecte de données textuelles, la collecte de données vocales et l’ASR pour la langue wolof. Enfin, la section 6 conclura ce travail et présentera quelques perspectives.
+
+1 Voir http://alffa.imag.fr
+2 Voir https://github.com/besacier/ALFFA_PUBLIC/tree/master/ASR
+
+2. Systèmes ASR mis à disposition dans le projet ALFFA
+
+2.1. Langues ciblées par le projet
+
+Le choix des langues pour le projet est principalement guidé par la couverture démographique et les perspectives industrielles. Nous nous concentrons sur le haoussa, parlé par environ 60 millions de personnes comme première ou deuxième langue. Le haoussa appartient à la famille des langues afro-asiatiques. Plus précisément, le haoussa est la langue la plus parlée parmi les langues tchadiques (Vycichl, 1990). Il est la langue officielle du nord du Nigeria (environ 30 millions de locuteurs) et une langue nationale du Niger (environ 9 millions de locuteurs), mais il est également parlé au Ghana, au Bénin, au Cameroun, au Togo, au Tchad et au Burkina Faso (Koslow, 1995). Le haoussa est considéré comme une langue commune de l’Afrique de l’Ouest et de l’Afrique centrale : il est parlé dans de nombreuses grandes villes commerciales telles que Dakar, Abidjan, Lomé, Ouagadougou ou Bamako.
+
+Le haoussa est une langue à tons. Environ un quart des mots haoussa provient de la langue arabe, mais le haoussa a également été influencé par le français. Le haoussa peut être écrit avec l’orthographe arabe depuis le début du XVIIe siècle. Ce système d’écriture est appelé « Ajami ». Cependant, l’orthographe officielle repose sur l’alphabet latin et est appelée Boko. Il existe différentes variétés de haoussa selon qu’il est parlé dans les régions orientales (c.-à-d. Kano, Zaria, Bauchi, Daura), occidentales (c.-à-d. Sokoto, Gobir, Tahoua), septentrionales (c.-à-d. Katsina, Maradi, Zinder) ou méridionales (c.-à-d. Zaria, Bauci).
+
+En élargissant la couverture sous-régionale, nous considérons également le bambara, le wolof et le peul, afin de couvrir les principales langues d’Afrique de l’Ouest. Toutes les langues ciblées couvrent plus de la moitié des 300 millions d’habitants de l’Afrique de l’Ouest.
+
+Le bambara (ou bamanankan) est largement parlé en Afrique de l’Ouest par environ 40 millions de personnes. Il est principalement parlé au Mali, avec 4 millions de locuteurs (recensement du SIL3 en 2012), et est utilisé comme lingua franca. Le bambara est une langue agglutinante. Il utilise un système d’écriture fondé sur l’alphabet romain et est une langue à tons.
+
+Le wolof appartient aux langues atlantiques, elles-mêmes incluses dans le phylum Niger-Congo.
+
+3 Voir https://www.ethnologue.com/
+
+Cette langue est parlée au Sénégal, en Gambie et en Mauritanie, où elle est considérée comme une langue nationale. En outre, le wolof est considéré comme l’une des langues communes et est parlé par 10 millions de personnes au total. Des détails supplémentaires sur la langue sont donnés dans la section 3.1.
+
+Le peul est un ensemble de dialectes parlés dans tous les pays d’Afrique de l’Ouest par 70 millions de personnes. Ils comprennent des langues à tons et des langues sans tons. Dans le projet ALFFA, nous avons décidé de nous concentrer sur le pulaar, le dialecte occidental des langues peules. Comme le wolof, le pulaar appartient aux langues atlantiques, qui font partie du phylum Niger-Congo. Ce dialecte est principalement parlé au Sénégal par près de 3,5 millions de locuteurs (recensement de 2015 du SIL), mais aussi dans des dizaines d’autres pays africains. Le dialecte pulaar utilise une orthographe fondée sur l’alphabet latin.
+
+En ce qui concerne l’Afrique de l’Est, nous avons conçu un système ASR pour le swahili, qui est la langue la plus répandue dans l’est du continent : elle est parlée par plus de 100 millions de personnes4. Le swahili (ou kiswahili) appartient au phylum Niger-Congo. C’est la langue la plus parlée parmi les langues bantoues : elle est utilisée comme première langue, mais également comme langue commune par une large population. En Tanzanie, la langue a un statut officiel, mais le swahili est une langue nationale dans de nombreux pays d’Afrique de l’Est et d’Afrique centrale. Pendant des siècles, l’alphabet arabe a été utilisé pour écrire le swahili, mais actuellement le système d’écriture standard repose sur l’alphabet latin.
+
+Nous travaillons également sur l’amharique, une langue sémitique qui appartient au phylum afro-asiatique. C’est la deuxième langue la plus parlée parmi les langues sémitiques. Elle est principalement parlée en Éthiopie par 22 millions de locuteurs (recensement du SIL en 2010), où elle a un statut officiel. L’amharique utilise un système d’écriture alphasyllabique nommé fidel : la séquence consonne-voyelle représente une unité distincte (Comrie, 2009).
+
+2.2. Reconnaissance automatique de la parole pour 3 langues
+
+Des systèmes ASR pour le swahili, le haoussa et l’amharique ont été construits jusqu’à présent. Toutes les données et tous les scripts permettant de construire un système ASR complet pour ces 3 langues sont déjà accessibles au public sur le dépôt GitHub mentionné dans la section 1. Nous avons utilisé la boîte à outils de reconnaissance vocale Kaldi (Povey et al., 2011) pour construire nos systèmes ASR. Pour les systèmes ASR en swahili et en amharique, les corpus de parole transcrite, les lexiques de prononciation et les modèles de langage (LM) sont également mis à disposition, tandis que pour l’ASR en haoussa, les utilisateurs doivent d’abord acheter le corpus et le lexique auprès d’ELDA.
+
+L’ASR pour le swahili a été entraîné sur environ 10 heures de parole et l’évaluation a été réalisée sur environ 1,8 heure. Le modèle de langage a été entraîné sur des données textuelles récupérées dans des journaux en ligne (environ 28 millions de mots) et nettoyées autant que possible. Plus de détails sur le corpus swahili et sur la manière dont il a été collecté peuvent être trouvés dans (Gelas et al., 2010).
+
+Pour le haoussa, le corpus de parole GlobalPhone (Schlippe et al., 2012) a été utilisé. Environ 7 heures de données ont été utilisées pour entraîner le système et 1 heure pour l’évaluer. Le modèle de langage est composé de données de parole transcrites issues du corpus GlobalPhone (41 000 mots) et a été converti en minuscules. Enfin, le lexique contient 42 662 entrées.
+
+Le système amharique a été réentraîné à partir du corpus décrit dans (Tachbelie et al., 2014) et représente environ 20 heures de données vocales, tandis que l’ensemble de test représente environ 2 heures. Concernant le modèle de langage, il a été créé avec SRILM en utilisant des 3-grammes et le texte est segmenté en morphèmes à l’aide de Morfessor 2.0 (Creutz et Lagus, 2002).
+
+Un résumé des performances ASR (mesurées avec le taux d’erreur sur les mots, WER) obtenues pour les trois langues est présenté dans le tableau 1, mais davantage de détails expérimentaux peuvent être trouvés dans les fichiers README du dépôt GitHub.
+
+Tableau 1 : Performances ASR pour le swahili, le haoussa et l’amharique
+- modélisation acoustique HMM/SGMM - tous les scripts sont disponibles sur GitHub pour reproduire les expériences.
+
+Tâche | WER (%)
+Actualités diffusées en swahili | 20,7
+Parole lue en haoussa | 10,0
+Parole lue en amharique | 8,7
+
+3. Collecte de textes en wolof
+
+3.1. Notre objectif : la langue wolof
+
+Comme nous l’avons indiqué en 2.1., le wolof est principalement parlé au Sénégal, mais aussi en Gambie et en Mauritanie. Même si les personnes qui parlent wolof se comprennent entre elles, le wolof sénégalais et le wolof gambien constituent deux langues distinctes : chacune possède son propre code de langue ISO 639-3 (respectivement « WOL » et « WOF »). Pour nos études, nous avons décidé de nous concentrer sur le wolof sénégalais, et plus précisément sur le wolof urbain parlé à Dakar.
+
+Environ 90 % des Sénégalais parlent wolof, tandis que près de 40 % de la population l’utilise comme langue maternelle5.
+
+Le wolof est à l’origine une langue orale. Le système d’écriture a été développé plus tard, d’abord dans une orthographe arabe appelée wolofal (remontant à la période précoloniale, avec la diffusion de l’islam), puis dans une orthographe latine (également à travers la période précoloniale). Aujourd’hui, cette dernière est officiellement utilisée. 29 caractères fondés sur l’alphabet romain sont employés dans l’écriture latine et la plupart interviennent dans des digrammes représentant des occlusives géminées et prénasalisées. Le wolof est une langue sans tons, sans diphtongue et présentant une complexité syllabique modérée.
+
+La langue officielle du Sénégal est le français. Par définition, c’est la langue utilisée dans toutes les institutions de l’État, comme les administrations et tous les documents administratifs, les tribunaux, les écoles, etc. En conséquence, le wolof n’est pas appris à l’école. L’orthographe ne possède pas de véritables règles standard et peut être écrite de nombreuses façons. Nous verrons plus loin dans cet article que cela entraîne certains problèmes pour l’ASR. Néanmoins, le Centre de linguistique appliquée de Dakar (CLAD)6 coordonne la standardisation orthographique de la langue wolof.
+
+Enfin, très peu de documents électroniques sont disponibles pour cette langue. Nous sommes partis d’un premier ensemble de documents initiaux réunis dans le cadre de (Nouguier Voisin, 2002), puis nous avons essayé de collecter des textes wolof sur le Web.
+
+5 Voir http://www.axl.cefan.ulaval.ca/afrique/senegal.htm
+6 http://clad.ucad.sn
+
+3.2. Documents initiaux disponibles
+
+Tout d’abord, afin de constituer un corpus textuel en wolof, nous avons utilisé certains textes collectés à cette fin dans (Nouguier Voisin, 2002). Il rassemble des proverbes (Becker et al., 2000), des histoires tirées de (Kesteloot et Dieng, 1989), des transcriptions de débats sur les guérisseurs, une chanson intitulée « Baay de Ouza » et deux dictionnaires : « Dictionnaire wolof-français » écrit par Aram Fal, Rosine Santos, Jean-Léonce Doneux (Fal et al., 1990) et « Dictionnaire wolof-français et français-wolof » de Jean-Léopold Diouf (Diouf, 2003). Ces fichiers étaient dans différents formats tels que PDF, MS Word/Excel, HTML, etc.
+
+Nous avons extrait tous ces documents au format TXT. Nous les avons post-traités en convertissant le texte en minuscules et en les nettoyant des données non wolof (comme la numérotation des sections, les listes numérotées, les notes en français, etc.) ainsi que de la ponctuation.
+
+Globalement, cela représente un corpus textuel utilisable de 20 162 énoncés (147 801 mots).
+
+3.3. Récupération de données sur le Web
+
+148 000 mots constituent une faible quantité pour la modélisation statistique du langage ; nous avons donc décidé de collecter davantage de données textuelles en wolof sur le Web. Très peu de documents rédigés en wolof sont réellement disponibles. De plus, nous avons recherché des données bien structurées (conformes aux règles syntaxiques). À cette fin, nous avons trouvé quelques fichiers PDF provenant de sites Web éducatifs, religieux et d’actualité. Nous avons extrait le contenu de la Déclaration universelle des droits de l’homme, de la Bible et d’un livre écrit par un humaniste, au format TXT. En matière de post-traitement, nous avons supprimé les symboles, les caractères de ponctuation et les textes non significatifs (comme la numérotation des sections, les listes numérotées, etc.) des textes collectés et converti les caractères en minuscules. Au total, nous avons obtenu 197 430 mots supplémentaires.
+
+Par ailleurs, compte tenu de la quantité limitée de données trouvées manuellement, nous avons décidé d’explorer la base de données Wikipédia afin de collecter une plus grande quantité de données en wolof. Nous avons récupéré tous les articles indexés dans la langue wolof à l’aide de Wikipedia Extractor (Attardi et Fuschetto, 2013). Comme ce type de base de données ouverte n’est que faiblement supervisé, certains articles peuvent être multilingues. Pour supprimer le texte non wolof, nous avons appliqué le Google Compact Language Detector (CLD2)7. Comme CLD2 ne peut pas reconnaître le wolof mais peut détecter les langues les plus couramment utilisées, nous avons utilisé l’outil pour filtrer les langues autres que le wolof qui étaient détectées (et supposé que les documents restants étaient en wolof). Pour améliorer la précision de la récupération de textes en wolof, nous avons également appliqué un outil de sélection de données appelé Xenc (Rousseau, 2013). Après ces deux étapes de filtrage et un nettoyage manuel rapide, nous avons obtenu une collection supplémentaire d’environ 311 000 mots.
+
+Le tableau 2 résume les données finalement récupérées sur le Web.
+
+Tableau 2 : Textes wolof supplémentaires récupérés sur le Web.
+
+Texte | Nombre d’énoncés | Nombre de tokens
+Déclaration universelle des droits de l’homme | 112 | 1 923
+Le Message de Silo | 602 | 10 443
+La Bible | 14 474 | 185 064
+Wikipédia | 10 738 | 311 995
+Total | 25 926 | 509 425
+
+7 Voir https://github.com/CLD2Owners/cld2
+
+4. Corpus audio en wolof
+
+À partir de notre corpus textuel initial (développé dans la section 3.2.), nous avons extrait aléatoirement un corpus de 6 000 énoncés d’une longueur comprise entre 6 et 12 mots. Ensuite, à partir de ce petit corpus homogène, nous avons extrait 18 sous-corpus de 1 000 énoncés qui seront utilisés comme sessions d’enregistrement. Nous avons profité de la campagne d’enregistrement TTS de notre partenaire du projet Voxygen à Dakar (Sénégal) pour collecter notre corpus de parole lue. Ils ont enregistré pour nous 18 locuteurs natifs du wolof (10 hommes, 8 femmes) issus de différentes catégories socioprofessionnelles (journaliste, étudiant, cadre, enseignant, téléopérateur) et âgés de 24 à 48 ans, à l’aide d’un microphone Samson G-track dans un environnement calme. Un questionnaire sociolinguistique a également été recueilli pour chaque locuteur.
+
+Les 18 000 énoncés enregistrés représentent 21 h 22 min de signal. Nous avons choisi 14 locuteurs pour l’ensemble d’entraînement, 2 pour l’ensemble de développement et 2 pour l’ensemble de test. Nous avons vérifié que chaque ensemble était constitué d’une quantité équivalente de textes de différents genres littéraires.
+
+La répartition entraînement / développement / test est donnée dans le tableau 3.
+
+Tableau 3 : Vue d’ensemble du corpus de parole wolof.
+
+Ensemble | Hommes | Femmes | Nombre d’énoncés | Nombre de tokens | Durée
+Entraînement | 8 | 6 | 13 998 | 132 963 | 16 h 49 min
+Développement | 1 | 1 | 2 000 | 18 790 | 2 h 12 min
+Test | 1 | 1 | 2 000 | 18 843 | 2 h 20 min
+Total | 10 | 8 | 17 998 | 170 596 | 21 h 21 min
+
+5. Premier système ASR pour le wolof
+
+Nous avons construit deux modèles de langage. Le premier modèle 3-gramme, que nous avons entraîné avec la boîte à outils SRILM (Stolcke et autres, 2002), a été entraîné sur 106 206 mots (11 065 unigrammes). Ces données d’entraînement ont été générées à partir du corpus textuel initial (20 162 énoncés représentant 147 801 mots), duquel nous avons retiré les énoncés utilisés pour les enregistrements de parole (41 595 mots retirés). La perplexité du modèle de langage est de 294 sur l’ensemble de développement (7,1 % de mots hors vocabulaire, OOV) et de 301 sur l’ensemble de test (7,2 % d’OOV). Ce modèle sera appelé LM1 dans les sections suivantes.
+
+Le deuxième modèle de langage 3-gramme entraîné avec la boîte à outils SRILM est une interpolation entre le premier et un autre construit à partir des données collectées sur le Web (509 000 mots) et nettoyées, mentionnées en 3.3. Il correspond finalement à 601 609 mots (29 148 mots uniques). Sa perplexité est de 314 (5,4 % d’OOV) sur l’ensemble de développement et de 323 (5,1 % d’OOV) sur l’ensemble de test. Ce modèle sera appelé LM2 dans les sections suivantes.
+
+Le tableau 4 résume les modèles de langage construits jusqu’à présent.
+
+Tableau 4 : Tableau récapitulatif des 2 modèles de langage construits jusqu’à présent.
+
+Modèle de langage | Nombre de mots du corpus textuel | Perplexité N-gramme (développement) | Perplexité N-gramme (test) | Mots hors vocabulaire (%) développement | Mots hors vocabulaire (%) test
+LM1 | ~106 k | 294 | 301 | 7,1 | 7,2
+LM2 | ~600 k | 314 | 323 | 5,4 | 5,1
+
+Concernant le dictionnaire de prononciation, nous avons utilisé une base initiale de 8 724 entrées correspondant à la concaténation des entrées transcrites phonétiquement dans (Fal et al., 1990) et (Diouf, 2003). À partir de cette base, nous avons entraîné un modèle de prononciation 7-gramme pour le wolof avec Phonetisaurus (Novak, 2011), un système de conversion graphème-phonème (G2P), qui permet de transcrire automatiquement en symboles phonétiques le reste du vocabulaire des modèles de langage qui n’a pas encore été phonétisé.
+
+Le vocabulaire couvert par le modèle de langage LM1 est constitué de 15 575 entrées (dont 302 variantes), tandis que celui de LM2 comporte 32 039 entrées. Chaque dictionnaire de prononciation a été utilisé à la fois pendant les étapes d’entraînement et de décodage.
+
+Nous avons utilisé la boîte à outils de reconnaissance vocale Kaldi pour construire nos systèmes ASR (et, par conséquent, les modèles acoustiques). Trois systèmes fondés sur différentes techniques de modélisation acoustique ont été construits : l’un basé sur l’approche classique modèle de Markov caché et modèle de mélange gaussien (HMM/GMM), l’un basé sur l’approche du modèle de mélange gaussien sous-espace (SGMM) et un autre utilisant des réseaux neuronaux profonds (DNN).
+
+Pour le système HMM/GMM, les modèles acoustiques ont été construits à l’aide de 13 coefficients cepstraux de fréquence Mel (MFCC) et de modèles de mélange gaussien sur 16,8 h de données d’entraînement. Nous avons entraîné des modèles de triphones en utilisant 3 401 états dépendants du contexte et 40 k gaussiennes. En plus de cela, nous avons implémenté des coefficients delta-delta sur les MFCC, une transformation par analyse discriminante linéaire (LDA) et une transformation par maximum de vraisemblance (MLLT) (Gopinath, 1998), ainsi qu’une adaptation au locuteur fondée sur la régression linéaire à maximum de vraisemblance dans l’espace des caractéristiques (fMLLR) (Gales, 1998).
+
+Pour construire les DNN, nous avons entraîné le réseau avec le risque Bayésien minimal au niveau des états (sMBR) (Kingsbury, 2009) et le réseau comportait sept couches ; chacune des six couches cachées comportait 1 024 unités cachées. Le réseau a été entraîné à partir de 11 trames consécutives (5 précédentes et 5 suivantes) des mêmes MFCC que dans les systèmes GMM. Les mêmes états HMM ont été utilisés comme cibles du DNN. Les poids initiaux du réseau ont été obtenus à l’aide de machines de Boltzmann restreintes (RBM) (Hinton, 2010), puis un affinage a été réalisé à l’aide de la descente de gradient stochastique.
+
+Tableau 5 : Performances des systèmes ASR wolof pour différents modèles acoustiques (AM) et modèles de langage (LM) - avec adaptation au locuteur.
+
+Modèle acoustique | WER (%) avec LM1 (~106 k), développement | LM1 (~106 k), test | LM2 (~600 k), développement | LM2 (~600 k), test
+HMM/GMM | 33,51 | 37,95 | 31,70 | 35,97
+Sans diacritiques | 31,60 | 36,20 | 29,70 | 34,10
+SGMM+MMI | 30,37 | 35,24 | 28,56 | 33,56
+Sans diacritiques | 28,40 | 33,50 | 26,60 | 31,70
+DNN+sMBR | 29,10 | 35,45 | 27,21 | 33,63
+Sans diacritiques | 27,20 | 33,60 | 25,10 | 31,70
+
+Nous pouvons voir dans le tableau 5 les performances du premier système ASR wolof entraîné avec les approches HMM/GMM, SGMM et DNN. Ces performances de référence montrent que notre premier système ASR wolof peut atteindre un WER d’environ 30 %. Comme nous n’avons que deux locuteurs par ensemble d’évaluation, l’écart-type est important. En effet, nous avons observé jusqu’à 6 % de différence de WER entre les locuteurs, sur les ensembles de développement et de test. De plus, les résultats sont proches entre les modèles de langage. Notre hypothèse est que LM2 n’offre pas de performances beaucoup meilleures parce qu’il provient en grande partie du Web ; le vocabulaire et la syntaxe y sont donc très différents de ceux du corpus de parole (à l’instar de LM1). Nous observons toutefois une légère amélioration des performances avec LM2 par rapport à LM1.
+
+Nous avons également analysé les sorties des systèmes ASR et constaté que de nombreuses erreurs sont dues à des problèmes de normalisation dans le texte. Le wolof est une langue morphologiquement complexe et certaines erreurs peuvent apparaître à cette étape. En outre, comme nous l’avons indiqué en 3.1., un même mot peut présenter plusieurs formes de surface, notamment lorsqu’il contient des diacritiques. Par exemple, le mot « jel » peut également être écrit « jél » et signifier « prit » ou « voler ». De même, le mot « randal » peut être écrit « randal » et signifier la même chose : « tenir à distance », mais il peut aussi être orthographié « dandal ». À propos de ce problème d’orthographe, le mot « ceetal » peut par exemple être écrit « sétal » et signifie « organiser le mariage ».
+
+Concernant les diacritiques, nous avons également évalué le WER en supprimant tous les diacritiques à la fois des hypothèses et des références. Les résultats sont également fournis dans le tableau 5. Les WER sont légèrement plus faibles dans ce cas et la différence entre les deux nombres (WER avec/sans diacritiques) correspond aux erreurs de diacritiques. De plus, nous pouvons observer que les DNN apportent certaines améliorations sur l’ensemble de développement, mais pas sur l’ensemble de test, par comparaison avec les SGMM.
+
+6. Conclusion
+
+Cet article a présenté les données collectées et les systèmes ASR développés pour 4 langues africaines subsahariennes (swahili, haoussa, amharique et wolof). Toutes les données et tous les scripts sont disponibles en ligne sur notre dépôt GitHub8. Plus précisément, nous nous sommes concentrés sur la langue wolof en expliquant notre méthodologie de collecte de textes et de parole. Nous avons entraîné deux modèles de langage : l’un à partir de certaines données que nous possédions déjà et l’autre avec l’ajout de données explorées sur le Web. Enfin, nous présentons le premier système ASR jamais construit dans cette langue.
+
+Le système qui obtient le meilleur score est celui utilisant LM2 et les DNN, pour lequel nous avons obtenu un WER de 27,21 %.
+
+Perspectives. À court terme, nous comptons améliorer la qualité de LM2 en utilisant des réseaux neuronaux. Nous travaillons également actuellement sur un modèle de durée pour les systèmes ASR wolof et haoussa.
+
+À moyen terme, nous voulons traiter la normalisation du texte. Comme nous l’avons vu, les mots peuvent avoir plusieurs formes de surface et être écrits de nombreuses façons. En sélectionnant une variante parmi un certain nombre de possibilités, nous voulons normaliser l’orthographe de notre corpus. Nous espérons que cette désambiguïsation permettra de réduire le nombre de mots hors vocabulaire (OOV) et d’améliorer la qualité de notre modèle de langage.
+
+Enfin, nous développons et améliorons continuellement Lig-Aikuma (Blachon et al., 2016), un fork de l’application Aikuma (Bird et al., 2014). Lig-Aikuma est destinée aux linguistes de terrain et est conçue pour rendre le travail de collecte de données plus facile et plus rapide. Grâce à cette application, un expert du wolof vérifiera nos données collectées (correspondance correcte entre le fichier audio et sa transcription) afin d’évaluer notre système sur des données plus fiables.
+
+8 Voir https://github.com/besacier/ALFFA_PUBLIC/tree/master/ASR
+
+7. Bibliographie
+
+Attardi, G. et Fuschetto, A. (2013). Wikipedia Extractor. Medialab, Université de Pise.
+
+Becker, C., Martin, V. et Mbodj, M. (2000). Proverbes et énigmes wolof cités dans le dictionnaire wolof-français de Mgr Kobes et du RP Abiven.
+
+Bird, S., Hanke, F. R., Adams, O. et Lee, H. (2014). Aikuma : une application mobile pour la documentation collaborative des langues. ACL 2014, p. 1.
+
+Blachon, D., Gauthier, E., Besacier, L., Kouarata, G.-N., Adda-Decker, M. et Rialland, A. (2016). Collecte parallèle de parole pour les études sur les langues faiblement dotées en ressources à l’aide de l’application mobile Lig-Aikuma. SLTU. Soumis.
+
+Comrie, B. (2009). Les principales langues du monde. Routledge.
+
+Creutz, M. et Lagus, K. (2002). Découverte non supervisée des morphèmes. Dans Proceedings of the ACL-02 workshop on Morphological and phonological learning - Volume 6, p. 21-30. Association for Computational Linguistics.
+
+Diouf, J. L. (2003). Dictionnaire wolof-français et français-wolof. Éditions Karthala.
+
+Fal, A., Santos, R. et Doneux, J. L. (1990). Dictionnaire wolof-français : suivi d’un index français-wolof. Karthala.
+
+Gales, M. (1998). Transformations linéaires à maximum de vraisemblance pour la reconnaissance de la parole fondée sur les HMM. Computer Science and Language, volume 12, p. 75-98.
+
+Gelas, H., Besacier, L., Rossato, S. et Pellegrino, F. (2010). Utilisation de la reconnaissance automatique de la parole à des fins phonologiques : étude de la longueur vocalique en punu (bantu b40).
+
+Gopinath, R. A. (1998). Modélisation par maximum de vraisemblance au moyen de distributions gaussiennes pour la classification. Dans Proc. of ICASSP, p. 661-664.
+
+Hinton, G. E. (2010). Guide pratique pour l’entraînement des machines de Boltzmann restreintes. Utml tr 2010-003, Département d’informatique, Université de Toronto.
+
+Kesteloot, L. et Dieng, B. (1989). Du tieddo au talibé, volume 2. Éditions Présence Africaine.
+
+Kingsbury, B. (2009). Optimisation fondée sur les treillis des critères de classification de séquences pour la modélisation acoustique par réseaux neuronaux. Dans Proc. IEEE International Conference on Acoustics, Speech and Signal Processing, p. 3761-3764, avril.
+
+Koslow, P. (1995). Hausaland : les royaumes forteresses. Chelsea House Publishing.
+
+Nouguier Voisin, S. (2002). Relations entre fonctions syntaxiques et fonctions sémantiques en wolof. Thèse de doctorat, Lyon 2.
+
+Novak, J. R. (2011). Phonetisaurus : un phonétiseur fondé sur les WFST. The University of Tokyo, Tokyo Institute of Technology, p. 221-222.
+
+Povey, D., Ghoshal, A., Boulianne, G., Burget, O., Glembek, O., Goel, N., Hannemann, M., Motlíček, P., Qian, Y., Schwarz, P., et al. (2011). La boîte à outils de reconnaissance vocale Kaldi.
+
+Rousseau, A. (2013). Xenc : un outil open source pour la sélection de données en traitement automatique du langage naturel. The Prague Bulletin of Mathematical Linguistics, 100 : 73-82.
+
+Schlippe, T., Djomgang, E. G. K., Vu, N. T., Ochs, S. et Schultz, T. (2012). Reconnaissance de la parole continue à grand vocabulaire en haoussa. Dans SLTU, p. 11-14.
+
+Stolcke, A. et al. (2002). SRILM - une boîte à outils extensible de modélisation du langage. Dans INTERSPEECH.
+
+Tachbelie, M. Y., Abate, S. T. et Besacier, L. (2014). Utilisation de différentes unités acoustiques, lexicales et de modélisation du langage pour l’ASR d’une langue faiblement dotée en ressources - l’amharique. Speech Communication, 56 : 181-194.
+
+Vycichl, W. (1990). Les langues tchadiques et l’origine chamitique de leur vocabulaire. Dans Relations interethniques et culture matérielle dans le bassin du lac Tchad : actes du IIIème Colloque MEGA-TCHAD, Paris, ORSTOM, 11-12 septembre 1986, p. 33. IRD Éditions.

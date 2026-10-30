@@ -1,0 +1,80 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 2.256009
+tiers? <exists>
+size = 4
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "transcription"
+        xmin = 0
+        xmax = 2.256009
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 2.256009
+            text = "am na sëng."
+    item [2]:
+        class = "IntervalTier"
+        name = "mots_estimes"
+        xmin = 0
+        xmax = 2.256009
+        intervals: size = 3
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.644574
+            text = "am"
+        intervals [2]:
+            xmin = 0.644574
+            xmax = 1.289148
+            text = "na"
+        intervals [3]:
+            xmin = 1.289148
+            xmax = 2.256009
+            text = "sëng"
+    item [3]:
+        class = "IntervalTier"
+        name = "phones_provisoires"
+        xmin = 0
+        xmax = 2.256009
+        intervals: size = 7
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.322287
+            text = "a"
+        intervals [2]:
+            xmin = 0.322287
+            xmax = 0.644574
+            text = "m"
+        intervals [3]:
+            xmin = 0.644574
+            xmax = 0.966861
+            text = "n"
+        intervals [4]:
+            xmin = 0.966861
+            xmax = 1.289148
+            text = "a"
+        intervals [5]:
+            xmin = 1.289148
+            xmax = 1.611435
+            text = "s"
+        intervals [6]:
+            xmin = 1.611435
+            xmax = 1.933722
+            text = "ə"
+        intervals [7]:
+            xmin = 1.933722
+            xmax = 2.256009
+            text = "ŋ"
+    item [4]:
+        class = "IntervalTier"
+        name = "controle_manuel"
+        xmin = 0
+        xmax = 2.256009
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 2.256009
+            text = "A_VERIFIER : frontières et IPA provisoires"

@@ -1,0 +1,80 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 2.664014
+tiers? <exists>
+size = 4
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "transcription"
+        xmin = 0
+        xmax = 2.664014
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 2.664014
+            text = "bul daanu !"
+    item [2]:
+        class = "IntervalTier"
+        name = "mots_estimes"
+        xmin = 0
+        xmax = 2.664014
+        intervals: size = 2
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.999005
+            text = "bul"
+        intervals [2]:
+            xmin = 0.999005
+            xmax = 2.664014
+            text = "daanu"
+    item [3]:
+        class = "IntervalTier"
+        name = "phones_provisoires"
+        xmin = 0
+        xmax = 2.664014
+        intervals: size = 8
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.333002
+            text = "b"
+        intervals [2]:
+            xmin = 0.333002
+            xmax = 0.666003
+            text = "u"
+        intervals [3]:
+            xmin = 0.666003
+            xmax = 0.999005
+            text = "l"
+        intervals [4]:
+            xmin = 0.999005
+            xmax = 1.332007
+            text = "d"
+        intervals [5]:
+            xmin = 1.332007
+            xmax = 1.665009
+            text = "a"
+        intervals [6]:
+            xmin = 1.665009
+            xmax = 1.998010
+            text = "a"
+        intervals [7]:
+            xmin = 1.998010
+            xmax = 2.331012
+            text = "n"
+        intervals [8]:
+            xmin = 2.331012
+            xmax = 2.664014
+            text = "u"
+    item [4]:
+        class = "IntervalTier"
+        name = "controle_manuel"
+        xmin = 0
+        xmax = 2.664014
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 2.664014
+            text = "A_VERIFIER : frontières et IPA provisoires"

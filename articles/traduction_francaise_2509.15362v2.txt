@@ -1,0 +1,186 @@
+MODÈLES DE LANGAGE DE LA PAROLE POUR LES LANGUES SOUS-REPRÉSENTÉES : ENSEIGNEMENTS TIRÉS DU WOLOF
+
+Yaya Sy†, Dioula Doucouré, Christophe Cerisara, Irina Illina
+LORIA, CNRS, Nancy, France
+Soynade Research
+
+RÉSUMÉ
+
+Nous présentons notre parcours dans l’entraînement d’un modèle de langage de la parole pour le wolof, une langue sous-représentée parlée en Afrique de l’Ouest, et nous partageons les principaux enseignements que nous en avons tirés. Nous insistons d’abord sur l’importance de collecter des données de parole non supervisées, spontanées, de haute qualité et à grande échelle, et montrons que la poursuite du pré-entraînement de HuBERT sur cet ensemble de données surpasse à la fois le modèle de base et les modèles centrés sur les langues africaines en reconnaissance automatique de la parole (ASR). Nous intégrons ensuite cet encodeur vocal dans un LLM wolof afin d’entraîner le premier Speech LLM pour cette langue, ce qui étend ses capacités à des tâches telles que la traduction de la parole. Nous explorons en outre l’entraînement du Speech LLM à effectuer une chaîne de pensée (Chain-of-Thought) en plusieurs étapes avant de transcrire ou de traduire. Nos résultats montrent que le Speech LLM améliore non seulement la reconnaissance de la parole, mais qu’il obtient également de bonnes performances en traduction de la parole. Les modèles et le code seront partagés librement.
+
+Mots-clés — Représentation de la parole, HuBERT, reconnaissance de la parole, traduction de la parole, modèles de langage de la parole
+
+1. INTRODUCTION
+
+Les méthodes d’apprentissage auto-supervisé sont devenues centrales dans les progrès de l’entraînement des modèles de parole, notamment pour les langues à faibles et moyens niveaux de ressources, avec des modèles tels que wav2vec [1] et HuBERT [2], qui apprennent des représentations de la parole à partir de données audio non annotées. L’apprentissage auto-supervisé multilingue a étendu la couverture à de nombreuses langues, notamment grâce à des travaux récents sur les langues africaines [3], dans lesquels les auteurs ont pré-entraîné HuBERT à partir de zéro sur près de 65 000 heures de parole. Bien qu’un tel pré-entraînement multilingue à grande échelle constitue une avancée importante, les performances sur une langue donnée restent liées à sa distribution spécifique dans les données de pré-entraînement. Le wolof ne représentant que 0,1 % des corpus multilingues de [3], il existe une marge importante d’amélioration grâce à un entraînement spécifique à la langue.
+
+Nous répondons à ces limites par trois contributions principales.
+
+Premièrement, nous soulignons l’importance de l’entraînement sur des données spontanées et spécifiques à la langue. À cette fin, nous avons rassemblé 1,4 To de parole wolof brute et l’avons filtrée pour obtenir 860 heures d’audio de haute qualité.
+
+Deuxièmement, nous montrons l’efficacité de la poursuite du pré-entraînement, qui permet de réutiliser les ressources de calcul déjà investies dans le modèle de base. Cette stratégie nous permet de surpasser à la fois le point de contrôle HuBERT original et le modèle centré sur les langues africaines pour la tâche d’ASR, tout en ne nécessitant que 33 époques, contre plusieurs centaines d’époques nécessaires pour entraîner le modèle HuBERT de base.
+
+Troisièmement, nous allons au-delà de la reconnaissance de la parole en intégrant le modèle vocal dans un LLM wolof. Cela améliore non seulement la précision de l’ASR, mais permet également de nouvelles capacités en aval, telles que la traduction de la parole vers le texte.
+
+2. TRAVAUX CONNEXES
+
+Dans les cadres d’apprentissage auto-supervisé des représentations de la parole tels que Wav2Vec et HuBERT, le modèle apprend d’abord des représentations générales de la parole pendant le pré-entraînement, puis il est affiné pour des tâches en aval. Un exemple précurseur est Wav2Vec [4, 1], qui utilise une fonction de perte contrastive pour prédire des jetons cibles dérivés de caractéristiques discrétisées produites par un encodeur convolutionnel. Cependant, l’encodeur convolutionnel peut fournir des cibles faibles et la perte contrastive nécessite une conception soigneuse des échantillons négatifs. HuBERT [2] répond à ces problèmes en remplaçant la perte contrastive par un objectif plus simple d’entropie croisée et en générant les cibles différemment : au lieu de s’appuyer sur l’encodeur convolutionnel, il applique un regroupement KMeans aux représentations cachées d’une couche intermédiaire du transformeur à une étape donnée de l’entraînement. Ces groupes servent de cibles discrètes de parole pour les étapes d’entraînement suivantes. Data2Vec [5] supprime davantage l’étape de discrétisation en entraînant le modèle à prédire directement des caractéristiques continues masquées. Dans ce travail, nous avons choisi le cadre HuBERT principalement pour sa simplicité et son adoption étendue.
+
+Modèles de parole multilingues. De nombreuses études [6, 7] ont étendu Wav2Vec ou HuBERT à des centaines de langues, où le transfert interlinguistique bénéficie aux langues à faibles ressources. D’autres travaux ciblent spécifiquement les langues africaines [3, 8]. Bien que ces approches constituent une étape importante pour la reconnaissance de la parole dans les langues à faibles ressources, les performances ASR en aval pour une langue donnée dépendent de sa représentation dans les données de pré-entraînement. Puisque l’apprentissage auto-supervisé ne nécessite pas de données annotées, nous préconisons la collecte de données à grande échelle et spécifiques à chaque langue.
+
+Modèles de langage de la parole. L’intégration d’un encodeur vocal dans un LLM [9, 10] permet une généralisation entre différentes tâches grâce aux connaissances encodées dans le modèle de langage. Puisqu’un LLM peut être entraîné sur du texte monolingue et non annoté, cette approche est particulièrement avantageuse dans les scénarios à faibles ressources. Nous montrons que l’intégration de HuBERT wolof dans un LLM wolof que nous avons entraîné améliore non seulement les performances ASR, mais permet également de nouvelles capacités en traduction de la parole vers le texte.
+
+Figure 1 : Collecte d’un ensemble de données de parole spontanée de haute qualité pour la poursuite du pré-entraînement auto-supervisé.
+Nous avons collecté sur Internet une grande quantité de parole wolof brute, puis nous l’avons affinée à l’aide de plusieurs étapes de traitement : (1) séparation des sources, (2) diarisation, (3) détection d’activité vocale (VAD) et enfin (4) filtrage de la qualité de la parole afin d’éliminer les énoncés de faible qualité et de ne conserver que la parole de haute qualité utilisée pour la poursuite du pré-entraînement.
+
+Figure 2 : Approche pour intégrer un encodeur vocal dans un LLM.
+Les caractéristiques de la parole sont extraites à différentes couches du modèle HuBERT, concaténées (⊕), projetées par l’aligneur vocal, puis finalement transmises au LLM avec l’encodage textuel. Tous les modules sont gelés pendant l’entraînement, à l’exception de l’aligneur vocal.
+
+3. APPRENTISSAGE AUTO-SUPERVISÉ DES REPRÉSENTATIONS DE LA PAROLE AVEC POURSUITE DU PRÉ-ENTRAÎNEMENT
+
+3.1. Données
+
+Collecte de données à grande échelle. Nous avons constitué manuellement 1,4 To de parole wolof brute provenant de sources Web publiques, en privilégiant la parole naturelle et spontanée de locuteurs natifs plutôt que la parole lue, qui peut contenir des artefacts tels que l’hyper-articulation ou des émotions artificielles. Comme illustré à la figure 1, cet audio brut a été traité par un pipeline de filtrage inspiré d’Emilia-Pipeline [11, 12, 13], comprenant la séparation des sources, la diarisation des locuteurs et la détection d’activité vocale. Nous n’avons conservé que les énoncés d’une durée comprise entre 3 et 30 secondes et présentant un score de qualité DNSMOS [14] supérieur à 3,2, ce qui a abouti à un ensemble final de 860 heures de parole wolof de haute qualité.
+
+3.2. Poursuite du pré-entraînement de HuBERT
+
+Initialisation du modèle. Nous avons poursuivi le pré-entraînement de HuBERT-base [2], un modèle de 90 millions de paramètres pré-entraîné sur 960 heures de parole provenant de l’ensemble de données LibriSpeech [15]. Nous avons choisi ce modèle non seulement en raison de sa large adoption, mais également pour sa licence ouverte, qui nous permet de redistribuer librement notre modèle — contrairement aux autres variantes de HuBERT centrées sur les langues africaines citées. Nous initialisons les poids du modèle à partir du HuBERT-base déjà pré-entraîné et commençons avec un nouvel état de l’optimiseur, car celui d’origine n’a pas été publié. Néanmoins, le fait que notre ensemble d’entraînement soit presque aussi grand que l’ensemble de données de pré-entraînement de HuBERT justifie le terme « poursuite du pré-entraînement ».
+
+Entraînement. Nous avons poursuivi le pré-entraînement du modèle HuBERT-base sur 32 GPU A100, en utilisant les mêmes hyperparamètres : 33 époques, un taux d’apprentissage de 0,0005 et une taille de lot de 87,5 secondes. Le modèle est entraîné pendant beaucoup moins d’époques que HuBERT-base, qui a été entraîné pendant un total de 528 époques. Cela s’explique par la poursuite du pré-entraînement : nous bénéficions des étapes d’entraînement précédentes et n’avons pas besoin d’entraîner le modèle aussi longtemps que le point de contrôle de base.
+
+Tableau 1 : Ensembles de données wolof utilisés pour l’affinage ASR et leurs tailles en heures de parole.
+
+Répartition — Fleurs — Alfa — CV — Kallama — UB — Total
+Entraînement — 8,72 — 16,13 — 34,97 — 33,60 — 4,52 — 97,94
+Test — 1,75 — 2,84 — 6,21 — 5,91 — 1,12 — 17,83
+
+3.3. Évaluation sur une tâche d’ASR
+
+Après la poursuite du pré-entraînement, nous affinons le modèle pour la reconnaissance de la parole sur un ensemble de données supervisé.
+
+Données. Pour l’ASR supervisé en wolof, nous avons utilisé : (1) Fleurs, (2) Alfa [3], (3) Common Voice (CV), (4) Kallama [16] et (5) Urban-Bus [17] (UB), un ensemble de données vocales portant sur des lieux courants de la ville de Dakar, la capitale du Sénégal. Pour tous les ensembles de données, nous avons standardisé les transcriptions en les mettant en minuscules, en supprimant la ponctuation et en convertissant les chiffres en lettres. Les partitions officielles entraînement/test fournies avec Fleurs ont été conservées, tandis que pour les autres ensembles de données, nous avons créé des partitions entraînement/test aléatoires.
+
+Entraînement. Afin de garantir une utilisation plus large, nous avons converti le modèle à partir de poids PyTorch bruts vers le format Hugging Face, qui est le cadre le plus largement adopté pour l’affinage des modèles pré-entraînés ouverts. L’affinage ASR est effectué à l’aide du script officiel Hugging Face pour la reconnaissance vocale, avec la fonction de perte CTC.
+
+Références de comparaison. Nous comparons le modèle à Meta/HuBERT-Base [2], le modèle à partir duquel nous avons commencé la poursuite du pré-entraînement. Cela permet de comprendre dans quelle mesure la poursuite du pré-entraînement a amélioré le modèle. Nous le comparons également à Orange/HuBERT-Base [18], un modèle HuBERT entraîné à partir de zéro sur 65 000 heures de parole dans des langues africaines, dont le wolof. Les deux modèles de référence ont été affinés sur le même ensemble de données ASR présenté dans le tableau 1.
+
+Résultats. Le tableau 2 montre que notre modèle améliore les performances par rapport à Meta/HuBERT-Base et Orange/HuBERT-Base, bien qu’il ait été entraîné sur beaucoup moins de données vocales que ce dernier. Nous attribuons cette performance supérieure à la poursuite du pré-entraînement (Enseignement 1) et à la collecte de données de haute qualité centrées sur le wolof (Enseignement 2). Orange/HuBERT-Base est moins performant que Meta/HuBERT-Base parce que le premier est entraîné à partir de zéro et probablement avec moins d’époques. C’est également une raison de réaliser une poursuite du pré-entraînement : elle nécessite moins d’étapes d’entraînement pour obtenir de bonnes performances.
+
+Enseignement 1 : Toujours effectuer une poursuite du pré-entraînement lorsque cela est possible.
+La poursuite du pré-entraînement permet de réduire les coûts d’entraînement en tirant parti des ressources de calcul déjà dépensées lors du pré-entraînement du modèle de base, de sorte que seules quelques époques supplémentaires sont nécessaires.
+
+Enseignement 2 : Ne pas compter uniquement sur le multilinguisme, augmenter la taille de l’ensemble de données monolingue.
+Orange/HuBERT-base est moins performant en wolof malgré 65 000 heures de données d’entraînement multilingues avec des langues similaires au wolof. Cela suggère que le transfert interlinguistique est insuffisant et qu’un entraînement spécifique au wolof sur des données plus petites mais de haute qualité peut donner de meilleurs résultats.
+
+Tableau 2 : Résultats WER de HuBERT ayant bénéficié d’une poursuite du pré-entraînement, comparé au modèle initial (Meta/HuBERT-Base) et à un modèle centré sur les langues africaines (Orange/HuBERT-Base).
+
+Modèle — Heures de pré-entraînement — WER (↓)
+Orange/HuBERT-Base — 65 000 — 41,11
+Meta/HuBERT-Base — 960 — 39,48
+Notre modèle — 960 → 860 — 35,65
+
+960 → 860 signifie que le modèle initial a été entraîné sur 960 heures, puis a bénéficié d’une poursuite du pré-entraînement sur 860 heures de parole wolof. Dans tous les cas, le WER reste élevé car, contrairement à l’anglais, l’orthographe du wolof n’est pas standardisée puisqu’il s’agit principalement d’une langue orale.
+
+3.4. Discussion
+
+Nous avons montré qu’une poursuite du pré-entraînement spécifique au wolof sur un ensemble de données spontané et de haute qualité peut améliorer considérablement les tâches de traitement de la parole telles que la reconnaissance vocale. Cependant, avec seulement 90 millions de paramètres, sa capacité reste limitée pour des tâches plus complexes telles que les questions-réponses vocales ou la traduction de la parole, qui nécessitent des représentations linguistiques plus riches. Dans la section suivante, nous intégrons le modèle HuBERT wolof à un modèle de langage wolof afin d’améliorer la reconnaissance de la parole et d’étendre ses capacités à la traduction de la parole. Nous étudions l’intégration de HuBERT wolof dans un LLM.
+
+Comme il n’existe pas de LLM wolof ouvert, nous présentons d’abord l’entraînement d’un LLM textuel pour le wolof, puis la manière dont nous intégrons l’encodeur HuBERT dans le LLM.
+
+4. MODÈLE DE LANGAGE DE LA PAROLE
+
+4.1. Entraînement d’un LLM wolof
+
+Modèle. Nous affinons le LLM wolof à partir de Qwen2.5 3B [citation]. Bien que d’autres LLM puissent également être utilisés, nous avons choisi celui-ci non seulement pour ses bonnes performances générales, mais aussi pour sa licence ouverte, qui permet de redistribuer librement le modèle affiné.
+
+Données. Nous nous concentrons sur des tâches qui permettent le transfert interlinguistique des connaissances anglaises encodées dans le LLM. Nous entraînons et optimisons le modèle pour la traduction bidirectionnelle entre l’anglais et le wolof. Nous incorporons également du texte wolof monolingue de haute qualité, provenant principalement de sites Web centrés sur le wolof, afin d’améliorer la génération de langage naturel dans cette langue. L’ensemble de données obtenu contient environ 2 milliards de jetons.
+
+4.2. Liaison de HuBERT au LLM
+
+Méthode. Il existe de nombreuses façons d’intégrer un encodeur vocal dans un LLM. Nous adoptons l’approche de fusion tardive (late fusion) [19, 10] pour sa simplicité : les caractéristiques vocales provenant de l’encodeur et l’encodage textuel provenant de la couche d’encodage du LLM sont projetés séparément, puis concaténés avant d’être transmis au LLM.
+
+Cette méthode introduit une latence d’inférence minimale, car les caractéristiques vocales ne sont projetées qu’une seule fois par l’intermédiaire d’un perceptron multicouche (MLP) léger. La figure 2 montre comment nous intégrons HuBERT au LLM. Les caractéristiques de toutes les couches de HuBERT sont concaténées, projetées par l’aligneur vocal, puis combinées avec l’encodage textuel et transmises au LLM. Seul l’aligneur est entraîné.
+
+Données avec chaîne de pensée en plusieurs étapes. Nous convertissons les données ASR de la section 3.3 dans un format d’affinage suivant des instructions, dans lequel l’assistant est invité à transcrire ou à traduire un audio donné. Nous étudions l’effet de la chaîne de pensée (CoT) sur la précision en ajoutant une CoT en plusieurs étapes aux données d’entraînement.
+
+Plus précisément, en plus d’entraîner le Speech LLM à la transcription directe, nous l’entraînons à PHONÉTISER puis TRANSCRIRE, et à TRADUIRE puis TRANSCRIRE. L’intuition derrière l’étape de phonémisation est de permettre au LLM de construire une représentation phonémique avant la transcription, tandis que l’étape de traduction fournit une représentation sémantique.
+
+Nous ajoutons également une CoT en plusieurs étapes pour la tâche de traduction. Nous entraînons le Speech LLM à TRANSCRIRE puis TRADUIRE, ou à PARAPHRASER puis TRADUIRE. L’idée derrière l’étape de paraphrase avant la traduction est de donner au modèle davantage de temps pour construire une compréhension de haut niveau de la parole, ce qui pourrait aider à la traduction.
+
+Entraînement. Nous entraînons le Speech LLM en suivant la méthodologie et les ensembles de données décrits ci-dessus. Nous utilisons le HuBERT affiné avec CTC de la section 3.3 comme encodeur vocal, en le gardant gelé pendant l’entraînement, tout comme le LLM. L’aligneur parole-texte est un MLP léger avec une seule couche cachée et une activation ReLU. Aucun sous-échantillonnage supplémentaire de la séquence n’est appliqué à la sortie de l’encodeur vocal, puisque HuBERT effectue déjà une réduction importante de la séquence audio. Pendant l’entraînement, la perte n’est calculée que sur les complétions de l’assistant. Nous utilisons une petite taille de lot de 2 et un taux d’apprentissage de 10⁻⁴.
+
+4.3. Évaluation et résultats
+
+Nous évaluons le Speech LLM avec le WER pour la reconnaissance de la parole. Pour la traduction parole-texte, nous utilisons ChRF, une métrique fondée sur les correspondances de n-grammes de caractères. Nous complétons cette mesure par une évaluation à orientation sémantique utilisant BERTScore (BS), qui emploie un modèle BERT pré-entraîné pour comparer les traductions candidates et de référence à l’aide de leur similarité cosinus. Nous présentons le score F1 de BERTScore (BS-F1).
+
+Résultat 1 : Le LLM améliore la reconnaissance de la parole.
+Le tableau 3 montre que le Speech LLM obtient une amélioration de 18,4 % du WER par rapport à l’approche fondée uniquement sur HuBERT (voir tableau 2). Comme le LLM a été gelé pendant l’entraînement, les résultats suggèrent que l’amélioration provient des connaissances linguistiques supplémentaires en wolof apportées par le LLM.
+
+Tableau 3 : Résultats ASR du Speech LLM. X → Y signifie que l’étape CoT X est effectuée avant la tâche Y.
+
+Ordre CoT — WER (↓) — CER (↓)
+TRANSCRIRE — 29,09 — 15,26
+PHONÉTISER → TRANSCRIRE — 34,05 — 19,08
+TRADUIRE → TRANSCRIRE — 29,48 — 15,95
+
+Résultat 2 : Le LLM permet la traduction de la parole.
+Le tableau 4 montre que le Speech LLM obtient de bonnes performances en traduction parole-texte. Nous avons constaté que le modèle fournit souvent des traductions paraphrasées plutôt que littérales, ce qui explique pourquoi les scores BERTScore (BS-F1) sont meilleurs que ChRF.
+
+Tableau 4 : Résultats de traduction du Speech LLM. X → Y signifie que l’étape CoT X est effectuée avant la tâche Y.
+
+Ordre CoT — ChRF (↑) — BS-F1 (↑)
+TRADUIRE — 33,08 — 79,78
+TRANSCRIRE → TRADUIRE — 33,79 — 79,73
+REFORMULER → TRADUIRE — 33,59 — 77,54
+
+Résultat 3 : La CoT en plusieurs étapes apporte des bénéfices limités.
+Fait intéressant, la CoT en plusieurs étapes n’a pas été bénéfique dans notre cas, probablement parce que le petit modèle entre facilement dans une boucle de répétition, en particulier lorsqu’on lui demande de phonémiser d’abord. Nous nous attendons à ce qu’un modèle de grande taille obtienne de meilleurs résultats avec une CoT en plusieurs étapes.
+
+Enseignement 3 : La CoT en plusieurs étapes n’est pas toujours utile.
+Bien que le LLM améliore la reconnaissance de la parole et la traduction de la parole, l’ajout d’étapes supplémentaires de CoT n’a pas été bénéfique dans notre cas, probablement en raison de la petite taille du modèle.
+
+5. CONCLUSION
+
+Nous proposons le premier Speech LLM pour le wolof et partageons des enseignements pertinents pour le travail sur les langues sous-représentées. Nous montrons l’importance d’augmenter la taille des ensembles de données monolingues non supervisés de haute qualité et de la poursuite du pré-entraînement pour obtenir des modèles performants tout en maîtrisant les coûts.
+
+Nos résultats montrent que l’intégration d’un LLM est bénéfique pour le wolof, en améliorant la reconnaissance de la parole et en permettant la traduction de la parole. Pour les travaux futurs, nous prévoyons d’augmenter la taille du LLM et d’étudier si une chaîne de pensée en plusieurs étapes peut améliorer les tâches de traitement de la parole.
+
+6. RÉFÉRENCES
+
+[1] Alexei Baevski, Yuhao Zhou, Abdelrahman Mohamed et Michael Auli, « wav2vec 2.0 : A framework for self-supervised learning of speech representations », dans Advances in Neural Information Processing Systems, H. Larochelle, M. Ranzato, R. Hadsell, M.F. Balcan et H. Lin (éd.), 2020, vol. 33, p. 12449–12460, Curran Associates, Inc.
+
+[2] Wei-Ning Hsu, Benjamin Bolte, Yao-Hung Hubert Tsai, Kushal Lakhotia, Ruslan Salakhutdinov et Abdelrahman Mohamed, « HuBERT : Self-supervised speech representation learning by masked prediction of hidden units », IEEE/ACM Transactions on Audio, Speech and Language Processing, vol. 29, p. 3451–3460, octobre 2021.
+
+[3] Elodie Gauthier, Laurent Besacier, Sylvie Voisin, Michael Melese et Uriel Pascal Elingui, « Collecting resources in sub-Saharan African languages for automatic speech recognition: a case study of Wolof », LREC, 2016.
+
+[4] Steffen Schneider, Alexei Baevski, Ronan Collobert et Michael Auli, « wav2vec: Unsupervised pre-training for speech recognition », 2019.
+
+[5] Alexei Baevski, Arun Babu, Wei-Ning Hsu et Michael Auli, « Efficient self-supervised learning with contextualized target representations for vision, speech and language », 2023.
+
+[6] Arun Babu, Changhan Wang, Andros Tjandra, Kushal Lakhotia, Qiantong Xu, Naman Goyal, Kritika Singh, Patrick von Platen, Yatharth Saraf, Juan Pino, Alexei Baevski, Alexis Conneau et Michael Auli, « XLS-R: Self-supervised Cross-lingual Speech Representation Learning at Scale », Interspeech 2022, 2022, p. 2278–2282.
+
+[7] Marcely Zanon Boito, Vivek Iyer, Nikolaos Lagos, Laurent Besacier et Ioan Calapodescu, « mHuBERT-147: A Compact Multilingual HuBERT Model », Interspeech 2024, 2024, p. 3939–3943.
+
+[8] Jesujoba O. Alabi, Xuechen Liu, Dietrich Klakow et Junichi Yamagishi, « AfriHuBERT: A self-supervised speech representation model for African languages », Interspeech 2025, 2025, p. 4023–4027.
+
+[9] Tsz Kin Lam, Marco Gaido, Sara Papi, Luisa Bentivogli et Barry Haddow, « Prepending or cross-attention for speech-to-text? an empirical comparison », dans Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers), Luis Chiruzzo, Alan Ritter et Lu Wang (éd.), Albuquerque, New Mexico, avril 2025, p. 2994–3006, Association for Computational Linguistics.
+
+[10] Jian Wu, Yashesh Gaur, Zhuo Chen, Long Zhou, Yimeng Zhu, Tianrui Wang, Jinyu Li, Shujie Liu, Bo Ren, Linquan Liu et Yu Wu, « On decoder-only architecture for speech-to-text and large language model integration », 2023.
+
+[11] Haorui He, Zengqiang Shang, Chaoren Wang, Xuyuan Li, Yicheng Gu, Hua Hua, Liwei Liu, Chen Yang, Jiaqi Li, Peiyang Shi, Yuancheng Wang, Kai Chen, Pengyuan Zhang et Zhizheng Wu, « Emilia: An extensive, multilingual, and diverse speech dataset for large-scale speech generation », dans Proceedings of SLT, 2024.
+
+[12] Haorui He, Zengqiang Shang, Chaoren Wang, Xuyuan Li, Yicheng Gu, Hua Hua, Liwei Liu, Chen Yang, Jiaqi Li, Peiyang Shi, Yuancheng Wang, Kai Chen, Pengyuan Zhang et Zhizheng Wu, « Emilia: A large-scale, extensive, multilingual, and diverse dataset for speech generation », arXiv:2501.15907, 2025.
+
+[13] Xueyao Zhang, Liumeng Xue, Yicheng Gu, Yuancheng Wang, Jiaqi Li, Haorui He, Chaoren Wang, Ting Song, Xi Chen, Zihao Fang, Haopeng Chen, Junan Zhang, Tze Ying Tang, Lexiao Zou, Mingxuan Wang, Jun Han, Kai Chen, Haizhou Li et Zhizheng Wu, « Amphion: An open-source audio, music and speech generation toolkit », dans Proceedings of SLT, 2024.
+
+[14] Chandan K A Reddy, Vishak Gopal et Ross Cutler, « DNSMOS: A non-intrusive perceptual objective speech quality metric to evaluate noise suppressors », 2021.
+
+[15] Vassil Panayotov, Guoguo Chen, Daniel Povey et Sanjeev Khudanpur, « LibriSpeech: An ASR corpus based on public domain audio books », dans 2015 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 2015, p. 5206–5210.
+
+[16] Elodie Gauthier, Aminata Ndiaye et Abdoulaye Guisse, « Kallaama: A transcribed speech dataset about agriculture in the three most widely spoken languages in Senegal », 2024.
+
+[17] Thierno Ibrahima DIOP, « Wolof ASR data on urban transport », février 2021.
+
+[18] Antoine Caubriere et Elodie Gauthier, « Africa-centric self-supervised pre-training for multilingual speech representation in a sub-Saharan context », 2024.
+
+[19] Haotian Liu, Chunyuan Li, Qingyang Wu et Yong Jae Lee, « Visual instruction tuning », dans Advances in Neural Information Processing Systems, A. Oh, T. Naumann, A. Globerson, K. Saenko, M. Hardt et S. Levine (éd.), 2023, vol. 36, p. 34892–34916, Curran Associates, Inc.

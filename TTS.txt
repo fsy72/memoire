@@ -1,0 +1,141 @@
+faire la synthèse vocale, une synthèse vocale texte to switch,
+et qui est aussi une partie intégrante du chatbot.
+Ici, pareil, il faut faire l'état de l'art
+et faire le choix d'architecture.
+Donc, une chose que je peux préciser tout à l'heure,
+c'est qu'il faut toujours essayer de motiver.
+Donc, chaque choix que vous faites,
+scientifiquement, il faut motiver votre choix.
+C'est-à-dire, il ne faut pas juste venir avec une architecture
+et vous présenter comme si c'est une architecture
+que vous aimez bien, que c'est ça votre préférence,
+et surtout que la science ne marche pas comme ça.
+D'habitude, vous avez une, deux, trois ou quatre
+architectures que vous comparez à travers la revue de littérature
+et que vous faites une comparaison à partir des travaux
+que les gens ont fait sur ces architectures
+ou bien votre propre travail et vous voyez
+que les résultats que ça donne.
+Et au moins, il faudra avoir une approche assez rigoureuse,
+scientifiquement validée pour pouvoir dire après,
+ça va être l'architecture que je vais sélectionner
+et sur laquelle je vais travailler.
+Donc, essayez aussi bien pour les architectures
+et pour les autres décisions que vous faites
+parce que à chaque moment, vous allez prendre des décisions.
+Essayez toujours de motiver scientifiquement votre décision,
+que rien ne soit livré au jury qui va lire votre travail plus tard
+sur le plat comme ça, comme une décision hasardeuse.
+C'est ça l'erreur qu'il ne faut pas faire.
+Essayez toujours de motiver scientifiquement.
+Pourquoi vous avez porté votre choix sur tel modèle,
+sur telle architecture, etc.
+Pour le TTS, vous avez par exemple des modèles comme VITS.
+Je le mets dans le chat.
+Pour le TTS, vous avez les VITS.
+Je crois qu'on en avait mis dans le document,
+mais bon, c'est pas méchant de...
+Vous avez XTTS version 2.
+Vous avez aussi speechT5.
+Essayez de voir ces modèles là et essayez de voir
+qu'est-ce que ça pourrait donner par rapport à votre propre contexte.
+Il y a une différence quand même entre le ASR et le TTS,
+une différence fondamentale.
+Le ASR, il peut parfois tolérer le bruit.
+Par contre, le TTS a besoin vraiment des audios,
+on va dire, propres.
+Donc ça, ça va être aussi des choses à prendre en compte.
+Pour la modélisation plus tard, pour le TTS par exemple,
+faire du fine-tuning, essayer d'adapter,
+faire l'adaptation par transfert.
+Je vous confère le transfert learning.
+Par exemple, depuis un modèle qui est multilingue,
+prêt à entraîner, c'est une piste que je donne.
+Par exemple, essayez d'utiliser un modèle multilingue
+qui est prêt-entraîner et essayez de transférer
+ce qu'il a appris de ses autres langues,
+essayez de transférer ça sur le Wolof par exemple.
+Essayez d'utiliser l'approche few-shot
+pour voir ce que ça donne.
+Donc ça, ce sont des pistes, des approches.
+Comme j'ai donné tout à l'heure pour le ASR,
+vous avez ici par exemple le MOS (Mean Opinion Score),
+mais il y en a d'autres métriques que vous pouvez utiliser pour voir.
+Il y a le UTMOS, il y a aussi le,
+même le WER de l'ASR,
+ça peut être, ça peut jouer, ça peut être intéressant,
+ça peut être utile ici.
+Donc voilà, essayez de faire une sélection de métriques appropriées.
+Et peut-être essayez de voir, mais ça c'est plus tard,
+de faire une validation linguistique,
+parce que le TTS, ce qui doit venir en sortie,
+ça doit être vraiment quelque chose de naturel.
+Ça ne doit pas être une voie qui semble une voie robotique.
+Donc en général, ça c'est les humains qui peuvent mesurer la qualité.
+Et comme je l'ai dit avec l'ASR,
+on pourra aussi voir avec les gens de l'UFR CRAC, etc.,
+est-ce qu'on a des personnes disponibles.
+Ça, on pourra en discuter plus tard,
+des personnes disponibles pour nous aider
+pour tout ce qui comporte un travail,
+à faire une évaluation qualitative du travail,
+que ce soit pour le TTS, que ce soit pour le ASR.
+Le TTS aussi, il y a des méthodes parfois,
+donc ça, j'ai dit aussi en passant, je crois que c'est important.
+Il y a des modèles qui ont parfois besoin d'un alignement,
+c'est-à-dire, ils ne sont pas très performants
+si on leur donne juste des features acoustiques,
+ou bien la prosodie, des trucs phonétiques comme ça,
+mais qui veulent parfois aussi avoir un texte.
+Le texte peut les aider un peu à alignement entre le texte et les segments,
+voir des choses comme ça.
+Bon, vous pouvez essayer de voir si ce support là,
+c'est quelque chose aussi qui pourra aider.
+C'est une piste assez intéressante aussi à explorer.
+Surtout lorsqu'on prend un modèle qui utilise juste des features acoustiques
+et qui a un problème, qui a un score assez faible.
+Essayez de voir si on pourra lui passer un peu de texte pour l'aider,
+c'est un peu pour aider le modèle.
+Ce qui est assez normal, parce qu'on est dans un contexte de faible ressource,
+le modèle peut ne pas être extrêmement brillant pour le Wolof.
+Essayez de voir ce que l'alignement aussi va donner.
+Il y a les modèles aussi de Voqodeurs, etc.
+Heafy, dans ça, ce sont une partie des choses que vous pouvez faire,
+vous pouvez faire des recherches là-dessus.
+Donc voilà, le plus bel est de prendre les few shots ou les zero shots,
+le voice-colonning, des trucs comme ça.
+Ça pourrait être intéressant, plutôt que de faire l'entrainement from scratch.
+Il faut aussi, comme je l'ai dit, il faut une certaine curation,
+il faut bien prendre soin de ces données, les faire.
+Donc pour le TTS, il faut se dire que c'est la qualité avant la quantité.
+Voilà, même si tu avais deux heures de paroles qui sont propres, qui sont bien segmentées,
+c'est mieux que d'avoir dix heures de paroles qui sont bruitées pour le TTS.
+Ça risque de...
+Et ça, c'est contrairement à l'ASR, comme je l'ai dit encore,
+l'ASR, plus de données bruitées vont aider malgré le bruit pour l'ASR,
+mais pour le TTS, ce ne sera pas le cas.
+Il faudra essayer d'avoir, de faire une curation, d'avoir des données propres.
+Voilà.
+Par rapport à la revue de littérature, tu peux voir le VITS que j'ai donné,
+qui est de Kim et Al, 2021, et Casanova, 2024, le XTTS là.
+Ça peut être des trucs de base que tu vas utiliser comme départ.
+Avec l'approche fewshot, tu as quelques dizaines de minutes,
+une à deux heures d'un locuteur cohérent.
+Ça peut suffire, ça peut être une bonne base pour le départ,
+pour un premier prototype.
+Parce que si tu partais dans un TTS de haute qualité,
+ça pourrait demander dix heures ou vingt heures,
+et ça risque d'être hors de portée.
+Bon, en tout cas, l'idée, c'est d'essayer d'avoir, comme je l'ai dit,
+une bonne qualité sur une heure, deux heures d'un locuteur cohérent
+pour essayer de construire ton modèle de base,
+pour voir ce que ça donne déjà avant d'avoir des ambitions plus grandes.
+Aussi, pour l'ASR et l'autre, le temps, la qualité aussi,
+il faut que ça soit évalué, que le temps soit un temps religieux,
+parce qu'il faut tout contextualiser dans le domaine.
+J'ai parlé de Mean Opinion Score, le MOS,
+peut-être plus tard pour l'évaluation,
+pour essayer de voir les locuteurs natifs,
+si tu en as cinq à dix locuteurs,
+ça peut donner une tendance qui est statistiquement correcte
+pour un travail de mémoire.

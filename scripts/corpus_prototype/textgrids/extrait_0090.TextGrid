@@ -1,0 +1,28 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 10.416009
+tiers? <exists>
+size = 2
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "phrase"
+        xmin = 0
+        xmax = 10.416009
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0
+            xmax = 10.416009
+            text = "ci waññib 2002 bi, nit ñi ñi ngi tolloon ci 461 159."
+    item [2]:
+        class = "IntervalTier"
+        name = "phonemes"
+        xmin = 0
+        xmax = 10.416009
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0
+            xmax = 10.416009
+            text = ""

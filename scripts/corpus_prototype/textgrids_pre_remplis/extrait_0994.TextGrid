@@ -1,0 +1,156 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 3.216009
+tiers? <exists>
+size = 4
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "transcription"
+        xmin = 0
+        xmax = 3.216009
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 3.216009
+            text = "woy wu mu def ci wori àdduna"
+    item [2]:
+        class = "IntervalTier"
+        name = "mots_estimes"
+        xmin = 0
+        xmax = 3.216009
+        intervals: size = 7
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.438547
+            text = "woy"
+        intervals [2]:
+            xmin = 0.438547
+            xmax = 0.730911
+            text = "wu"
+        intervals [3]:
+            xmin = 0.730911
+            xmax = 1.023276
+            text = "mu"
+        intervals [4]:
+            xmin = 1.023276
+            xmax = 1.461822
+            text = "def"
+        intervals [5]:
+            xmin = 1.461822
+            xmax = 1.754187
+            text = "ci"
+        intervals [6]:
+            xmin = 1.754187
+            xmax = 2.338916
+            text = "wori"
+        intervals [7]:
+            xmin = 2.338916
+            xmax = 3.216009
+            text = "àdduna"
+    item [3]:
+        class = "IntervalTier"
+        name = "phones_provisoires"
+        xmin = 0
+        xmax = 3.216009
+        intervals: size = 22
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.146182
+            text = "w"
+        intervals [2]:
+            xmin = 0.146182
+            xmax = 0.292364
+            text = "o"
+        intervals [3]:
+            xmin = 0.292364
+            xmax = 0.438547
+            text = "j"
+        intervals [4]:
+            xmin = 0.438547
+            xmax = 0.584729
+            text = "w"
+        intervals [5]:
+            xmin = 0.584729
+            xmax = 0.730911
+            text = "u"
+        intervals [6]:
+            xmin = 0.730911
+            xmax = 0.877093
+            text = "m"
+        intervals [7]:
+            xmin = 0.877093
+            xmax = 1.023276
+            text = "u"
+        intervals [8]:
+            xmin = 1.023276
+            xmax = 1.169458
+            text = "d"
+        intervals [9]:
+            xmin = 1.169458
+            xmax = 1.315640
+            text = "e"
+        intervals [10]:
+            xmin = 1.315640
+            xmax = 1.461822
+            text = "f"
+        intervals [11]:
+            xmin = 1.461822
+            xmax = 1.608005
+            text = "t͡ʃ"
+        intervals [12]:
+            xmin = 1.608005
+            xmax = 1.754187
+            text = "i"
+        intervals [13]:
+            xmin = 1.754187
+            xmax = 1.900369
+            text = "w"
+        intervals [14]:
+            xmin = 1.900369
+            xmax = 2.046551
+            text = "o"
+        intervals [15]:
+            xmin = 2.046551
+            xmax = 2.192733
+            text = "r"
+        intervals [16]:
+            xmin = 2.192733
+            xmax = 2.338916
+            text = "i"
+        intervals [17]:
+            xmin = 2.338916
+            xmax = 2.485098
+            text = "?à"
+        intervals [18]:
+            xmin = 2.485098
+            xmax = 2.631280
+            text = "d"
+        intervals [19]:
+            xmin = 2.631280
+            xmax = 2.777462
+            text = "d"
+        intervals [20]:
+            xmin = 2.777462
+            xmax = 2.923645
+            text = "u"
+        intervals [21]:
+            xmin = 2.923645
+            xmax = 3.069827
+            text = "n"
+        intervals [22]:
+            xmin = 3.069827
+            xmax = 3.216009
+            text = "a"
+    item [4]:
+        class = "IntervalTier"
+        name = "controle_manuel"
+        xmin = 0
+        xmax = 3.216009
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 3.216009
+            text = "A_VERIFIER : frontières et IPA provisoires"

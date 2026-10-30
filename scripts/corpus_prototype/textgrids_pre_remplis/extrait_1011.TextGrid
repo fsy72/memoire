@@ -1,0 +1,156 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 2.256009
+tiers? <exists>
+size = 4
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "transcription"
+        xmin = 0
+        xmax = 2.256009
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 2.256009
+            text = "wén gi pterocarpus erinaceus"
+    item [2]:
+        class = "IntervalTier"
+        name = "mots_estimes"
+        xmin = 0
+        xmax = 2.256009
+        intervals: size = 4
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.270721
+            text = "wén"
+        intervals [2]:
+            xmin = 0.270721
+            xmax = 0.451202
+            text = "gi"
+        intervals [3]:
+            xmin = 0.451202
+            xmax = 1.443846
+            text = "pterocarpus"
+        intervals [4]:
+            xmin = 1.443846
+            xmax = 2.256009
+            text = "erinaceus"
+    item [3]:
+        class = "IntervalTier"
+        name = "phones_provisoires"
+        xmin = 0
+        xmax = 2.256009
+        intervals: size = 25
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.090240
+            text = "w"
+        intervals [2]:
+            xmin = 0.090240
+            xmax = 0.180481
+            text = "?é"
+        intervals [3]:
+            xmin = 0.180481
+            xmax = 0.270721
+            text = "n"
+        intervals [4]:
+            xmin = 0.270721
+            xmax = 0.360961
+            text = "g"
+        intervals [5]:
+            xmin = 0.360961
+            xmax = 0.451202
+            text = "i"
+        intervals [6]:
+            xmin = 0.451202
+            xmax = 0.541442
+            text = "p"
+        intervals [7]:
+            xmin = 0.541442
+            xmax = 0.631683
+            text = "t"
+        intervals [8]:
+            xmin = 0.631683
+            xmax = 0.721923
+            text = "e"
+        intervals [9]:
+            xmin = 0.721923
+            xmax = 0.812163
+            text = "r"
+        intervals [10]:
+            xmin = 0.812163
+            xmax = 0.902404
+            text = "o"
+        intervals [11]:
+            xmin = 0.902404
+            xmax = 0.992644
+            text = "t͡ʃ"
+        intervals [12]:
+            xmin = 0.992644
+            xmax = 1.082884
+            text = "a"
+        intervals [13]:
+            xmin = 1.082884
+            xmax = 1.173125
+            text = "r"
+        intervals [14]:
+            xmin = 1.173125
+            xmax = 1.263365
+            text = "p"
+        intervals [15]:
+            xmin = 1.263365
+            xmax = 1.353605
+            text = "u"
+        intervals [16]:
+            xmin = 1.353605
+            xmax = 1.443846
+            text = "s"
+        intervals [17]:
+            xmin = 1.443846
+            xmax = 1.534086
+            text = "e"
+        intervals [18]:
+            xmin = 1.534086
+            xmax = 1.624327
+            text = "r"
+        intervals [19]:
+            xmin = 1.624327
+            xmax = 1.714567
+            text = "i"
+        intervals [20]:
+            xmin = 1.714567
+            xmax = 1.804807
+            text = "n"
+        intervals [21]:
+            xmin = 1.804807
+            xmax = 1.895048
+            text = "a"
+        intervals [22]:
+            xmin = 1.895048
+            xmax = 1.985288
+            text = "t͡ʃ"
+        intervals [23]:
+            xmin = 1.985288
+            xmax = 2.075528
+            text = "e"
+        intervals [24]:
+            xmin = 2.075528
+            xmax = 2.165769
+            text = "u"
+        intervals [25]:
+            xmin = 2.165769
+            xmax = 2.256009
+            text = "s"
+    item [4]:
+        class = "IntervalTier"
+        name = "controle_manuel"
+        xmin = 0
+        xmax = 2.256009
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 2.256009
+            text = "A_VERIFIER : frontières et IPA provisoires"

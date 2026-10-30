@@ -1,0 +1,28 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 6.936009
+tiers? <exists>
+size = 2
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "phrase"
+        xmin = 0
+        xmax = 6.936009
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0
+            xmax = 6.936009
+            text = "yuusuf ab yonente la ci ñi yàlla yonni woon ci kaw suuf!"
+    item [2]:
+        class = "IntervalTier"
+        name = "phonemes"
+        xmin = 0
+        xmax = 6.936009
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0
+            xmax = 6.936009
+            text = ""

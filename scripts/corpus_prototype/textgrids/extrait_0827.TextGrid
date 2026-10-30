@@ -1,0 +1,28 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 5.304014
+tiers? <exists>
+size = 2
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "phrase"
+        xmin = 0
+        xmax = 5.304014
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0
+            xmax = 5.304014
+            text = "ci 75 g.k. nguuru room may na agaripa mu yilif wàll ci siri"
+    item [2]:
+        class = "IntervalTier"
+        name = "phonemes"
+        xmin = 0
+        xmax = 5.304014
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0
+            xmax = 5.304014
+            text = ""

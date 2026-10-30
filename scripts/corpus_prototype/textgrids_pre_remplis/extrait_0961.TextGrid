@@ -1,0 +1,112 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 2.424014
+tiers? <exists>
+size = 4
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "transcription"
+        xmin = 0
+        xmax = 2.424014
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 2.424014
+            text = "dëne wuñu ma woon."
+    item [2]:
+        class = "IntervalTier"
+        name = "mots_estimes"
+        xmin = 0
+        xmax = 2.424014
+        intervals: size = 4
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.692575
+            text = "dëne"
+        intervals [2]:
+            xmin = 0.692575
+            xmax = 1.385151
+            text = "wuñu"
+        intervals [3]:
+            xmin = 1.385151
+            xmax = 1.731438
+            text = "ma"
+        intervals [4]:
+            xmin = 1.731438
+            xmax = 2.424014
+            text = "woon"
+    item [3]:
+        class = "IntervalTier"
+        name = "phones_provisoires"
+        xmin = 0
+        xmax = 2.424014
+        intervals: size = 14
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.173144
+            text = "d"
+        intervals [2]:
+            xmin = 0.173144
+            xmax = 0.346288
+            text = "ə"
+        intervals [3]:
+            xmin = 0.346288
+            xmax = 0.519431
+            text = "n"
+        intervals [4]:
+            xmin = 0.519431
+            xmax = 0.692575
+            text = "e"
+        intervals [5]:
+            xmin = 0.692575
+            xmax = 0.865719
+            text = "w"
+        intervals [6]:
+            xmin = 0.865719
+            xmax = 1.038863
+            text = "u"
+        intervals [7]:
+            xmin = 1.038863
+            xmax = 1.212007
+            text = "ɲ"
+        intervals [8]:
+            xmin = 1.212007
+            xmax = 1.385151
+            text = "u"
+        intervals [9]:
+            xmin = 1.385151
+            xmax = 1.558294
+            text = "m"
+        intervals [10]:
+            xmin = 1.558294
+            xmax = 1.731438
+            text = "a"
+        intervals [11]:
+            xmin = 1.731438
+            xmax = 1.904582
+            text = "w"
+        intervals [12]:
+            xmin = 1.904582
+            xmax = 2.077726
+            text = "o"
+        intervals [13]:
+            xmin = 2.077726
+            xmax = 2.250870
+            text = "o"
+        intervals [14]:
+            xmin = 2.250870
+            xmax = 2.424014
+            text = "n"
+    item [4]:
+        class = "IntervalTier"
+        name = "controle_manuel"
+        xmin = 0
+        xmax = 2.424014
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 2.424014
+            text = "A_VERIFIER : frontières et IPA provisoires"

@@ -1,0 +1,80 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 2.304014
+tiers? <exists>
+size = 4
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "transcription"
+        xmin = 0
+        xmax = 2.304014
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 2.304014
+            text = "ba ñu  bañ"
+    item [2]:
+        class = "IntervalTier"
+        name = "mots_estimes"
+        xmin = 0
+        xmax = 2.304014
+        intervals: size = 3
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.658290
+            text = "ba"
+        intervals [2]:
+            xmin = 0.658290
+            xmax = 1.316579
+            text = "ñu"
+        intervals [3]:
+            xmin = 1.316579
+            xmax = 2.304014
+            text = "bañ"
+    item [3]:
+        class = "IntervalTier"
+        name = "phones_provisoires"
+        xmin = 0
+        xmax = 2.304014
+        intervals: size = 7
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.329145
+            text = "b"
+        intervals [2]:
+            xmin = 0.329145
+            xmax = 0.658290
+            text = "a"
+        intervals [3]:
+            xmin = 0.658290
+            xmax = 0.987434
+            text = "ɲ"
+        intervals [4]:
+            xmin = 0.987434
+            xmax = 1.316579
+            text = "u"
+        intervals [5]:
+            xmin = 1.316579
+            xmax = 1.645724
+            text = "b"
+        intervals [6]:
+            xmin = 1.645724
+            xmax = 1.974869
+            text = "a"
+        intervals [7]:
+            xmin = 1.974869
+            xmax = 2.304014
+            text = "ɲ"
+    item [4]:
+        class = "IntervalTier"
+        name = "controle_manuel"
+        xmin = 0
+        xmax = 2.304014
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 2.304014
+            text = "A_VERIFIER : frontières et IPA provisoires"

@@ -1,0 +1,96 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 2.856009
+tiers? <exists>
+size = 4
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "transcription"
+        xmin = 0
+        xmax = 2.856009
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 2.856009
+            text = "bàyyil di mer !"
+    item [2]:
+        class = "IntervalTier"
+        name = "mots_estimes"
+        xmin = 0
+        xmax = 2.856009
+        intervals: size = 3
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 1.557823
+            text = "bàyyil"
+        intervals [2]:
+            xmin = 1.557823
+            xmax = 2.077098
+            text = "di"
+        intervals [3]:
+            xmin = 2.077098
+            xmax = 2.856009
+            text = "mer"
+    item [3]:
+        class = "IntervalTier"
+        name = "phones_provisoires"
+        xmin = 0
+        xmax = 2.856009
+        intervals: size = 11
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 0.259637
+            text = "b"
+        intervals [2]:
+            xmin = 0.259637
+            xmax = 0.519274
+            text = "?à"
+        intervals [3]:
+            xmin = 0.519274
+            xmax = 0.778912
+            text = "j"
+        intervals [4]:
+            xmin = 0.778912
+            xmax = 1.038549
+            text = "j"
+        intervals [5]:
+            xmin = 1.038549
+            xmax = 1.298186
+            text = "i"
+        intervals [6]:
+            xmin = 1.298186
+            xmax = 1.557823
+            text = "l"
+        intervals [7]:
+            xmin = 1.557823
+            xmax = 1.817460
+            text = "d"
+        intervals [8]:
+            xmin = 1.817460
+            xmax = 2.077098
+            text = "i"
+        intervals [9]:
+            xmin = 2.077098
+            xmax = 2.336735
+            text = "m"
+        intervals [10]:
+            xmin = 2.336735
+            xmax = 2.596372
+            text = "e"
+        intervals [11]:
+            xmin = 2.596372
+            xmax = 2.856009
+            text = "r"
+    item [4]:
+        class = "IntervalTier"
+        name = "controle_manuel"
+        xmin = 0
+        xmax = 2.856009
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.000000
+            xmax = 2.856009
+            text = "A_VERIFIER : frontières et IPA provisoires"
