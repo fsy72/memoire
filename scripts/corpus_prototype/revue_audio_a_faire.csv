@@ -1,0 +1,77 @@
+﻿fichier_audio,texte,duree_secondes_reelle,taux_silence,motifs,decision_humaine,evaluateur,commentaire
+extrait_0173.wav,xool ko !,2.2560090702947844,0.8495575221238938,trop_de_silence,garder,,
+extrait_1207.wav,fay ko !,2.4960090702947846,0.832,trop_de_silence,garder,,
+extrait_0705.wav,fàtte ko !,2.1360090702947847,0.8317757009345794,trop_de_silence,garder,,le locuteur dit plutôt "fàtté ko !"
+extrait_1620.wav,ku mboŋ la.,2.3040136054421767,0.8103448275862069,trop_de_silence,exclure,,ça ne nous intéresse pas ici
+extrait_0277.wav,ab tooñ la.,2.184013605442177,0.8,trop_de_silence,a_corriger,,le locuteur n'a pas mentionné le premier mot
+extrait_0964.wav,kott ko !,2.184013605442177,0.8,trop_de_silence,garder,,
+extrait_1564.wav,ñi ko jàpp,2.7840136054421767,0.7857142857142857,trop_de_silence,a_corriger,,le locuteur dit plutôt "ñoo ko jàpp"
+extrait_0169.wav,"sotti na, kon.",2.664013605442177,0.7761194029850746,trop_de_silence,garder,,
+extrait_1051.wav,ron gi borassus flabellifer,2.3040136054421767,0.7758620689655172,trop_de_silence,exclure,,
+extrait_0429.wav,sunu kër la.,2.424013605442177,0.7704918032786885,trop_de_silence,garder,,
+extrait_1442.wav,foo juge ?,2.424013605442177,0.7704918032786885,trop_de_silence,a_corriger,,le locuteur dit plutôt "foo jougué ?"
+extrait_1370.wav,doo ab fajkat.,2.544013605442177,0.765625,trop_de_silence,garder,,
+extrait_0026.wav,ab tóoy la.,2.064013605442177,0.7596153846153846,trop_de_silence,garedr,,
+extrait_1150.wav,loo bëgg ?,3.024013605442177,0.756578947368421,trop_de_silence,garder,,
+extrait_1480.wav,ana xaalis bi ?,1.7040136054421768,0.7558139534883721,trop_de_silence,exclure,,l'audio est trop rapide
+extrait_0626.wav,am nga lépp.,2.2560090702947844,0.7522123893805309,trop_de_silence,garder,,
+extrait_1598.wav,ana marie ?,2.3040136054421767,0.75,trop_de_silence,garder,,
+extrait_1141.wav,dëkk ak cokkaas,2.424013605442177,0.7459016393442623,trop_de_silence,exclure,,
+extrait_1283.wav,ku kàttanu laa.,2.4960090702947846,0.744,trop_de_silence,garder,,
+extrait_0375.wav,yónne ko !,2.3040136054421767,0.7413793103448276,trop_de_silence,a_corriger,,Le locuteur dit plutôt "yónné ko !"
+extrait_0151.wav,ca amerig,2.064013605442177,0.7403846153846154,trop_de_silence,a_corriger,,Le locuteur dit plutôt "thia amérique"
+extrait_0662.wav,bu ko def !,2.064013605442177,0.7403846153846154,trop_de_silence,garder,,
+extrait_0211.wav,noo ko bokk.,2.3760090702947845,0.7394957983193278,trop_de_silence,garder,,
+extrait_0507.wav,tom fatteliku na la.,3.2160090702947848,0.7391304347826086,trop_de_silence,garder,,
+extrait_0748.wav,fii lan dëkk .,2.1360090702947847,0.7383177570093458,trop_de_silence,garder,,
+extrait_1452.wav,xam nga koo?,2.1360090702947847,0.7383177570093458,trop_de_silence,garder,,
+extrait_1171.wav,fii de laa nekk.,2.424013605442177,0.7377049180327869,trop_de_silence,garder,,
+extrait_0310.wav,mag ak rakk lanu.,3.6960090702947848,0.7351351351351352,trop_de_silence,garder,,
+extrait_0384.wav,jàpp nga ko,2.2560090702947844,0.7345132743362832,trop_de_silence,a_corriger,,Le locuteur dit plutôt "jàpp nga ko"
+extrait_0541.wav,tom xool na.,2.2560090702947844,0.7345132743362832,trop_de_silence,garder,,
+extrait_1011.wav,wén gi pterocarpus erinaceus,2.2560090702947844,0.7345132743362832,trop_de_silence,a_corriger,,Le locuteur dit seulement "wén gi"
+extrait_0759.wav,bokk na ci,2.3040136054421767,0.7327586206896551,trop_de_silence,garder,,
+extrait_1293.wav,bul daanu !,2.664013605442177,0.7313432835820896,trop_de_silence,garder,,
+extrait_0116.wav,aka ñoo fo !,2.3760090702947845,0.7310924369747899,trop_de_silence,garder,,
+extrait_0826.wav,foo leen jëm ?,2.424013605442177,0.7295081967213115,trop_de_silence,garder,,
+extrait_0051.wav,tom a ngi këram.,2.184013605442177,0.7272727272727273,trop_de_silence,garder,,
+extrait_1278.wav,toma ngiy wax.,2.2560090702947844,0.7256637168141593,trop_de_silence,garder,,ou on peut écrire "tom a ngiy wax."
+extrait_1444.wav,gis nga ko?,2.2560090702947844,0.7256637168141593,trop_de_silence,a_corriger,,Le locuteur dit plutôt "guis nga ko?"
+extrait_0104.wav,fan lay tëdd ?,2.3040136054421767,0.7241379310344828,trop_de_silence,garder,,
+extrait_0881.wav,mbaq naa la.,2.3040136054421767,0.7241379310344828,trop_de_silence,a_corriger,,Le locuteur dit plutôt "mbeuq naa la."
+extrait_0912.wav,du lu baax.,2.3040136054421767,0.7241379310344828,trop_de_silence,garder,,
+extrait_1354.wav,am naa ab xaj.,2.3040136054421767,0.7241379310344828,trop_de_silence,garder,,
+extrait_1374.wav,deffu ma ko.,2.3040136054421767,0.7241379310344828,trop_de_silence,garder,,
+extrait_0014.wav,dinaa ñu,2.3760090702947845,0.7226890756302521,trop_de_silence,garder,,
+extrait_0283.wav,ma yëg tawat.,2.3760090702947845,0.7226890756302521,trop_de_silence,garder,,
+extrait_0364.wav,manoo cee jëf.,2.424013605442177,0.7213114754098361,trop_de_silence,exclure,,L'audio n'est pas un souci
+extrait_0012.wav,amdi géy,2.064013605442177,0.7211538461538461,trop_de_silence,garder,,
+extrait_1263.wav,bul jooy !,2.064013605442177,0.7211538461538461,trop_de_silence,garder,,
+extrait_0397.wav,maa ngi làkk mburu.,2.8560090702947845,0.7202797202797203,trop_de_silence,garder,,
+extrait_0062.wav,na nga xellu !,2.544013605442177,0.71875,trop_de_silence,garder,,
+extrait_1450.wav,du ngóor su bon.,2.544013605442177,0.71875,trop_de_silence,exclure,,
+extrait_0273.wav,faj na sama tawat.,3.3360090702947844,0.718562874251497,trop_de_silence,garder,,
+extrait_0729.wav,fuma may toog ?,2.184013605442177,0.7181818181818181,trop_de_silence,garder,,
+extrait_0394.wav,da sadig ?,2.2560090702947844,0.7168141592920354,trop_de_silence,garder,,
+extrait_1513.wav,fàllu njaay 773188711,2.2560090702947844,0.7168141592920354,trop_de_silence,a_corriger,,le locuteur dit plutôt "fàllu njaay" dont "fàllu" un prénom et "njaay" un nom
+extrait_0061.wav,mi ngi noppi.,2.3040136054421767,0.7155172413793104,trop_de_silence,garder,,
+extrait_0318.wav,andil ma ko!,2.3040136054421767,0.7155172413793104,trop_de_silence,garder,,
+extrait_0330.wav,ba ñu  bañ,2.3040136054421767,0.7155172413793104,trop_de_silence,a_corriger,,il y a un double espace dans le texte
+extrait_1191.wav,ku fiy nekk tay?,2.3040136054421767,0.7155172413793104,trop_de_silence,garder,,
+extrait_0218.wav,fab naa ko !,2.3760090702947845,0.7142857142857143,trop_de_silence,garder,,
+extrait_1425.wav,lépp a ngi fi.,2.3760090702947845,0.7142857142857143,trop_de_silence,garder,,
+extrait_0030.wav,nan ko defaat.,2.1360090702947847,0.7102803738317757,trop_de_silence,garder,,
+extrait_1020.wav,baara kan 773420282,2.1360090702947847,0.7102803738317757,trop_de_silence,a_corriger,,le locuteur dit plutôt "baara kan" dont "baara" un prénom et "kan" un nom
+extrait_0244.wav,lu nuy jël ?,2.184013605442177,0.7090909090909091,trop_de_silence,garder,,
+extrait_0350.wav,taxaw ngeen ?,2.184013605442177,0.7090909090909091,trop_de_silence,garder,,
+extrait_0128.wav,dafa damm ?,2.2560090702947844,0.7079646017699115,trop_de_silence,a_corriger,,le locuteur dit plutôt "dafa démm ?"
+extrait_0339.wav,dëkke fa happii,2.7840136054421767,0.7071428571428572,trop_de_silence,garder,,
+extrait_1146.wav,fanta jaallo 782931829,2.3040136054421767,0.7068965517241379,trop_de_silence,a_corriger,,le locuteur dit plutôt "fanta" dont "fanta" un prénom et "jaallo" un nom
+extrait_1461.wav,soxla na ko.,1.824013605442177,0.7065217391304348,trop_de_silence,exclure,,l'audio a un souci
+extrait_1158.wav,njëg yi yokk nañu.,3.3840136054421768,0.7058823529411765,trop_de_silence,garder,,
+extrait_1065.wav,tom ki bëgg feey la.,3.4560090702947845,0.7052023121387283,trop_de_silence,garder,,
+extrait_1381.wav,kippaango g groupe,3.0960090702947847,0.7032258064516129,trop_de_silence,a_corriger,,le locuteurdit plutôt "képpaango gui groupe"
+extrait_0475.wav,bëgg ngéen lii ?,2.6160090702947847,0.7022900763358778,trop_de_silence,garder,,
+extrait_0561.wav,fab nanu ko.,2.1360090702947847,0.7009345794392523,trop_de_silence,gaerder,,
+extrait_0792.wav,kuy sa yaay ?,2.1360090702947847,0.7009345794392523,trop_de_silence,garder,,
+extrait_0200.wav,lëlëg s suba s le matin,3.9360090702947845,0.700507614213198,trop_de_silence,gaerder,,

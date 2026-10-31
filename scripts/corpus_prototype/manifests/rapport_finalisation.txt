@@ -1,0 +1,15 @@
+Finalisation du corpus TTS wolof
+Graine de séparation : 20261031
+Acceptés automatiquement : 1550
+Ajoutés après revue : 54
+Exclus après revue : 7
+En attente de correction : 15
+Total final : 1604
+Entraînement : 1283
+Validation : 160
+Test : 161
+
+Décisions normalisées :
+- extrait_0026.wav: garedr -> garder
+- extrait_0561.wav: gaerder -> garder
+- extrait_0200.wav: gaerder -> garder
