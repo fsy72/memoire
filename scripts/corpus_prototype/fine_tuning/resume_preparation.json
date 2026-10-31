@@ -1,0 +1,27 @@
+{
+  "splits": {
+    "train": {
+      "extraits": 1283,
+      "duree_secondes": 4297.791,
+      "duree_heures": 1.194
+    },
+    "validation": {
+      "extraits": 160,
+      "duree_secondes": 524.762,
+      "duree_heures": 0.146
+    },
+    "test": {
+      "extraits": 161,
+      "duree_secondes": 527.666,
+      "duree_heures": 0.147
+    }
+  },
+  "sample_rates_hz": [
+    44100
+  ],
+  "channels": [
+    1
+  ],
+  "total_extraits": 1604,
+  "caracteres_observes": " !#%,-.0123456789>?abcdefghijklmnopqrstuvwxyz²àãéëïñóôŋ’“”"
+}
