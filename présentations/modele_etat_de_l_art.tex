@@ -1,0 +1,420 @@
+% =============================================================================
+% Modèle Beamer — État de l'art : synthèse vocale en wolof (TTS)
+% -----------------------------------------------------------------------------
+% Compilation : pdflatex modele_etat_de_l_art.tex   (deux passes pour la
+%               numérotation et la barre de progression) ou latexmk -pdf
+% Compatible Overleaf (aucune police ni thème externe requis).
+%
+% Conventions du modèle :
+%   \todo{...}        marque en orange un passage à compléter (à supprimer
+%                     avant la version finale)
+%   \key{...}         met un terme clé en couleur
+%   \source{...}      ajoute la source en bas à droite d'une diapositive
+%   \cite{clé}        cite une référence de la bibliographie en fin de fichier
+%
+% Le contenu des diapositives est volontairement un squelette : c'est à toi
+% de rédiger le fond avec tes propres mots, à partir de tes fiches de lecture.
+% =============================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+
+% ----------------------------------------------------------------------------
+% Palette
+% ----------------------------------------------------------------------------
+\definecolor{primary}{HTML}{0B3C5D}
+\definecolor{secondary}{HTML}{1D7874}
+\definecolor{accent}{HTML}{F29F05}
+\definecolor{lightbg}{HTML}{F3F6F9}
+\definecolor{textdark}{HTML}{1F2933}
+
+\setbeamercolor{normal text}{fg=textdark,bg=white}
+\setbeamercolor{structure}{fg=primary}
+\setbeamercolor{frametitle}{fg=primary,bg=white}
+\setbeamercolor{footline}{fg=primary!70,bg=lightbg}
+\setbeamercolor{block title}{fg=white,bg=primary}
+\setbeamercolor{block body}{fg=textdark,bg=lightbg}
+\setbeamercolor{block title alerted}{fg=white,bg=accent!90!black}
+\setbeamercolor{block body alerted}{fg=textdark,bg=accent!12}
+\setbeamercolor{block title example}{fg=white,bg=secondary}
+\setbeamercolor{block body example}{fg=textdark,bg=secondary!10}
+\setbeamercolor{alerted text}{fg=accent!85!black}
+\setbeamercolor{item}{fg=accent}
+
+% ----------------------------------------------------------------------------
+% Mise en forme générale
+% ----------------------------------------------------------------------------
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=2em,text margin right=2em}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{footline}{size=\scriptsize}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize item}{\color{accent}\textbullet}
+\setbeamertemplate{itemize subitem}{\color{secondary}--}
+\setbeamertemplate{enumerate item}{\color{accent}\insertenumlabel.}
+\setbeamertemplate{bibliography item}[text]
+
+% Titre de diapositive : barre d'accent à gauche
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \vskip1.2ex
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=2em,rightskip=2em,ht=3.4ex,dp=1ex,sep=0pt]{frametitle}
+    \tikz[baseline=-0.55ex]\fill[accent] (0,-1ex) rectangle (0.3em,2ex);%
+    \hspace{0.6em}\usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}%
+  \vskip0.4ex
+}
+
+% Pied de page : auteur, titre, numéro et barre de progression
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.7\paperwidth,ht=2.6ex,dp=1ex,leftskip=2em]{footline}
+      \usebeamerfont{footline}\insertshortauthor\ \textbullet\ \insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.3\paperwidth,ht=2.6ex,dp=1ex,rightskip=2em,right]{footline}
+      \usebeamerfont{footline}\insertframenumber{} / \inserttotalframenumber
+    \end{beamercolorbox}}%
+  \vskip0pt%
+  \hbox{\color{accent}\rule{\dimexpr\paperwidth*\insertframenumber/\inserttotalframenumber\relax}{3pt}}%
+}
+
+% ----------------------------------------------------------------------------
+% Raccourcis
+% ----------------------------------------------------------------------------
+\newcommand{\todo}[1]{{\color{accent!85!black}\itshape [À compléter : #1]}}
+\newcommand{\key}[1]{{\bfseries\color{primary}#1}}
+\newcommand{\source}[1]{\vfill\hfill{\scriptsize\color{gray}Source : #1}}
+\newcommand{\encadrant}{Dr Cheikh-Mouhamadou-Bamba Dione}
+
+% ----------------------------------------------------------------------------
+% Métadonnées (à adapter)
+% ----------------------------------------------------------------------------
+\title{État de l'art}
+\subtitle{Synthèse vocale en wolof (Text-to-Speech) :\\ adaptation de modèles neuronaux avec données limitées}
+\author{Fallou SY}
+\institute{Master 2 GDIL Université Gaston Berger de Saint-Louis}
+\date{\today}
+
+% Page de titre
+\setbeamertemplate{title page}{%
+  \begin{minipage}[c][\textheight][c]{\textwidth}
+    \vfill
+    {\color{accent}\rule{3.2cm}{4pt}}\par\vspace{1.2em}
+    {\color{white}\fontsize{30}{34}\selectfont\bfseries\inserttitle\par}
+    \vspace{0.6em}
+    {\color{white!85!primary}\Large\insertsubtitle\par}
+    \vspace{2.2em}
+    {\color{white}\large\bfseries\insertauthor\par}
+    \vspace{0.3em}
+    {\color{white!80!primary}\small\insertinstitute\par}
+    {\color{white!80!primary}\small Encadrant : \encadrant\par}
+    {\color{white!80!primary}\small\insertdate\par}
+    \vfill
+  \end{minipage}%
+}
+
+% Diapositive de section : fond plein et grand numéro
+\AtBeginSection[]{%
+  \begingroup
+  \setbeamercolor{background canvas}{bg=primary}%
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    {\color{accent}\fontsize{54}{58}\selectfont\bfseries\insertsectionnumber}\par\vspace{0.3em}
+    {\color{white}\Huge\bfseries\insertsection}\par
+    \vfill
+  \end{frame}%
+  \endgroup
+}
+
+% ============================================================================
+\begin{document}
+
+\begingroup
+\setbeamercolor{background canvas}{bg=primary}
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+\end{frame}
+\endgroup
+
+\begin{frame}{Plan de la présentation}
+  \tableofcontents
+\end{frame}
+
+% ============================================================================
+\section{Introduction}
+
+\begin{frame}{Contexte : le wolof, une langue peu dotée}
+  \begin{itemize}
+    \item \key{Place du wolof} au Sénégal : \todo{part de locuteurs, sources}
+    \item \key{Ressources numériques} limitées : \todo{corpus, outils, modèles disponibles}
+    \item \key{Enjeu social} : accès à l'information et aux services pour les personnes peu alphabétisées en français
+  \end{itemize}
+  \source{\todo{référence}}
+\end{frame}
+
+\begin{frame}{Problématique}
+  \begin{alertblock}{Question centrale}
+    Comment concevoir un système de synthèse vocale \key{intelligible} et \key{naturel} pour le wolof, malgré la rareté des données ?
+  \end{alertblock}
+  \vspace{0.8em}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Défi scientifique}
+      \begin{itemize}
+        \item \todo{peu de données}
+        \item \todo{spécificités linguistiques}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Enjeu pratique}
+      \begin{itemize}
+        \item \todo{inclusion numérique}
+        \item \todo{applications visées}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objectifs et organisation de l'état de l'art}
+  \begin{enumerate}
+    \item Poser les \key{bases théoriques} du TTS et les spécificités du wolof
+    \item Comparer les \key{architectures candidates} : VITS, XTTS v2, SpeechT5
+    \item Faire le point sur le \key{TTS wolof} existant
+    \item \key{Positionner} mon travail et justifier mes choix
+  \end{enumerate}
+\end{frame}
+
+% ============================================================================
+\section{Bases théoriques}
+
+\begin{frame}{Fonctionnement d'un système TTS}
+  \centering
+  \begin{tikzpicture}[
+      node distance=5mm,
+      box/.style={rectangle,rounded corners=3pt,draw=primary,fill=lightbg,
+                  minimum width=2.3cm,minimum height=1.1cm,align=center,font=\footnotesize},
+      arr/.style={-{Stealth[length=2.5mm]},thick,color=accent}]
+    \node[box] (txt) {Texte\\ wolof};
+    \node[box,right=of txt] (ac) {Modèle\\ acoustique};
+    \node[box,right=of ac] (mel) {Représentation\\ intermédiaire};
+    \node[box,right=of mel] (voc) {Vocodeur};
+    \node[box,right=of voc,fill=primary,text=white,draw=primary] (aud) {Audio};
+    \draw[arr] (txt) -- (ac);
+    \draw[arr] (ac) -- (mel);
+    \draw[arr] (mel) -- (voc);
+    \draw[arr] (voc) -- (aud);
+  \end{tikzpicture}
+  \vspace{1em}
+  \begin{itemize}
+    \item \todo{rôle de chaque bloc, en tes mots}
+    \item \todo{représentation intermédiaire utilisée, et pourquoi}
+  \end{itemize}
+  \source{\todo{Shen et al. 2018 ; Kong et al. 2020}}
+\end{frame}
+
+\begin{frame}{Évolution des approches}
+  \centering
+  \begin{tikzpicture}[
+      node distance=9mm,
+      era/.style={rectangle,rounded corners=3pt,draw=secondary,fill=secondary!8,
+                  minimum width=3.6cm,minimum height=1.3cm,align=center,font=\small},
+      arr/.style={-{Stealth[length=2.5mm]},thick,color=accent}]
+    \node[era] (a) {Concaténative};
+    \node[era,right=of a] (b) {Paramétrique\\ statistique (HMM)};
+    \node[era,right=of b,fill=primary,text=white,draw=primary] (c) {Neuronale\\ de bout en bout};
+    \draw[arr] (a) -- (b);
+    \draw[arr] (b) -- (c);
+  \end{tikzpicture}
+  \vspace{1em}
+  \begin{itemize}
+    \item \todo{limites de chaque génération}
+    \item \todo{pourquoi l'approche neuronale est réaliste avec peu de données}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Spécificités du wolof qui comptent pour le TTS}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item \key{Voyelles} courtes et longues
+        \item \key{Gémination} consonantique
+        \item \key{Consonnes prénasalisées}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item \key{Orthographe} encore peu standardisée
+        \item \key{Alternance codique} avec le français
+        \item \todo{prosodie, intonation}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.8em}
+  \todo{impact de chaque point sur la conception ou l'évaluation du TTS}
+  \source{\todo{étude sur la longueur vocalique ; orthographe du CLAD}}
+\end{frame}
+
+% ============================================================================
+\section{Revue de la littérature}
+
+\begin{frame}{Architectures candidates : comparaison}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}>{\bfseries\color{primary}\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}
+    \toprule
+    & \textbf{VITS} & \textbf{XTTS v2} & \textbf{SpeechT5} \\
+    \midrule
+    Principe & \todo{} & \todo{} & \todo{} \\
+    Données d'entraînement & \todo{} & \todo{} & \todo{} \\
+    Adaptation peu de données & \todo{} & \todo{} & \todo{} \\
+    Limites & \todo{} & \todo{} & \todo{} \\
+    \bottomrule
+  \end{tabular}
+  \source{\cite{kim2021vits,casanova2024xtts,ao2022speecht5}}
+\end{frame}
+
+\begin{frame}{TTS pour langues peu dotées}
+  \begin{itemize}
+    \item \key{Stratégies} qui fonctionnent avec peu de données : \todo{transfert, clonage de voix, \dots}
+    \item \key{Volumes minimaux} rapportés : \todo{chiffres et conditions}
+    \item \key{Transposabilité} au wolof : \todo{ce qui se transpose, ce qui ne se transpose pas}
+  \end{itemize}
+  \source{\cite{ogayo2022africanvoices}}
+\end{frame}
+
+\begin{frame}{TTS wolof : chronologie des travaux}
+  \centering
+  \begin{tikzpicture}[
+      dot/.style={circle,fill=accent,inner sep=2.5pt},
+      lab/.style={font=\footnotesize,align=center,text width=3.3cm}]
+    \draw[thick,color=primary] (0,0) -- (12.2,0);
+    \node[dot] at (0.8,0) {};   \node[lab,above] at (0.8,0.2) {\textbf{2011}\\ Tamgno et al.};
+    \node[dot] at (4.2,0) {};   \node[lab,above] at (4.2,0.2) {\textbf{2021}\\ Corpus Diop et al.};
+    \node[dot] at (7.8,0) {};   \node[lab,above] at (7.8,0.2) {\textbf{2024}\\ GalsenAI (XTTS v2)};
+    \node[dot] at (11.4,0) {};  \node[lab,above] at (11.4,0.2) {\textbf{2025}\\ CONCREE (AdiaTTS)};
+    \node[lab,below] at (0.8,-0.2) {\todo{apport}};
+    \node[lab,below] at (4.2,-0.2) {\todo{apport}};
+    \node[lab,below] at (7.8,-0.2) {\todo{apport}};
+    \node[lab,below] at (11.4,-0.2) {\todo{apport}};
+  \end{tikzpicture}
+  \vspace{0.8em}
+
+  \todo{analyse critique : modèles, données, évaluation publiés}
+  \source{\todo{vérifier chaque date dans les sources}}
+\end{frame}
+
+\begin{frame}{Travaux connexes : ASR et modèles vocaux wolof}
+  \begin{itemize}
+    \item \key{Corpus} et ressources utiles au TTS : \todo{}
+    \item \key{Représentations acoustiques} du wolof : \todo{}
+    \item \key{Difficultés d'orthographe} et de normalisation : \todo{}
+  \end{itemize}
+  \source{\todo{Sy et al. 2025 ; Gauthier et al. 2016}}
+\end{frame}
+
+\begin{frame}{Évaluation d'un système TTS}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Mesures automatiques}
+        \begin{itemize}
+          \item UTMOS : \todo{principe, limites}
+          \item WER via ASR : \todo{principe, limites}
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Évaluation humaine}
+        \begin{itemize}
+          \item MOS : \todo{principe}
+          \item Panel de locuteurs natifs : \todo{effectif, protocole}
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \source{\cite{saeki2022utmos}}
+\end{frame}
+
+\begin{frame}{Qualité des données : un critère décisif en TTS}
+  \begin{alertblock}{Idée à défendre}
+    En TTS, la \key{qualité} des enregistrements prime sur la \key{quantité}, contrairement à l'ASR.
+  \end{alertblock}
+  \vspace{0.6em}
+  \begin{itemize}
+    \item \todo{arguments et sources}
+    \item \todo{conséquences sur le choix du corpus}
+  \end{itemize}
+\end{frame}
+
+% ============================================================================
+\section{Synthèse et positionnement}
+
+\begin{frame}{Ce qui existe, ce qui manque}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Ce qui existe}
+        \begin{itemize}
+          \item \todo{}
+          \item \todo{}
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Ce qui manque}
+        \begin{itemize}
+          \item \todo{}
+          \item \todo{}
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Choix d'architecture et contribution visée}
+  \begin{enumerate}
+    \item Architecture retenue : \todo{nom} --- \key{justification} tirée de la comparaison
+    \item Stratégie : \todo{transfert, few-shot, voice cloning}
+    \item Contribution visée : \todo{ce que mon mémoire apporte}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Prochaines étapes}
+  \begin{itemize}
+    \item \todo{corpus et curation}
+    \item \todo{annotation phonétique et alignement}
+    \item \todo{expérimentations et évaluation}
+  \end{itemize}
+\end{frame}
+
+% ============================================================================
+\begin{frame}[allowframebreaks,noframenumbering]{Références}
+  \footnotesize
+  \begin{thebibliography}{99}
+    \bibitem[Ao et al., 2022]{ao2022speecht5}
+      Ao, J. et al. (2022). SpeechT5: Unified-modal encoder-decoder pre-training for spoken language processing. \emph{ACL 2022}.
+    \bibitem[Casanova et al., 2024]{casanova2024xtts}
+      Casanova, E. et al. (2024). XTTS: a massively multilingual zero-shot text-to-speech model. \emph{Interspeech 2024}.
+    \bibitem[Kim et al., 2021]{kim2021vits}
+      Kim, J., Kong, J., \& Son, J. (2021). Conditional variational autoencoder with adversarial learning for end-to-end text-to-speech. \emph{ICML 2021}.
+    \bibitem[Kong et al., 2020]{kong2020hifigan}
+      Kong, J., Kim, J., \& Bae, J. (2020). HiFi-GAN: Generative adversarial networks for efficient and high fidelity speech synthesis. \emph{NeurIPS 33}, 17022--17033.
+    \bibitem[Ogayo et al., 2022]{ogayo2022africanvoices}
+      Ogayo, P., Neubig, G., \& Black, A. W. (2022). Building African voices. \emph{Interspeech 2022}.
+    \bibitem[Ren et al., 2021]{ren2021fastspeech2}
+      Ren, Y. et al. (2021). FastSpeech 2: Fast and high-quality end-to-end text to speech. \emph{ICLR 2021}.
+    \bibitem[Saeki et al., 2022]{saeki2022utmos}
+      Saeki, T. et al. (2022). UTMOS: UTokyo-SaruLab system for VoiceMOS Challenge 2022. \emph{Interspeech 2022}, 4521--4525.
+    \bibitem[Shen et al., 2018]{shen2018tacotron2}
+      Shen, J. et al. (2018). Natural TTS synthesis by conditioning WaveNet on mel spectrogram predictions. \emph{ICASSP 2018}, 4779--4783.
+  \end{thebibliography}
+\end{frame}
+
+\end{document}
