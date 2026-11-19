@@ -2,7 +2,7 @@
 % Modèle Beamer — État de l'art : synthèse vocale en wolof (TTS)
 % -----------------------------------------------------------------------------
 % Compilation : pdflatex modele_etat_de_l_art.tex   (deux passes pour la
-%               numérotation et la barre de progression) ou latexmk -pdf
+%               numérotation) ou latexmk -pdf
 % Compatible Overleaf (aucune police ni thème externe requis).
 %
 % Conventions du modèle :
@@ -73,7 +73,7 @@
   \vskip0.4ex
 }
 
-% Pied de page : auteur, titre, numéro et barre de progression
+% Pied de page : auteur, titre et numéro
 \setbeamertemplate{footline}{%
   \leavevmode%
   \hbox{%
@@ -83,8 +83,6 @@
     \begin{beamercolorbox}[wd=.3\paperwidth,ht=2.6ex,dp=1ex,rightskip=2em,right]{footline}
       \usebeamerfont{footline}\insertframenumber{} / \inserttotalframenumber
     \end{beamercolorbox}}%
-  \vskip0pt%
-  \hbox{\color{accent}\rule{\dimexpr\paperwidth*\insertframenumber/\inserttotalframenumber\relax}{3pt}}%
 }
 
 % ----------------------------------------------------------------------------
@@ -93,13 +91,12 @@
 \newcommand{\todo}[1]{{\color{accent!85!black}\itshape [À compléter : #1]}}
 \newcommand{\key}[1]{{\bfseries\color{primary}#1}}
 \newcommand{\source}[1]{\vfill\hfill{\scriptsize\color{gray}Source : #1}}
-\newcommand{\encadrant}{Dr Cheikh-Mouhamadou-Bamba Dione}
 
 % ----------------------------------------------------------------------------
 % Métadonnées (à adapter)
 % ----------------------------------------------------------------------------
 \title{État de l'art}
-\subtitle{Synthèse vocale en wolof (Text-to-Speech) :\\ adaptation de modèles neuronaux avec données limitées}
+\subtitle{Synthèse vocale en wolof (Text-to-Speech) :\\ constitution d'un corpus et fine-tuning d'un modèle neuronal}
 \author{Fallou SY}
 \institute{Master 2 GDIL Université Gaston Berger de Saint-Louis}
 \date{\today}
@@ -116,7 +113,6 @@
     {\color{white}\large\bfseries\insertauthor\par}
     \vspace{0.3em}
     {\color{white!80!primary}\small\insertinstitute\par}
-    {\color{white!80!primary}\small Encadrant : \encadrant\par}
     {\color{white!80!primary}\small\insertdate\par}
     \vfill
   \end{minipage}%
@@ -154,11 +150,11 @@
 
 \begin{frame}{Contexte : le wolof, une langue peu dotée}
   \begin{itemize}
-    \item \key{Place du wolof} au Sénégal : \todo{part de locuteurs, sources}
-    \item \key{Ressources numériques} limitées : \todo{corpus, outils, modèles disponibles}
-    \item \key{Enjeu social} : accès à l'information et aux services pour les personnes peu alphabétisées en français
+    \item Le wolof est parlé au Sénégal, en Gambie et en Mauritanie, avec environ \key{10 millions de locuteurs}.
+    \item Il reste une langue \key{peu dotée} en ressources vocales : le premier système ASR publié pour le wolof date de 2016.
+    \item Un TTS wolof peut améliorer l'accès oral à l'information et aux services numériques pour les locuteurs qui utilisent peu le français écrit.
   \end{itemize}
-  \source{\todo{référence}}
+  \source{\cite{gauthier2016}}
 \end{frame}
 
 \begin{frame}{Problématique}
@@ -170,15 +166,15 @@
     \begin{column}{0.48\textwidth}
       \textbf{Défi scientifique}
       \begin{itemize}
-        \item \todo{peu de données}
-        \item \todo{spécificités linguistiques}
+        \item Peu d'enregistrements homogènes, alignés avec des transcriptions fiables
+        \item Contrastes de durée et variabilité de la parole à modéliser
       \end{itemize}
     \end{column}
     \begin{column}{0.48\textwidth}
       \textbf{Enjeu pratique}
       \begin{itemize}
-        \item \todo{inclusion numérique}
-        \item \todo{applications visées}
+        \item Restitution vocale de contenus en wolof
+        \item Assistants vocaux, lecture de textes et interfaces accessibles
       \end{itemize}
     \end{column}
   \end{columns}
@@ -186,10 +182,10 @@
 
 \begin{frame}{Objectifs et organisation de l'état de l'art}
   \begin{enumerate}
-    \item Poser les \key{bases théoriques} du TTS et les spécificités du wolof
-    \item Comparer les \key{architectures candidates} : VITS, XTTS v2, SpeechT5
-    \item Faire le point sur le \key{TTS wolof} existant
-    \item \key{Positionner} mon travail et justifier mes choix
+    \item Présenter les \key{bases théoriques} du TTS et les spécificités du wolof
+    \item Comparer \key{VITS}, \key{XTTS v2} et \key{SpeechT5}
+    \item Examiner les ressources et systèmes TTS wolof disponibles
+    \item Positionner ce mémoire et justifier le protocole expérimental
   \end{enumerate}
 \end{frame}
 
@@ -215,10 +211,10 @@
   \end{tikzpicture}
   \vspace{1em}
   \begin{itemize}
-    \item \todo{rôle de chaque bloc, en tes mots}
-    \item \todo{représentation intermédiaire utilisée, et pourquoi}
+    \item Le modèle transforme la transcription en caractéristiques acoustiques, souvent un \key{spectrogramme Mel}.
+    \item Le vocodeur convertit ces caractéristiques en onde sonore. Les modèles de bout en bout, comme VITS, apprennent ces étapes conjointement.
   \end{itemize}
-  \source{\todo{Shen et al. 2018 ; Kong et al. 2020}}
+  \source{\cite{shen2018tacotron2,kong2020hifigan,kim2021vits}}
 \end{frame}
 
 \begin{frame}{Évolution des approches}
@@ -236,8 +232,9 @@
   \end{tikzpicture}
   \vspace{1em}
   \begin{itemize}
-    \item \todo{limites de chaque génération}
-    \item \todo{pourquoi l'approche neuronale est réaliste avec peu de données}
+    \item Les approches concaténatives demandent de vastes inventaires d'unités ; les HMM simplifient souvent la prosodie et le timbre.
+    \item Les modèles neuronaux produisent une voix plus naturelle, mais l'entraînement depuis zéro reste exigeant en données et en calcul.
+    \item Le transfert depuis un modèle multilingue réduit ce besoin, à condition que le vocabulaire et l'audio soient compatibles.
   \end{itemize}
 \end{frame}
 
@@ -245,22 +242,23 @@
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
       \begin{itemize}
-        \item \key{Voyelles} courtes et longues
-        \item \key{Gémination} consonantique
-        \item \key{Consonnes prénasalisées}
+        \item \key{Voyelles} courtes et longues : la durée porte une information linguistique
+        \item \key{Gémination} : une consonne double doit être distinguée d'une consonne simple
+        \item \key{Consonnes prénasalisées} : elles doivent être conservées dans les transcriptions
       \end{itemize}
     \end{column}
     \begin{column}{0.48\textwidth}
       \begin{itemize}
-        \item \key{Orthographe} encore peu standardisée
-        \item \key{Alternance codique} avec le français
-        \item \todo{prosodie, intonation}
+        \item \key{Variantes graphiques} et accents : normalisation nécessaire avant l'entraînement
+        \item \key{Alternance codique} avec le français : cas à identifier dans le corpus
+        \item \key{Style de parole} : les durées varient entre lecture et parole semi-spontanée
       \end{itemize}
     \end{column}
   \end{columns}
   \vspace{0.8em}
-  \todo{impact de chaque point sur la conception ou l'évaluation du TTS}
-  \source{\todo{étude sur la longueur vocalique ; orthographe du CLAD}}
+  \vspace{0.5em}
+  \key{Conséquence :} le corpus doit associer une orthographe cohérente à un enregistrement clair ; l'évaluation doit inclure des mots portant ces contrastes.
+  \source{\cite{gauthier2017}}
 \end{frame}
 
 % ============================================================================
@@ -273,10 +271,10 @@
     \toprule
     & \textbf{VITS} & \textbf{XTTS v2} & \textbf{SpeechT5} \\
     \midrule
-    Principe & \todo{} & \todo{} & \todo{} \\
-    Données d'entraînement & \todo{} & \todo{} & \todo{} \\
-    Adaptation peu de données & \todo{} & \todo{} & \todo{} \\
-    Limites & \todo{} & \todo{} & \todo{} \\
+    Principe & Modèle de bout en bout : VAE conditionnel, flux normalisant et apprentissage adversarial & Modèle multilingue de clonage de voix à partir d'un court audio de référence & Encodeur-décodeur pré-entraîné conjointement sur parole et texte \\
+    Données d'entraînement & Corpus apparié texte-audio ; possible en mono- ou multi-locuteur & Pré-entraînement multilingue puis adaptation à une nouvelle langue & Pré-entraînement multimodal puis fine-tuning TTS et adaptation locuteur \\
+    Adaptation peu de données & Référence entraînée depuis zéro ou fine-tuning d'un checkpoint compatible & Très adaptée au transfert multilingue et au clonage de voix & Possible après fine-tuning, mais chaîne d'adaptation plus complexe \\
+    Limites & Depuis zéro, sensible au volume et à la qualité du corpus & Dépendance au modèle de base et aux langues couvertes & Mise en œuvre et ressources de calcul plus lourdes \\
     \bottomrule
   \end{tabular}
   \source{\cite{kim2021vits,casanova2024xtts,ao2022speecht5}}
@@ -284,41 +282,42 @@
 
 \begin{frame}{TTS pour langues peu dotées}
   \begin{itemize}
-    \item \key{Stratégies} qui fonctionnent avec peu de données : \todo{transfert, clonage de voix, \dots}
-    \item \key{Volumes minimaux} rapportés : \todo{chiffres et conditions}
-    \item \key{Transposabilité} au wolof : \todo{ce qui se transpose, ce qui ne se transpose pas}
+    \item \key{Stratégies} : collecte ciblée d'une voix cohérente, transfert depuis un modèle pré-entraîné, augmentation prudente et contrôle manuel des transcriptions.
+    \item \key{Point essentiel} : aucun volume minimal universel ne garantit une voix naturelle ; la qualité, l'homogénéité et la couverture phonétique du corpus comptent autant que sa durée.
+    \item \key{Pour le wolof} : le transfert peut aider, mais il faut vérifier les caractères, les contrastes de durée et la prononciation des emprunts au français.
   \end{itemize}
   \source{\cite{ogayo2022africanvoices}}
 \end{frame}
 
-\begin{frame}{TTS wolof : chronologie des travaux}
+\begin{frame}{Ressources et systèmes vocaux wolof}
   \centering
   \begin{tikzpicture}[
       dot/.style={circle,fill=accent,inner sep=2.5pt},
       lab/.style={font=\footnotesize,align=center,text width=3.3cm}]
     \draw[thick,color=primary] (0,0) -- (12.2,0);
-    \node[dot] at (0.8,0) {};   \node[lab,above] at (0.8,0.2) {\textbf{2011}\\ Tamgno et al.};
-    \node[dot] at (4.2,0) {};   \node[lab,above] at (4.2,0.2) {\textbf{2021}\\ Corpus Diop et al.};
+    \node[dot] at (0.8,0) {};   \node[lab,above] at (0.8,0.2) {\textbf{2016}\\ Gauthier et al.};
+    \node[dot] at (4.2,0) {};   \node[lab,above] at (4.2,0.2) {\textbf{2017}\\ Analyse phonétique};
     \node[dot] at (7.8,0) {};   \node[lab,above] at (7.8,0.2) {\textbf{2024}\\ GalsenAI (XTTS v2)};
-    \node[dot] at (11.4,0) {};  \node[lab,above] at (11.4,0.2) {\textbf{2025}\\ CONCREE (AdiaTTS)};
-    \node[lab,below] at (0.8,-0.2) {\todo{apport}};
-    \node[lab,below] at (4.2,-0.2) {\todo{apport}};
-    \node[lab,below] at (7.8,-0.2) {\todo{apport}};
-    \node[lab,below] at (11.4,-0.2) {\todo{apport}};
+    \node[dot] at (11.4,0) {};  \node[lab,above] at (11.4,0.2) {\textbf{2025}\\ CONCREE Adia\_TTS};
+    \node[lab,below] at (0.8,-0.2) {Premier ASR publié, données et scripts ouverts};
+    \node[lab,below] at (4.2,-0.2) {Contraste de longueur vocalique étudié};
+    \node[lab,below] at (7.8,-0.2) {xTTS v2 adapté avec le corpus Anta};
+    \node[lab,below] at (11.4,-0.2) {Parler-TTS multilingue adapté au wolof};
   \end{tikzpicture}
   \vspace{0.8em}
 
-  \todo{analyse critique : modèles, données, évaluation publiés}
-  \source{\todo{vérifier chaque date dans les sources}}
+  \vspace{0.7em}
+  \key{Lecture critique :} les cartes de modèles démontrent la disponibilité de systèmes, mais ne remplacent pas une comparaison expérimentale contrôlée sur un même corpus et un même protocole d'évaluation.
+  \source{\cite{gauthier2016,gauthier2017,galsenai2024,concree2025}}
 \end{frame}
 
 \begin{frame}{Travaux connexes : ASR et modèles vocaux wolof}
   \begin{itemize}
-    \item \key{Corpus} et ressources utiles au TTS : \todo{}
-    \item \key{Représentations acoustiques} du wolof : \todo{}
-    \item \key{Difficultés d'orthographe} et de normalisation : \todo{}
+    \item \key{ASR} : les corpus transcrits et les lexiques construits pour la reconnaissance constituent un point de départ utile pour contrôler les transcriptions TTS.
+    \item \key{Phonétique} : les études de durée vocalique montrent que le style de parole et les variétés influencent les réalisations acoustiques.
+    \item \key{Normalisation} : les variantes orthographiques, la ponctuation et les emprunts au français doivent être traités avant la tokenisation.
   \end{itemize}
-  \source{\todo{Sy et al. 2025 ; Gauthier et al. 2016}}
+  \source{\cite{gauthier2016,gauthier2017}}
 \end{frame}
 
 \begin{frame}{Évaluation d'un système TTS}
@@ -326,16 +325,16 @@
     \begin{column}{0.48\textwidth}
       \begin{exampleblock}{Mesures automatiques}
         \begin{itemize}
-          \item UTMOS : \todo{principe, limites}
-          \item WER via ASR : \todo{principe, limites}
+          \item UTMOS : estimation automatique de la naturalité perçue ; sa validation dépend des langues et des voix utilisées pour l'entraînement.
+          \item WER via ASR : mesure l'intelligibilité en comparant la transcription ASR de l'audio synthétique au texte cible ; elle dépend de la qualité de l'ASR wolof.
         \end{itemize}
       \end{exampleblock}
     \end{column}
     \begin{column}{0.48\textwidth}
       \begin{exampleblock}{Évaluation humaine}
         \begin{itemize}
-          \item MOS : \todo{principe}
-          \item Panel de locuteurs natifs : \todo{effectif, protocole}
+          \item MOS : note de naturalité donnée par des auditeurs, en général sur une échelle de 1 à 5.
+          \item Panel de locuteurs natifs : protocole d'écoute séparant les phrases d'entraînement, de validation et de test ; jugement de naturalité et d'intelligibilité.
         \end{itemize}
       \end{exampleblock}
     \end{column}
@@ -345,12 +344,13 @@
 
 \begin{frame}{Qualité des données : un critère décisif en TTS}
   \begin{alertblock}{Idée à défendre}
-    En TTS, la \key{qualité} des enregistrements prime sur la \key{quantité}, contrairement à l'ASR.
+    En TTS monovoix, la \key{cohérence} entre l'audio, le texte et la voix est aussi importante que le volume total de données.
   \end{alertblock}
   \vspace{0.6em}
   \begin{itemize}
-    \item \todo{arguments et sources}
-    \item \todo{conséquences sur le choix du corpus}
+    \item Un bruit de fond, une coupure, une transcription erronée ou un changement de locuteur deviennent directement audibles dans la voix générée.
+    \item Le corpus de ce mémoire a donc été filtré automatiquement, revu manuellement pour les extraits signalés, puis séparé sans recouvrement de transcription.
+    \item Résultat : \key{1 604} paires audio-texte, dont 1 283 pour l'entraînement, 160 pour la validation et 161 pour le test.
   \end{itemize}
 \end{frame}
 
@@ -362,16 +362,16 @@
     \begin{column}{0.48\textwidth}
       \begin{block}{Ce qui existe}
         \begin{itemize}
-          \item \todo{}
-          \item \todo{}
+          \item Des ressources ASR, des corpus accessibles et des systèmes TTS wolof publiés sous forme de modèles.
+          \item Des architectures modernes permettant une baseline locale ou un transfert multilingue.
         \end{itemize}
       \end{block}
     \end{column}
     \begin{column}{0.48\textwidth}
       \begin{alertblock}{Ce qui manque}
         \begin{itemize}
-          \item \todo{}
-          \item \todo{}
+          \item Des comparaisons reproductibles entre architectures sur un même corpus wolof contrôlé.
+          \item Une évaluation documentée associant mesures automatiques et jugements de locuteurs natifs.
         \end{itemize}
       \end{alertblock}
     \end{column}
@@ -380,17 +380,19 @@
 
 \begin{frame}{Choix d'architecture et contribution visée}
   \begin{enumerate}
-    \item Architecture retenue : \todo{nom} --- \key{justification} tirée de la comparaison
-    \item Stratégie : \todo{transfert, few-shot, voice cloning}
-    \item Contribution visée : \todo{ce que mon mémoire apporte}
+    \item \key{Architecture finale :} fine-tuning d'un modèle TTS multilingue pré-entraîné, après vérification de la compatibilité du checkpoint avec le wolof.
+    \item \key{Référence technique :} le VITS entraîné depuis zéro valide la chaîne de données et l'environnement GPU ; il ne constitue pas le système final.
+    \item \key{Stratégie :} corpus filtré, audio rééchantillonné, séparation train-validation-test fixée par une graine et test conservé hors de l'adaptation.
+    \item \key{Contribution :} documenter une chaîne reproductible de fine-tuning et d'évaluation pour le wolof à données limitées.
   \end{enumerate}
 \end{frame}
 
 \begin{frame}{Prochaines étapes}
   \begin{itemize}
-    \item \todo{corpus et curation}
-    \item \todo{annotation phonétique et alignement}
-    \item \todo{expérimentations et évaluation}
+    \item Consolider la normalisation des transcriptions et documenter les exclusions du corpus.
+    \item Sélectionner un checkpoint pré-entraîné dont la licence, le vocabulaire et les paramètres audio sont compatibles avec le projet.
+    \item Lancer le fine-tuning sur train, suivre la validation et conserver le meilleur checkpoint.
+    \item Évaluer une seule fois le jeu de test, puis organiser une écoute par des locuteurs natifs.
   \end{itemize}
 \end{frame}
 
@@ -402,6 +404,14 @@
       Ao, J. et al. (2022). SpeechT5: Unified-modal encoder-decoder pre-training for spoken language processing. \emph{ACL 2022}.
     \bibitem[Casanova et al., 2024]{casanova2024xtts}
       Casanova, E. et al. (2024). XTTS: a massively multilingual zero-shot text-to-speech model. \emph{Interspeech 2024}.
+    \bibitem[CONCREE, 2025]{concree2025}
+      Sarr, M. et Deme, H. (2025). Adia\_TTS. \emph{Dépôt Hugging Face}, modèle adapté depuis Parler-TTS Mini Multilingual.
+    \bibitem[GalsenAI Lab, 2024]{galsenai2024}
+      GalsenAI Lab (2024). xTTS-v2-wolof. \emph{Dépôt Hugging Face}, modèle xTTS v2 adapté sur le corpus Anta Women TTS.
+    \bibitem[Gauthier et al., 2016]{gauthier2016}
+      Gauthier, E., Besacier, L., Voisin, S., Melese, M. et Elingui, U. P. (2016). Collecting Resources in Sub-Saharan African Languages for Automatic Speech Recognition: a Case Study of Wolof. \emph{LREC 2016}, 3863--3867.
+    \bibitem[Gauthier et al., 2017]{gauthier2017}
+      Gauthier, E., Besacier, L. et Voisin, S. (2017). Machine Assisted Analysis of Vowel Length Contrasts in Wolof. \emph{arXiv:1706.00465}.
     \bibitem[Kim et al., 2021]{kim2021vits}
       Kim, J., Kong, J., \& Son, J. (2021). Conditional variational autoencoder with adversarial learning for end-to-end text-to-speech. \emph{ICML 2021}.
     \bibitem[Kong et al., 2020]{kong2020hifigan}
