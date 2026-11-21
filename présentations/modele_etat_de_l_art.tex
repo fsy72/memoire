@@ -24,6 +24,7 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{tikz}
+\usepackage{graphicx}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
 
 % ----------------------------------------------------------------------------
@@ -93,16 +94,21 @@
 \newcommand{\source}[1]{\vfill\hfill{\scriptsize\color{gray}Source : #1}}
 
 % ----------------------------------------------------------------------------
-% Métadonnées (à adapter)
+% Métadonnées
 % ----------------------------------------------------------------------------
 \title{État de l'art}
-\subtitle{Synthèse vocale en wolof (Text-to-Speech) :\\ constitution d'un corpus et fine-tuning d'un modèle neuronal}
+\subtitle{Synthèse vocale en wolof (Text-to-Speech)}
 \author{Fallou SY}
 \institute{Master 2 GDIL Université Gaston Berger de Saint-Louis}
 \date{\today}
 
 % Page de titre
 \setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east,xshift=-0em,yshift=1em]
+      at (current page.north east)
+      {\includegraphics[height=3.3cm]{logo.png}};
+  \end{tikzpicture}
   \begin{minipage}[c][\textheight][c]{\textwidth}
     \vfill
     {\color{accent}\rule{3.2cm}{4pt}}\par\vspace{1.2em}
@@ -151,7 +157,7 @@
 \begin{frame}{Contexte : le wolof, une langue peu dotée}
   \begin{itemize}
     \item Le wolof est parlé au Sénégal, en Gambie et en Mauritanie, avec environ \key{10 millions de locuteurs}.
-    \item Il reste une langue \key{peu dotée} en ressources vocales : le premier système ASR publié pour le wolof date de 2016.
+    \item Il reste une langue \key{peu dotée} en ressources vocales : le premier système de reconnaissance à grand vocabulaire pour le wolof date de 2016.
     \item Un TTS wolof peut améliorer l'accès oral à l'information et aux services numériques pour les locuteurs qui utilisent peu le français écrit.
   \end{itemize}
   \source{\cite{gauthier2016}}
@@ -264,18 +270,30 @@
 % ============================================================================
 \section{Revue de la littérature}
 
-\begin{frame}{Architectures candidates : comparaison}
+\begin{frame}{Architectures candidates : principes et données}
   \small
   \renewcommand{\arraystretch}{1.25}
   \begin{tabular}{@{}>{\bfseries\color{primary}\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}
-    \toprule
     & \textbf{VITS} & \textbf{XTTS v2} & \textbf{SpeechT5} \\
     \midrule
     Principe & Modèle de bout en bout : VAE conditionnel, flux normalisant et apprentissage adversarial & Modèle multilingue de clonage de voix à partir d'un court audio de référence & Encodeur-décodeur pré-entraîné conjointement sur parole et texte \\
+    \midrule
     Données d'entraînement & Corpus apparié texte-audio ; possible en mono- ou multi-locuteur & Pré-entraînement multilingue puis adaptation à une nouvelle langue & Pré-entraînement multimodal puis fine-tuning TTS et adaptation locuteur \\
+    \midrule
+  \end{tabular}
+  \source{\cite{kim2021vits,casanova2024xtts,ao2022speecht5}}
+\end{frame}
+
+\begin{frame}{Architectures candidates : adaptation et limites}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}>{\bfseries\color{primary}\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}
+    & \textbf{VITS} & \textbf{XTTS v2} & \textbf{SpeechT5} \\
+    \midrule
     Adaptation peu de données & Référence entraînée depuis zéro ou fine-tuning d'un checkpoint compatible & Très adaptée au transfert multilingue et au clonage de voix & Possible après fine-tuning, mais chaîne d'adaptation plus complexe \\
+    \midrule
     Limites & Depuis zéro, sensible au volume et à la qualité du corpus & Dépendance au modèle de base et aux langues couvertes & Mise en œuvre et ressources de calcul plus lourdes \\
-    \bottomrule
+    \midrule
   \end{tabular}
   \source{\cite{kim2021vits,casanova2024xtts,ao2022speecht5}}
 \end{frame}
@@ -293,22 +311,24 @@
   \centering
   \begin{tikzpicture}[
       dot/.style={circle,fill=accent,inner sep=2.5pt},
-      lab/.style={font=\footnotesize,align=center,text width=3.3cm}]
-    \draw[thick,color=primary] (0,0) -- (12.2,0);
-    \node[dot] at (0.8,0) {};   \node[lab,above] at (0.8,0.2) {\textbf{2016}\\ Gauthier et al.};
-    \node[dot] at (4.2,0) {};   \node[lab,above] at (4.2,0.2) {\textbf{2017}\\ Analyse phonétique};
-    \node[dot] at (7.8,0) {};   \node[lab,above] at (7.8,0.2) {\textbf{2024}\\ GalsenAI (XTTS v2)};
-    \node[dot] at (11.4,0) {};  \node[lab,above] at (11.4,0.2) {\textbf{2025}\\ CONCREE Adia\_TTS};
-    \node[lab,below] at (0.8,-0.2) {Premier ASR publié, données et scripts ouverts};
-    \node[lab,below] at (4.2,-0.2) {Contraste de longueur vocalique étudié};
-    \node[lab,below] at (7.8,-0.2) {xTTS v2 adapté avec le corpus Anta};
-    \node[lab,below] at (11.4,-0.2) {Parler-TTS multilingue adapté au wolof};
+      lab/.style={font=\scriptsize,align=center,text width=2.45cm}]
+    \draw[thick,color=primary] (0,0) -- (12.0,0);
+    \node[dot] at (0.9,0) {};   \node[lab,above] at (0.9,0.2) {\textbf{2011}\\ Tamgno et al.};
+    \node[dot] at (3.45,0) {};  \node[lab,above] at (3.45,0.2) {\textbf{2016}\\ Gauthier et al.};
+    \node[dot] at (6.0,0) {};   \node[lab,above] at (6.0,0.2) {\textbf{2021}\\ Diop et al.};
+    \node[dot] at (8.55,0) {};  \node[lab,above] at (8.55,0.2) {\textbf{2024}\\ GalsenAI (XTTS v2)};
+    \node[dot] at (11.1,0) {};  \node[lab,above] at (11.1,0.2) {\textbf{2025}\\ CONCREE Adia\_TTS};
+    \node[lab,below] at (0.9,-0.2) {Reconnaissance (Julius) et TTS de base (Festival)};
+    \node[lab,below] at (3.45,-0.2) {ASR à grand vocabulaire, données et scripts ouverts};
+    \node[lab,below] at (6.0,-0.2) {Corpus TTS ouvert, deux voix};
+    \node[lab,below] at (8.55,-0.2) {XTTS v2 adapté avec le corpus Anta};
+    \node[lab,below] at (11.1,-0.2) {Parler-TTS adapté, 40 h de données non publiées};
   \end{tikzpicture}
   \vspace{0.8em}
 
   \vspace{0.7em}
   \key{Lecture critique :} les cartes de modèles démontrent la disponibilité de systèmes, mais ne remplacent pas une comparaison expérimentale contrôlée sur un même corpus et un même protocole d'évaluation.
-  \source{\cite{gauthier2016,gauthier2017,galsenai2024,concree2025}}
+  \source{\cite{tamgno2011,gauthier2016,diop2021,galsenai2024,concree2025}}
 \end{frame}
 
 \begin{frame}{Travaux connexes : ASR et modèles vocaux wolof}
@@ -344,15 +364,26 @@
 
 \begin{frame}{Qualité des données : un critère décisif en TTS}
   \begin{alertblock}{Idée à défendre}
-    En TTS monovoix, la \key{cohérence} entre l'audio, le texte et la voix est aussi importante que le volume total de données.
+    En TTS, la \key{qualité} et la \key{cohérence} des enregistrements comptent autant que leur volume.
   \end{alertblock}
   \vspace{0.6em}
   \begin{itemize}
-    \item Un bruit de fond, une coupure, une transcription erronée ou un changement de locuteur deviennent directement audibles dans la voix générée.
-    \item Le corpus de ce mémoire a donc été filtré automatiquement, revu manuellement pour les extraits signalés, puis séparé sans recouvrement de transcription.
-    \item Résultat : \key{1 604} paires audio-texte, dont 1 283 pour l'entraînement, 160 pour la validation et 161 pour le test.
+    \item Un bruit de fond, une coupure, une transcription erronée ou un changement de locuteur peuvent devenir audibles dans la voix générée.
+    \item Les synthétiseurs modernes produisent une parole naturelle à condition de disposer de données de qualité, rares pour beaucoup de langues africaines.
+    \item Conséquence pour le choix du corpus : privilégier un corpus propre et cohérent, même de petite taille.
   \end{itemize}
+  \source{\cite{ogayo2022africanvoices}}
 \end{frame}
+
+% --- Diapositive à réactiver plus tard, dans la méthodologie ou le point d'étape ---
+% Elle décrit le corpus de TEST du prototype, pas le corpus Ihsaane du mémoire.
+% \begin{frame}{Corpus de test (prototype)}
+%   \begin{itemize}
+%     \item Corpus de test utilisé pour valider la chaîne de données et l'environnement GPU, en attendant le corpus Ihsaane.
+%     \item Filtré automatiquement, revu manuellement pour les extraits signalés, puis séparé sans recouvrement de transcription.
+%     \item Résultat : \key{1 604} paires audio-texte, dont 1 283 pour l'entraînement, 160 pour la validation et 161 pour le test.
+%   \end{itemize}
+% \end{frame}
 
 % ============================================================================
 \section{Synthèse et positionnement}
@@ -381,15 +412,15 @@
 \begin{frame}{Choix d'architecture et contribution visée}
   \begin{enumerate}
     \item \key{Architecture finale :} fine-tuning d'un modèle TTS multilingue pré-entraîné, après vérification de la compatibilité du checkpoint avec le wolof.
-    \item \key{Référence technique :} le VITS entraîné depuis zéro valide la chaîne de données et l'environnement GPU ; il ne constitue pas le système final.
-    \item \key{Stratégie :} corpus filtré, audio rééchantillonné, séparation train-validation-test fixée par une graine et test conservé hors de l'adaptation.
-    \item \key{Contribution :} documenter une chaîne reproductible de fine-tuning et d'évaluation pour le wolof à données limitées.
+    \item \key{Référence technique :} le VITS entraîné depuis zéro valide la chaîne de données et l'environnement GPU sur un corpus de test ; il ne constitue pas le système final.
+    \item \key{Stratégie finale :} préparer le corpus Ihsaane, le séparer en jeux train-validation-test et conserver le test hors de l'adaptation.
+    \item \key{Contribution :} documenter une chaîne reproductible de fine-tuning et d'évaluation pour le wolof à données limitées, à partir du corpus Ihsaane.
   \end{enumerate}
 \end{frame}
 
 \begin{frame}{Prochaines étapes}
   \begin{itemize}
-    \item Consolider la normalisation des transcriptions et documenter les exclusions du corpus.
+    \item Réceptionner, auditer et préparer le corpus Ihsaane : licences, transcriptions, qualité audio et normalisation.
     \item Sélectionner un checkpoint pré-entraîné dont la licence, le vocabulaire et les paramètres audio sont compatibles avec le projet.
     \item Lancer le fine-tuning sur train, suivre la validation et conserver le meilleur checkpoint.
     \item Évaluer une seule fois le jeu de test, puis organiser une écoute par des locuteurs natifs.
@@ -397,33 +428,37 @@
 \end{frame}
 
 % ============================================================================
-\begin{frame}[allowframebreaks,noframenumbering]{Références}
+\begin{frame}[allowframebreaks]{Références}
   \footnotesize
   \begin{thebibliography}{99}
     \bibitem[Ao et al., 2022]{ao2022speecht5}
-      Ao, J. et al. (2022). SpeechT5: Unified-modal encoder-decoder pre-training for spoken language processing. \emph{ACL 2022}.
+      Ao, J. et al. (2022). SpeechT5: Unified-modal encoder-decoder pre-training for spoken language processing. \emph{Proceedings of ACL 2022}, 5723--5738. doi: 10.18653/v1/2022.acl-long.393.
     \bibitem[Casanova et al., 2024]{casanova2024xtts}
-      Casanova, E. et al. (2024). XTTS: a massively multilingual zero-shot text-to-speech model. \emph{Interspeech 2024}.
+      Casanova, E. et al. (2024). XTTS: a massively multilingual zero-shot text-to-speech model. \emph{Proceedings of Interspeech 2024}, 4978--4982. doi: 10.21437/Interspeech.2024-645.
     \bibitem[CONCREE, 2025]{concree2025}
-      Sarr, M. et Deme, H. (2025). Adia\_TTS. \emph{Dépôt Hugging Face}, modèle adapté depuis Parler-TTS Mini Multilingual.
+      CONCREE (2025). Adia\_TTS. \emph{Dépôt Hugging Face}, modèle adapté depuis Parler-TTS Mini Multilingual.
+    \bibitem[Diop et al., 2021]{diop2021}
+      Diop, T. I., AW, D., Jaane, A. et Badiane, M. (2021). Wolof TTS (text to speech) data. \emph{Zenodo}. doi: 10.5281/zenodo.4498861.
     \bibitem[GalsenAI Lab, 2024]{galsenai2024}
       GalsenAI Lab (2024). xTTS-v2-wolof. \emph{Dépôt Hugging Face}, modèle xTTS v2 adapté sur le corpus Anta Women TTS.
     \bibitem[Gauthier et al., 2016]{gauthier2016}
       Gauthier, E., Besacier, L., Voisin, S., Melese, M. et Elingui, U. P. (2016). Collecting Resources in Sub-Saharan African Languages for Automatic Speech Recognition: a Case Study of Wolof. \emph{LREC 2016}, 3863--3867.
     \bibitem[Gauthier et al., 2017]{gauthier2017}
-      Gauthier, E., Besacier, L. et Voisin, S. (2017). Machine Assisted Analysis of Vowel Length Contrasts in Wolof. \emph{arXiv:1706.00465}.
+      Gauthier, E., Besacier, L. et Voisin, S. (2017). Machine Assisted Analysis of Vowel Length Contrasts in Wolof. \emph{Proceedings of Interspeech 2017}, 2138--2142. doi: 10.21437/Interspeech.2017-268.
     \bibitem[Kim et al., 2021]{kim2021vits}
-      Kim, J., Kong, J., \& Son, J. (2021). Conditional variational autoencoder with adversarial learning for end-to-end text-to-speech. \emph{ICML 2021}.
+      Kim, J., Kong, J. et Son, J. (2021). Conditional variational autoencoder with adversarial learning for end-to-end text-to-speech. \emph{Proceedings of the 38th International Conference on Machine Learning}, 5530--5540. PMLR.
     \bibitem[Kong et al., 2020]{kong2020hifigan}
-      Kong, J., Kim, J., \& Bae, J. (2020). HiFi-GAN: Generative adversarial networks for efficient and high fidelity speech synthesis. \emph{NeurIPS 33}, 17022--17033.
+      Kong, J., Kim, J. et Bae, J. (2020). HiFi-GAN: Generative adversarial networks for efficient and high fidelity speech synthesis. \emph{Advances in Neural Information Processing Systems 33}, 17022--17033.
     \bibitem[Ogayo et al., 2022]{ogayo2022africanvoices}
-      Ogayo, P., Neubig, G., \& Black, A. W. (2022). Building African voices. \emph{Interspeech 2022}.
+      Ogayo, P., Neubig, G. et Black, A. W. (2022). Building African voices. \emph{Proceedings of Interspeech 2022}, 1263--1267. doi: 10.21437/Interspeech.2022-152.
     \bibitem[Ren et al., 2021]{ren2021fastspeech2}
-      Ren, Y. et al. (2021). FastSpeech 2: Fast and high-quality end-to-end text to speech. \emph{ICLR 2021}.
+      Ren, Y., Hu, C., Tan, X., Qin, T., Zhao, S., Zhao, Z. et Liu, T. (2021). FastSpeech 2: Fast and high-quality end-to-end text to speech. \emph{Proceedings of ICLR 2021}.
     \bibitem[Saeki et al., 2022]{saeki2022utmos}
-      Saeki, T. et al. (2022). UTMOS: UTokyo-SaruLab system for VoiceMOS Challenge 2022. \emph{Interspeech 2022}, 4521--4525.
+      Saeki, T., Xin, D., Nakata, W., Koriyama, T., Takamichi, S. et Saruwatari, H. (2022). UTMOS: UTokyo-SaruLab system for VoiceMOS Challenge 2022. \emph{Proceedings of Interspeech 2022}, 4521--4525. doi: 10.21437/Interspeech.2022-439.
     \bibitem[Shen et al., 2018]{shen2018tacotron2}
-      Shen, J. et al. (2018). Natural TTS synthesis by conditioning WaveNet on mel spectrogram predictions. \emph{ICASSP 2018}, 4779--4783.
+      Shen, J., Pang, R., Weiss, R. J., Schuster, M., Jaitly, N., Yang, Z., Chen, Z., Zhang, Y., Wang, Y., Skerry-Ryan, R. J., Saurous, R. A., Agiomyrgiannakis, Y. et Wu, Y. (2018). Natural TTS synthesis by conditioning WaveNet on mel spectrogram predictions. \emph{Proceedings of ICASSP 2018}, 4779--4783. doi: 10.1109/ICASSP.2018.8461368.
+    \bibitem[Tamgno et al., 2011]{tamgno2011}
+      Tamgno, J. K., Elingui, P. U., Mendo'o, A. T., Richomme, M., Lishou, C. et Obono, S. D. O. (2011). Speech recognition and text-to-speech solution for vernacular languages: Free software and community involvement to develop voice services. \emph{ICDT 2011: The Sixth International Conference on Digital Telecommunications}, IARIA, 56--63.
   \end{thebibliography}
 \end{frame}
 
