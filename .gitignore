@@ -1,0 +1,11 @@
+# Tests locaux (temporaire)
+/présentations/*.aux
+/présentations/*.fdb_latexmk
+/présentations/*.fls
+/présentations/*.log
+/présentations/*.nav
+/présentations/*.out
+/présentations/*.pdf
+/présentations/*.snm
+/présentations/*.synctex.gz
+/présentations/*.toc
