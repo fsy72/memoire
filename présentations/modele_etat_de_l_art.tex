@@ -1,8 +1,8 @@
 % =============================================================================
 % Modèle Beamer — État de l'art : synthèse vocale en wolof (TTS)
 % -----------------------------------------------------------------------------
-% Compilation : pdflatex modele_etat_de_l_art_final.tex   (deux passes pour la
-%               numérotation) ou latexmk -pdf
+% Compilation : pdflatex modele_etat_de_l_art_final_v2.tex   (deux passes pour
+%               la numérotation) ou latexmk -pdf
 % Compatible Overleaf (aucune police ni thème externe requis).
 % Le fichier logo.png est facultatif : à placer dans le même dossier.
 %
@@ -176,15 +176,15 @@
     \begin{column}{0.48\textwidth}
       \begin{alertblock}{La fracture de l'écrit}
         \begin{itemize}
-          \item \key{Illettrisme adulte $\sim$42\,\%} (Banque mondiale, 2022, citée par Kandji et al.).
-          \item Français largement dominant dans l'enseignement ; des programmes bilingues incluent aussi le wolof. Orthographe wolof \key{peu maîtrisée}.
+          \item \key{Illettrisme adulte $\sim$42\,\%} (Banque mondiale 2022, cité par Kandji et al.).
+          \item Français langue d'enseignement dominante (programme bilingue MOHEBS en extension à l'école primaire) ; orthographe du wolof \key{peu maîtrisée}.
           \item L'écrit freine l'accès à la santé, à la finance, à l'e-gouvernement.
           \item \key{Paradoxe :} langue dominante, mais peu dotée et peu évaluée en TTS.
         \end{itemize}
       \end{alertblock}
     \end{column}
   \end{columns}
-  \source{\cite{gates2026,worldbank2022,kandji2025,mbaye2026}}
+  \source{\cite{kandji2025,mbaye2026}}
 \end{frame}
 
 \begin{frame}{Problématique et verrous scientifiques}
@@ -308,7 +308,6 @@
 \begin{frame}{Architectures candidates : principes et données}
   \footnotesize
   \renewcommand{\arraystretch}{1.25}
-  \resizebox{\textwidth}{!}{%
   \begin{tabular}{@{}>{\bfseries\color{primary}\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
     & \textbf{VITS} & \textbf{XTTS v2} & \textbf{SpeechT5} \\
     \midrule
@@ -317,14 +316,12 @@
     Données & Corpus apparié texte-audio, mono- ou multi-locuteur & Pré-entraînement multilingue, puis adaptation à une nouvelle langue & Pré-entraînement multimodal, puis fine-tuning TTS \\
     \midrule
   \end{tabular}
-  }
   \source{\cite{kim2021vits,casanova2024xtts,ao2022speecht5}}
 \end{frame}
 
 \begin{frame}{Architectures candidates : adaptation, statut pour le wolof, limites}
   \footnotesize
   \renewcommand{\arraystretch}{1.25}
-  \resizebox{\textwidth}{!}{%
   \begin{tabular}{@{}>{\bfseries\color{primary}\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
     & \textbf{VITS} & \textbf{XTTS v2} & \textbf{SpeechT5} \\
     \midrule
@@ -332,10 +329,9 @@
     \midrule
     Statut wolof & Kiriku-Wolof-TTS (graphèmes) & xTTS-v2-wolof (GalsenAI, corpus Anta) & speecht5\_tts-wolof (fine-tuning sur galsenai/wolof\_tts) \\
     \midrule
-    Limites & Sensible au volume et à la qualité du corpus & Modèle de base sous CPML (non commercial) ; licence du fine-tuning à vérifier & Calcul et mise en œuvre plus lourds ; évaluation de naturalité non documentée dans les sources consultées \\
+    Limites & Sensible au volume et à la qualité du corpus & Licence Coqui (CPML) : usage non commercial uniquement ; dépendance au modèle de base & Calcul et mise en œuvre plus lourds ; évaluation de naturalité non documentée dans les sources consultées \\
     \midrule
   \end{tabular}
-  }
   \source{\cite{kim2021vits,casanova2024xtts,ao2022speecht5,kiriku2026,galsenai2024,speecht5wolof,mbaye2026}}
 \end{frame}
 
@@ -376,8 +372,7 @@
 
 \begin{frame}{Systèmes et ressources récents (2026)}
   \scriptsize
-  \renewcommand{\arraystretch}{0.9}
-  \resizebox{\textwidth}{!}{%
+  \renewcommand{\arraystretch}{1.1}
   \begin{tabular}{@{}>{\bfseries\color{primary}\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
     \toprule
     \textbf{Système} & \textbf{Nature} & \textbf{Éléments rapportés} & \textbf{Statut} \\
@@ -386,8 +381,6 @@
     \midrule
     Oolel-Voices & TTS 0,5 milliard de paramètres, clonage & Contrôle du ton, du rythme, de l'émotion & Fiche Hugging Face \\
     \midrule
-    MMS-TTS (WAXAL) & VITS multilingue & Dérivé de MMS-ful ; pas de checkpoint officiel wol, dialecte à valider & À évaluer \\
-    \midrule
     OmniVoice & TTS zero-shot, 600+ langues dont wolof & 581\,000\,h ; non autorégressif, type diffusion & Article arXiv \\
     \midrule
     WAXAL-TTS & Corpus & 235\,h+ studio, mono-locuteur, 13 langues & Ouvert ; CC-BY-4.0 \\
@@ -395,32 +388,29 @@
     africa-g2p & G2P à règles & 400+ langues ; phonèmes ou API & Dépôt GitHub \\
     \bottomrule
   \end{tabular}
-  }
-  \vspace{0.1em}
+  \vspace{0.5em}
 
-  \scriptsize
-  \key{Constat :} aucune comparaison sur un même corpus wolof n'est rapportée.
-  \source{\cite{mbaye2026,kiriku2026,oolelvoice2026,mmstts,mmswolbaseline,zhu2026,diack2026,owusu2026}}
+  \footnotesize
+  \key{Constat :} à notre connaissance, ces systèmes ne sont pas comparés sur un même corpus wolof. Informations rapportées par Mbaye et al. (2026).
+  \source{\cite{mbaye2026,kiriku2026,oolelvoice2026,zhu2026,diack2026,owusu2026}}
 \end{frame}
 
 \begin{frame}{Analyse critique des systèmes vocaux existants}
   \footnotesize
-  \renewcommand{\arraystretch}{0.95}
-  \resizebox{\textwidth}{!}{%
+  \renewcommand{\arraystretch}{1.2}
   \begin{tabular}{@{}>{\bfseries\color{primary}\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.0cm}@{}}
     \toprule
     \textbf{Travail} & \textbf{Apports} & \textbf{Limites} & \textbf{Données} \\
     \midrule
-    Diop et al. (2021) & 1\ier\ corpus TTS ouvert pour le wolof (voix F et H) & Pas de modèle ; artefacts de texte, qualité inégale & 18\,h\,47\,min\,19\,s (F), 22\,h\,28\,min\,41\,s (H) \\
+    Diop et al. (2021) & 1\ier\ corpus TTS ouvert pour le wolof, corpus brut (voix F et H) & Pas de modèle ; artefacts de texte, qualité inégale & $\sim$18\,h\,47 (F), $\sim$22\,h\,28 (H) \\
     \midrule
-    GalsenAI (2024) & Nettoyage de la voix F, puis XTTS v2 adapté et publié & Pas d'évaluation documentée (ni MOS ni UTMOS) dans les sources consultées & Anta : 18\,h\,41\,min\,46\,s (nettoyé) \\
+    GalsenAI (2024) & Nettoyage de la voix F (corpus Anta), puis XTTS v2 adapté et publié & Pas d'évaluation documentée (ni MOS ni UTMOS) dans les sources consultées & Anta $\sim$18\,h\,40 (Mbaye et al.) \\
     \midrule
     CONCREE (2025) & Adaptation de Parler-TTS Mini & Corpus non publié ; reproductibilité de l'entraînement non établie & 40\,h non publiées \\
     \midrule
     Ogayo et al. (2022) & Méthode TTS peu doté ; voix intelligible avec peu de parole & Part du wolof et évaluation non détaillées dans les sources consultées & Plusieurs langues africaines \\
     \bottomrule
   \end{tabular}
-  }
   \source{\cite{diop2021,galsenai2024,galsenai2024data,concree2025,ogayo2022africanvoices,mbaye2026}}
 \end{frame}
 
@@ -442,7 +432,8 @@
       \begin{exampleblock}{Mesures automatiques}
         \begin{itemize}
           \item \key{UTMOS} : naturalité estimée ; conçu pour le VoiceMOS Challenge 2022, sans validation connue sur le wolof : valeurs absolues à interpréter avec prudence.
-          \item \key{WER et CER via ASR} : comparer l'audio synthétique au texte cible ; établir aussi le WER plancher sur audio réel pour distinguer erreurs TTS et erreurs ASR.
+          \item \key{WER et CER via ASR} : transcription de l'audio synthétique comparée au texte cible ; CER utile quand l'orthographe varie ; modèle ASR à choisir.
+          \item \key{WER sur audio réel} : plancher ASR, pour distinguer les erreurs de l'ASR de celles du TTS.
           \item Si clonage : \key{similarité de locuteur}.
         \end{itemize}
       \end{exampleblock}
@@ -450,14 +441,14 @@
     \begin{column}{0.48\textwidth}
       \begin{exampleblock}{Évaluation humaine}
         \begin{itemize}
-          \item \key{MOS} : naturalité notée de 1 à 5, selon un protocole documenté (ITU-T P.800).
+          \item \key{MOS} : naturalité notée de 1 à 5 (ITU-T P.800).
           \item \key{Panel de natifs} (5 à 10) : phrases de test fixes, ordre aléatoire, séparation stricte entraînement, validation et test.
           \item Mots testant les contrastes vocaliques et les emprunts au français.
         \end{itemize}
       \end{exampleblock}
     \end{column}
   \end{columns}
-  \source{\cite{saeki2022utmos,ituP800}}
+  \source{\cite{saeki2022utmos,itu1996p800}}
 \end{frame}
 
 \begin{frame}{Qualité des données : un critère décisif en TTS}
@@ -468,7 +459,7 @@
   \vspace{0.3em}
   \begin{itemize}
     \item Bruit, coupure, transcription erronée ou changement de locuteur deviennent audibles dans la voix générée.
-    \item \key{Hypothèse méthodologique :} les défauts de qualité et les incohérences d'enregistrement peuvent dégrader la voix synthétisée ; leur effet sera contrôlé lors de l'audit du corpus.
+    \item Hypothèse de travail : l'ASR tolère mieux un bruit résiduel que la synthèse, qui en reproduit les défauts.
     \item Exemple wolof : GalsenAI garde une voix, débruite, nettoie le texte et écarte les enregistrements insuffisants avant XTTS v2.
     \item Conséquence : privilégier un corpus propre et cohérent, même petit.
   \end{itemize}
@@ -481,7 +472,7 @@
 \begin{frame}{Synthèse : matrice de positionnement}
   \centering
   \scriptsize
-  \renewcommand{\arraystretch}{0.9}
+  \renewcommand{\arraystretch}{1.02}
   \begin{tabular}{@{}lcccccc@{}}
     \toprule
     \textbf{Système / Travail} &
@@ -497,7 +488,6 @@
     Ogayo et al. (2022)         & \cmark & \cmark & \qmark & \qmark & \qmark & \cmark \\
     GalsenAI (2024)             & \cmark & \cmark & \qmark & \xmark & \xmark & \pmark \\
     speecht5\_tts-wolof (HF)    & \cmark & \cmark & \qmark & \qmark & \qmark & \pmark \\
-    MMS-TTS wol (dérivé WAXAL)  & \qmark & \cmark & \qmark & \qmark & \qmark & \qmark \\
     CONCREE Adia\_TTS (2025)    & \xmark & \cmark & \qmark & \xmark & \xmark & \xmark \\
     Kiriku-Wolof-TTS (2026)     & \qmark & \cmark & \qmark & \qmark & \qmark & \pmark \\
     WAXAL-TTS (2026, corpus)    & \cmark & \xmark & \qmark & \xmark & \xmark & \pmark \\
@@ -508,13 +498,13 @@
   \end{tabular}
 
   \vspace{0.2em}
-  {\tiny \cmark\ oui \quad \pmark\ partiel \quad \xmark\ non rapporté ou sans objet \quad \qmark\ à vérifier dans la source primaire}
+  {\tiny \cmark\ oui \quad \pmark\ partiel \quad \xmark\ non rapporté ou sans objet \quad \qmark\ à vérifier dans la source primaire (pour notre projet : licence d'Ihsaane)}
 
   \vspace{0.3em}
   \begin{alertblock}{Constat}
     \footnotesize À notre connaissance, aucun travail ne combine comparaison contrôlée sur un même corpus wolof, prise en compte des contrastes phonétiques et double évaluation (UTMOS + MOS natifs).
   \end{alertblock}
-  \source{\cite{mbaye2026,speecht5wolof,mmstts,mmswolbaseline}}
+  \source{\cite{mbaye2026,speecht5wolof}}
 \end{frame}
 
 \begin{frame}{Ce qui existe, ce qui manque}
@@ -545,24 +535,25 @@
 \begin{frame}{Critères de sélection des architectures}
   \small
   \begin{enumerate}
-    \item \key{Points de comparaison wolof} : des modèles ou pistes publiques existent pour VITS, XTTS v2, SpeechT5 et MMS-TTS ; le checkpoint MMS wolof disponible est dérivé et non officiel. Leur disponibilité ne garantit pas une couverture phonétique ou dialectale adéquate.
+    \item \key{Points de comparaison wolof} : un modèle public existe pour chaque architecture (Kiriku pour VITS, xTTS-v2-wolof pour XTTS v2, speecht5\_tts-wolof pour SpeechT5). Ce critère ne départage donc pas les trois ; il sert à fixer des \key{baselines} réutilisables.
     \item \key{Données requises} : compatibilité avec quelques heures propres (few-shot de 1 à 2\,h pour un premier prototype).
-    \item \key{Licence et reproductibilité} : le modèle de base XTTS v2 est sous CPML (usage non commercial) ; vérifier la licence du fine-tuning. speecht5\_tts-wolof est indiqué sous licence MIT ; MMS est sous CC-BY-NC 4.0.
+    \item \key{Licence et reproductibilité} : XTTS v2 est sous licence Coqui (CPML) et MMS-TTS sous CC-BY-NC 4.0, donc usage non commercial uniquement ; speecht5\_tts-wolof est sous licence MIT.
     \item \key{Coût de calcul} : entraînement et inférence réalisables sur notre GPU.
     \item \key{Entrée du modèle} : graphèmes (Kiriku) ou phonèmes (africa-g2p), à trancher expérimentalement.
   \end{enumerate}
-  \source{\cite{kim2021vits,casanova2024xtts,ao2022speecht5,kiriku2026,galsenai2024,speecht5wolof,mmstts,mmswolbaseline,owusu2026}}
+  \source{\cite{kim2021vits,casanova2024xtts,ao2022speecht5,kiriku2026,galsenai2024,speecht5wolof,owusu2026,pratap2023}}
 \end{frame}
 
 \begin{frame}{Choix d'architecture et stratégie expérimentale}
   \small
   \begin{enumerate}
-    \item \key{Hypothèse à valider expérimentalement :} le fine-tuning d'un modèle multilingue (XTTS v2) est une piste prometteuse avec peu de données ; SpeechT5 et le checkpoint MMS-TTS dérivé pourront servir de \key{comparaisons} si leur reproductibilité et leur compatibilité sont confirmées.
-    \item \key{Baseline locale :} VITS entraîné sur notre GPU, pour valider le pipeline et comparer.
+    \item \key{Hypothèse de travail :} le fine-tuning d'un modèle multilingue (XTTS v2) est une piste prometteuse avec peu de données, à valider expérimentalement ; SpeechT5, qui dispose déjà d'un checkpoint wolof public, sert de \key{comparaison} supplémentaire.
+    \item \key{Baselines :} VITS entraîné sur notre GPU, pour valider le pipeline et comparer ; MMS-TTS (VITS multilingue, CC-BY-NC 4.0) en référence additionnelle si un checkpoint wolof est disponible.
     \item \key{Données :} corpus \key{Ihsaane}, audit phonétique, test isolé (zéro fuite).
     % \item \key{Questions de recherche :} transfert ou entraînement depuis zéro à faible volume ? graphèmes ou phonèmes ? effet du nettoyage audio ?
     \item \key{Contribution :} une chaîne complète et reproductible pour le TTS wolof, validée par métriques automatiques et jugements humains.
   \end{enumerate}
+  \source{\cite{pratap2023}}
 \end{frame}
 
 \begin{frame}{Prochaines étapes : jalons méthodologiques}
@@ -618,18 +609,16 @@
       Diack, A. et al. (2026). WAXAL: A large-scale multilingual African language speech corpus. arXiv:2602.02734.
     \bibitem[Diop et al., 2021]{diop2021}
       Diop, T. I., AW, D., Jaane, A. et Badiane, M. (2021). Wolof TTS (text to speech) data. \emph{Zenodo}. doi: 10.5281/zenodo.4498861.
-    \bibitem[GalsenAI Lab, 2024]{galsenai2024data}
-      GalsenAI Lab (2024). Anta: Wolof female-voice text-to-speech dataset (anta\_women\_tts). \emph{Dépôt Hugging Face}.
-    \bibitem[GalsenAI Lab, 2024/2025]{galsenai2024}
-      GalsenAI Lab (2024, mis à jour en 2025). xTTS-v2-wolof. \emph{Dépôt Hugging Face}, modèle xTTS v2 adapté sur le corpus Anta Women TTS.
-    \bibitem[Gates Foundation, 2026]{gates2026}
-      Gates Foundation (2026). Teaching kids in their national languages is transforming classrooms in Senegal. \emph{Article} sur le programme bilingue wolof-français. \url{https://www.gatesfoundation.org/stories/senegal-bilingual-education-is-transforming-the-country}. Consulté en novembre 2026.
+    \bibitem[GalsenAI Lab, 2024a]{galsenai2024data}
+      GalsenAI Lab (2024a). Anta: Wolof female-voice text-to-speech dataset (anta\_women\_tts). \emph{Dépôt Hugging Face}.
+    \bibitem[GalsenAI Lab, 2024b]{galsenai2024}
+      GalsenAI Lab (2024b). xTTS-v2-wolof. \emph{Dépôt Hugging Face}, modèle xTTS v2 adapté sur le corpus Anta Women TTS (référence telle que citée par Mbaye et al., 2026).
     \bibitem[Gauthier et al., 2016]{gauthier2016}
       Gauthier, E., Besacier, L., Voisin, S., Melese, M. et Elingui, U. P. (2016). Collecting Resources in Sub-Saharan African Languages for Automatic Speech Recognition: a Case Study of Wolof. \emph{LREC 2016}, 3863--3867.
     \bibitem[Gauthier et al., 2017]{gauthier2017}
       Gauthier, E., Besacier, L. et Voisin, S. (2017). Machine Assisted Analysis of Vowel Length Contrasts in Wolof. \emph{Proceedings of Interspeech 2017}, 2138--2142. doi: 10.21437/Interspeech.2017-268.
-    \bibitem[ITU-T, 1996]{ituP800}
-      ITU-T (1996). \emph{Recommendation P.800: Methods for subjective determination of transmission quality}. International Telecommunication Union.
+    \bibitem[ITU-T, 1996]{itu1996p800}
+      ITU-T (1996). Recommendation P.800: Methods for subjective determination of transmission quality. Union internationale des télécommunications.
     \bibitem[Kandji et al., 2025]{kandji2025}
       Kandji, A. K., Precioso, F., Ba, C., Ndiaye, S. et Ndione, A. (2025). WolBanking77: Wolof banking speech intent classification dataset. arXiv:2509.19271.
     \bibitem[Kim et al., 2021]{kim2021vits}
@@ -638,20 +627,16 @@
       Kong, J., Kim, J. et Bae, J. (2020). HiFi-GAN: Generative adversarial networks for efficient and high fidelity speech synthesis. \emph{Advances in Neural Information Processing Systems 33}, 17022--17033.
     \bibitem[Mbaye et al., 2026]{mbaye2026}
       Mbaye, D., Mbengue, T. D. P., Seye, M. R., Diallo, M., Ndiaye, M. L., Adjanohoun, D. S., Sow, D., Wade, C. S., Munyaka, J.-C. B. et Chenal, J. (2026). Opportunities and challenges of natural language processing for low-resource Senegalese languages in social science research. arXiv:2601.09716.
-    \bibitem[Meta AI, s.d.]{mmstts}
-      Meta AI (s.d.). Massively Multilingual Speech (MMS): Text-to-Speech Models. \emph{Dépôt Hugging Face}, modèles VITS pour 1\,107 langues ; aucun checkpoint wolof officiel indiqué. \url{https://huggingface.co/facebook/mms-tts}. Consulté en novembre 2026.
     \bibitem[Ogayo et al., 2022]{ogayo2022africanvoices}
       Ogayo, P., Neubig, G. et Black, A. W. (2022). Building African voices. \emph{Proceedings of Interspeech 2022}, 1263--1267. doi: 10.21437/Interspeech.2022-152.
     \bibitem[Owusu, 2026]{owusu2026}
       Owusu, M. S. (2026). africa-g2p: Rule-based grapheme-to-phoneme (G2P) for 400+ African languages. \emph{Dépôt GitHub} (AfriSpeech), version 0.2.0.
+    \bibitem[Pratap et al., 2023]{pratap2023}
+      Pratap, V., Tjandra, A., Shi, B. et al. (2023). Scaling speech technology to 1,000+ languages. arXiv:2305.13516.
     \bibitem[Ren et al., 2021]{ren2021fastspeech2}
       Ren, Y., Hu, C., Tan, X., Qin, T., Zhao, S., Zhao, Z. et Liu, T. (2021). FastSpeech 2: Fast and high-quality end-to-end text to speech. \emph{Proceedings of ICLR 2021}.
-    \bibitem[rnjema-unima, 2026]{mmswolbaseline}
-      rnjema-unima (2026). WAXAL MMS-TTS -- Wolof (\texttt{wol}). \emph{Dépôt Hugging Face}, configuration dérivée de MMS-ful pour fine-tuning ; poids non inclus. \url{https://huggingface.co/rnjema-unima/mms-tts-wol-baseline}. Consulté en novembre 2026.
     \bibitem[Saeki et al., 2022]{saeki2022utmos}
       Saeki, T., Xin, D., Nakata, W., Koriyama, T., Takamichi, S. et Saruwatari, H. (2022). UTMOS: UTokyo-SaruLab system for VoiceMOS Challenge 2022. \emph{Proceedings of Interspeech 2022}, 4521--4525. doi: 10.21437/Interspeech.2022-439.
-    \bibitem[Taylor, 2009]{taylor2009}
-      Taylor, P. (2009). \emph{Text-to-Speech Synthesis}. Cambridge University Press.
     \bibitem[Shen et al., 2018]{shen2018tacotron2}
       Shen, J., Pang, R., Weiss, R. J., Schuster, M., Jaitly, N., Yang, Z., Chen, Z., Zhang, Y., Wang, Y., Skerry-Ryan, R. J., Saurous, R. A., Agiomyrgiannakis, Y. et Wu, Y. (2018). Natural TTS synthesis by conditioning WaveNet on mel spectrogram predictions. \emph{Proceedings of ICASSP 2018}, 4779--4783. doi: 10.1109/ICASSP.2018.8461368.
     \bibitem[Sy et Doucouré, 2026]{oolelvoice2026}
@@ -660,8 +645,8 @@
       Sy, Y., Doucouré, D., Cerisara, C. et Illina, I. (2025). Speech language models for under-represented languages: Insights from Wolof. arXiv:2509.15362.
     \bibitem[Tamgno et al., 2011]{tamgno2011}
       Tamgno, J. K., Elingui, P. U., Mendo'o, A. T., Richomme, M., Lishou, C. et Obono, S. D. O. (2011). Speech recognition and text-to-speech solution for vernacular languages: Free software and community involvement to develop voice services. \emph{ICDT 2011: The Sixth International Conference on Digital Telecommunications}, IARIA, 56--63.
-    \bibitem[World Bank, 2022]{worldbank2022}
-      World Bank (2022). Adult literacy rate, population 15+ years, total (\%) -- Senegal. \emph{World Development Indicators}, indicateur SE.ADT.LITR.ZS. \url{https://data.worldbank.org/indicator/SE.ADT.LITR.ZS?locations=SN}.
+    \bibitem[Taylor, 2009]{taylor2009}
+      Taylor, P. (2009). \emph{Text-to-speech synthesis}. Cambridge University Press.
     \bibitem[Zen et al., 2009]{zen2009}
       Zen, H., Tokuda, K. et Black, A. W. (2009). Statistical parametric speech synthesis. \emph{Speech Communication}, 51(11), 1039--1064. doi: 10.1016/j.specom.2009.04.004.
     \bibitem[Zhu et al., 2026]{zhu2026}
