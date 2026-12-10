@@ -1,0 +1,14 @@
+librosa>=0.10.2
+transformers==4.46.3
+diffusers==0.29.0
+conformer==0.3.2
+numpy>=2.0.0
+torchcodec==0.1.1
+s3tokenizer
+num2words
+omegaconf>=2.3.0
+soundfile>=0.12.1
+fastapi>=0.115.0
+uvicorn>=0.32.0
+python-multipart>=0.0.9
+pydantic>=2.0.0

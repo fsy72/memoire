@@ -1,0 +1,12 @@
+{
+  "model": "oolel",
+  "selection": "B",
+  "path": "scripts/corpus_prototype/audio/extrait_0864.wav",
+  "sha256": "586573AC90FFA5AF88BEAE3BECB6535F734EE361C9B2EE086685F4E24244CFDD",
+  "duration_seconds": 7.176009070294785,
+  "sample_rate_hz": 44100,
+  "channels": 1,
+  "sample_width_bytes": 2,
+  "selection_date": "2026-12-10",
+  "notes": "Choix utilisateur; utiliser ce meme fichier pour toute generation Oolel du banc."
+}

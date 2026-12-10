@@ -1,0 +1,21 @@
+services:
+  oolel-voices-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: oolel-voices-api:latest
+    container_name: oolel-voices-api
+    ports:
+      - "8001:8001"
+    environment:
+      - PORT=8001
+      - OOLEL_MODEL_DIR=/opt/oolel-model
+    restart: unless-stopped
+    # Décommentez les lignes ci-dessous si vous avez un GPU NVIDIA avec nvidia-container-toolkit :
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]

@@ -9,3 +9,8 @@
 /présentations/*.snm
 /présentations/*.synctex.gz
 /présentations/*.toc
+
+# Environnements locaux et sorties volumineuses du banc TTS
+/envs/**/.venv/
+/audio/*
+!/audio/.gitkeep

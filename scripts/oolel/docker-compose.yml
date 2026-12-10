@@ -1,0 +1,35 @@
+services:
+
+  # Téléchargement initial du modèle
+  model-init:
+    image: oolel:latest
+    build: .
+    command: python /app/download_model.py
+    environment:
+      HF_HOME: /opt/huggingface
+      OOLEL_MODEL_DIR: /opt/oolel-model
+      HF_HUB_DISABLE_XET: "1"
+      HF_HUB_DOWNLOAD_TIMEOUT: "120"
+    volumes:
+      - oolel-model-data:/opt/oolel-model
+    restart: "no"
+
+  # Serveur FastAPI
+  oolel:
+    image: oolel:latest
+    build: .
+    ports:
+      - "8001:8001"
+    environment:
+      HF_HOME: /opt/huggingface
+      OOLEL_MODEL_DIR: /opt/oolel-model
+      PORT: "8001"
+    volumes:
+      - oolel-model-data:/opt/oolel-model
+    depends_on:
+      model-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  oolel-model-data:

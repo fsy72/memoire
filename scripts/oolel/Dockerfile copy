@@ -1,0 +1,62 @@
+# Serveur API FastAPI autonome pour soynade-research/Oolel-Voices.
+# Le modèle est téléchargé pendant la construction pour que l'image soit autonome.
+
+FROM pytorch/pytorch:2.5.1-cuda12.1-cudnn9-runtime
+
+# Variables d'environnement
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    HF_HOME=/opt/huggingface \
+    OOLEL_MODEL_DIR=/opt/oolel-model \
+    PORT=8001
+
+# ============================================================
+# 1. Dépendances système
+# ============================================================
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ffmpeg \
+        libsndfile1 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# ============================================================
+# 2. Installation des dépendances Python
+# ============================================================
+
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+# ============================================================
+# 3. Téléchargement du modèle Hugging Face
+# ============================================================
+
+RUN python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='soynade-research/Oolel-Voices', local_dir='/opt/oolel-model')"
+
+# ============================================================
+# 4. Copie des fichiers de l'application
+# ============================================================
+
+COPY generer_oolel.py oolel_tts.py server.py ./
+
+# ============================================================
+# 5. Configuration du serveur
+# ============================================================
+
+EXPOSE 8001
+
+HEALTHCHECK --interval=30s \
+    --timeout=10s \
+    --start-period=90s \
+    --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8001/api/health')" || exit 1
+
+# ============================================================
+# 6. Démarrage de FastAPI
+# ============================================================
+
+CMD ["uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8001"]
