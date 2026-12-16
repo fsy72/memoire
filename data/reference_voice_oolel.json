@@ -1,12 +1,13 @@
 {
   "model": "oolel",
-  "selection": "B",
-  "path": "scripts/corpus_prototype/audio/extrait_0864.wav",
-  "sha256": "586573AC90FFA5AF88BEAE3BECB6535F734EE361C9B2EE086685F4E24244CFDD",
-  "duration_seconds": 7.176009070294785,
-  "sample_rate_hz": 44100,
-  "channels": 1,
-  "sample_width_bytes": 2,
-  "selection_date": "2026-12-10",
-  "notes": "Choix utilisateur; utiliser ce meme fichier pour toute generation Oolel du banc."
+  "selection": "fichier utilisateur masculin",
+  "path": "C:/Users/fallou_sy/Documents/Enregistrements audio/voice.m4a",
+  "sha256": "E7DEE645345434FF0A69564D581668D84D29461FA1FA3D7D525BBCA883A8E3BC",
+  "file_size_bytes": 341166,
+  "container_format": "m4a",
+  "duration_seconds": null,
+  "sample_rate_hz": null,
+  "channels": null,
+  "selection_date": "2026-12-11",
+  "notes": "Choix utilisateur pour une voix percue masculine. Fichier prive externe au depot : ne pas le copier, le versionner ni le redistribuer. Utiliser ce meme fichier pour toute generation Oolel du banc."
 }

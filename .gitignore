@@ -14,3 +14,8 @@
 /envs/**/.venv/
 /audio/*
 !/audio/.gitkeep
+/audio_ecoute/
+
+# Fichiers temporaires Python
+__pycache__/
+*.py[cod]

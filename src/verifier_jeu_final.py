@@ -20,8 +20,8 @@ VALID_STATUSES = {"valide", "validé", "validee", "validée", "oui", "1", "true"
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--phrases", type=Path, default=Path("data/candidats_60_a_valider.csv"),
-        help="CSV a verifier (defaut : data/candidats_60_a_valider.csv).",
+        "--phrases", type=Path, default=Path("../data/candidats_60_a_valider.csv"),
+        help="CSV a verifier (defaut : ../data/candidats_60_a_valider.csv).",
     )
     return parser.parse_args()
 

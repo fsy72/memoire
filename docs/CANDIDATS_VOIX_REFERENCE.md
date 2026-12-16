@@ -13,8 +13,11 @@ entre 5 et 8 secondes : premier, median et dernier de cette plage dans
 | C | [extrait_1625.wav](C:\Users\fallou_sy\Desktop\Mémoire\scripts\corpus_prototype\audio\extrait_1625.wav) | 5,74 s | mono, PCM 16 bits, 44 100 Hz |
 
 Leur lisibilite et leur adequation perceptive n'ont pas ete evaluees automatiquement ni
-par ecoute dans cette etape. **Choix utilisateur : B (`extrait_0864.wav`).** Ses
-metadonnees figees sont dans `data/reference_voice_oolel.json` : SHA-256
-`586573AC90FFA5AF88BEAE3BECB6535F734EE361C9B2EE086685F4E24244CFDD`, duree
-7,176009070294785 s. Ce meme fichier sera employe pour toutes les phrases Oolel du banc.
+par ecoute dans cette etape. **Ce choix Anta est remplace.** Le choix utilisateur actuel
+pour une voix percue masculine est le fichier prive externe `voice.m4a`; ses metadonnees
+de tracabilite sont dans `data/reference_voice_oolel.json`. Son empreinte SHA-256 est
+`E7DEE645345434FF0A69564D581668D84D29461FA1FA3D7D525BBCA883A8E3BC` et sa taille est
+341 166 octets. Le fichier ne doit pas etre copie ni versionne dans ce depot. Il devra
+etre importe dans le site pour chaque generation Oolel et rester identique pour les 60
+phrases.
 

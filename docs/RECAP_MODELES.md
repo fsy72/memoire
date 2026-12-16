@@ -43,6 +43,24 @@ dans sa documentation OpenAPI ou son code avant tout appel.
   `--gpus all` reste bloque : le runtime NVIDIA est installe, mais WSL ne detecte aucun
   adaptateur GPU.
 
+### Generation et manifeste (etape 4)
+
+Les 60 sorties Kiriku et les 60 sorties Oolel ont ete generees manuellement par
+l'utilisateur via son interface locale. Les metadonnees de `data/manifest_audio.csv`
+(durees, frequences, canaux et SHA-256) ont ete rafraichies depuis les 120 WAV actuels;
+les temps de generation ont ete preserves et les facteurs temps reel recalcules comme
+`temps_generation_secondes / duree_secondes`.
+
+### Copies normalisees pour l'ecoute (etape 5)
+
+Le 15 decembre 2026, 120 copies ont ete creees sous `audio_ecoute/`, sans modifier les
+originaux. Le protocole est -23 LUFS integres, plafond -1 dBTP et format mono a
+22 050 Hz. `audio_ecoute/manifest_ecoute.csv` consigne les mesures et la methode. La
+verification independante a confirme les empreintes des 120 originaux, les durees et le
+format des derives, ainsi que la tolerance de loudness de 0,2 LU et le plafond true peak
+de -0,9 dBTP. Les copies sont destinees a l'ecoute comparative, pas au recalcul des
+facteurs temps reel.
+
 ## Kiriku-Wolof-TTS
 
 - **Architecture et cadre.** VITS (modele generatif variationnel conditionnel avec

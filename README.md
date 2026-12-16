@@ -18,6 +18,10 @@ forme d'images Docker locales.
 - **Etape 3 — pre-verification : en attente du choix de voix.** Kiriku et Oolel sont
   prets sur CPU; les poids Oolel sont fournis par un volume Docker local. Le choix de la
   voix Anta est requis avant toute generation Oolel.
+- **Etape 4 — manifeste audio : terminee.** Les 120 WAV generes manuellement sont
+  inventories dans `data/manifest_audio.csv`. Les durees, frequences, canaux et empreintes
+  sont mesures; les temps de generation et facteurs temps reel sont renseignes, mais les
+  RTF doivent etre audites avant interpretation.
 
 ## Arborescence
 
